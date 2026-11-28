@@ -9,7 +9,7 @@
 #      (CLANG_DIR); a missing one is
 #      reported, not built (their builds take hours: build.sh, install.sh
 #      of each toolchain), and the tree's build skips what needs it
-#   2. the tree for each ARCH (amd64 386 arm64; default amd64): build.exe -D (the build tool,
+#   2. the tree for each ARCH (amd64 386 arm64 riscv64; default amd64): build.exe -D (the build tool,
 #      sys/src/cmd/build/build.exe, built first with the host's go if missing)
 #   3. -iso: the install CD of amd64 with Rust, Go and clang on it
 #      (sys/src/build/host/guest/mkiso.sh; RUST_OUT, GO_OUT, CLANG_OUT), into $CLI_DIR; the CDs of the
@@ -34,13 +34,12 @@ while [ $# -gt 0 ]; do
 done
 arches=("$@")
 [ ${#arches[@]} -gt 0 ] || arches=(amd64)
-# the main branch's architectures; riscv64 is the tree's branch riscv (tree-riscv),
-# built by hand (wiki: Building, "Not in build-toolchains")
+# the main branch's architectures (riscv64 since the merge of branch riscv, 2026-11-28;
+# its toolchains are built by hand: wiki Building, "Not in build-toolchains")
 for a in "${arches[@]}"; do
 	case $a in
-	amd64|386|arm64) ;;
-	riscv64) echo "build-all: riscv64 is the tree's branch riscv, not main: wiki Building, \"Not in build-toolchains\"" >&2; exit 2 ;;
-	*) echo "build-all: no architecture $a (amd64 386 arm64)" >&2; exit 2 ;;
+	amd64|386|arm64|riscv64) ;;
+	*) echo "build-all: no architecture $a (amd64 386 arm64 riscv64)" >&2; exit 2 ;;
 	esac
 done
 
@@ -51,7 +50,7 @@ flock -n 9 || { echo "build-all: another build-all runs" >&2; exit 1; }
 # on arm64 with gcc's ar, nm, ranlib (dist/lib/tree-build.sh)
 . "$HERE/lib/tree-build.sh"
 
-triple(){ case $1 in amd64) echo x86_64-pc-plan9;; 386) echo i686-pc-plan9;; arm64) echo aarch64-pc-plan9;; esac; }
+triple(){ case $1 in amd64) echo x86_64-pc-plan9;; 386) echo i686-pc-plan9;; arm64) echo aarch64-pc-plan9;; riscv64) echo riscv64-unknown-plan9;; esac; }
 for a in "${arches[@]}"; do
 	t=$(triple "$a")
 	[ -x "$GCC_DIR/build/$a/cross/bin/$t-gcc" ] || echo "build-all: no gcc cross compiler for $a ($GCC_DIR: objtype=$a ./build.sh cross): APE parts not built" >&2

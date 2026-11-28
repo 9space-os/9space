@@ -428,14 +428,15 @@ file not yet in git would be lost too. It does not start while a build runs.
 
 ## Not in `build-toolchains`
 
-- **riscv64** (the tree's branch `riscv` in the worktree `tree-riscv`: first
-  `dist/bin/repos --worktrees=riscv tree`; needs
-  `riscv64-linux-gnu-gcc`, see [[Host-requirements]]):
+- **riscv64's toolchains**: the tree builds riscv64 on `main` since
+  2026-11-28 (`dist/bin/build-all riscv64`, `dist/bin/build-profile PROFILE
+  riscv64`; QEMU virt and the VisionFive 2), but `build-toolchains` does not
+  make its gcc yet. It needs `riscv64-linux-gnu-gcc`, see
+  [[Host-requirements]]:
 
   ```sh
-  (cd tree-riscv/sys/src/cmd/build && GO111MODULE=off go build -o build.exe .)
-  (cd tree-riscv && CC=gcc ARCH=riscv64 sys/src/cmd/build/build.exe)
   (cd toolchain/gcc && objtype=riscv64 ./build.sh cross hostlibs native plan9)   # ~30 min
+  dist/bin/build-all riscv64
   ```
 - **Self-hosting**: the tree built inside 9space with the native gcc,
   `tree/sys/src/build/host/guest/build-self.sh`.

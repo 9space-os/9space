@@ -33,7 +33,7 @@ fontconfig freetype2` on Arch); the build of 9space uses none of those.
 
 | Tool | For |
 |---|---|
-| `riscv64-linux-gnu-gcc` (on `PATH`) | `ARCH=riscv64` (branch `riscv` only): the kernel's initcode and reboot code. Arch: `riscv64-linux-gnu-gcc` |
+| `riscv64-linux-gnu-gcc` (on `PATH`) | `ARCH=riscv64`: the kernel's initcode and reboot code. Arch: `riscv64-linux-gnu-gcc` |
 | `aarch64-linux-musl-gcc` (on `PATH`) | `ARCH=arm64`: the kernel's initcode and reboot code. Arch: AUR `aarch64-linux-musl-cross-bin`; elsewhere musl.cc's `aarch64-linux-musl-cross`. Its binutils (2.44) hang in `ar`/`nm`/`ranlib` on LLVM 23's `/usr/lib/bfd-plugins/LLVMgold.so`: the scripts use `gcc-ar` etc. ([[Building-by-hand]]) |
 
 ## Toolchains

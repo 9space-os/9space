@@ -37,6 +37,13 @@ and the exit status is 1 when one failed. The output of each stage is in
 `gccmk` stage also needs the native gcc's `plan9` step
 (`toolchain/gcc/out/amd64`, made by `build-toolchains`).
 
+`check`'s guest and boot stages test amd64. The other architectures run the
+same stages with `objtype` set, after their build:
+`objtype=386 bash sys/src/build/host/tests/run.sh boot`, the same with
+`objtype=arm64` (first `objtype=arm64 sys/src/build/host/guest/build-boot.sh`,
+which makes the u-boot image), and `objtype=riscv64 ... boot guest` (QEMU
+virt).
+
 ## Your own instance
 
 An instance is a 9space system installed on a disk image that QEMU boots,
