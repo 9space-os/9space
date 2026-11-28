@@ -19,6 +19,36 @@ fetches the kernel by TFTP from the host (dnsmasq, root `cache/hw/tftp`), arms
 the JH7110 watchdog (`WDT=seconds`: the board resets itself, so no power
 cycle is needed), boots it and logs to `cache/hw/vf2.log`.
 
+## Installing 9space onto the card from the board
+
+The board installs its own card, as 9front's installer does: no card reader,
+and the whole card (here 256 GB) becomes the root. On the host:
+
+1. Build riscv64 (`CC=gcc ARCH=riscv64 sys/src/cmd/build/build.exe` in
+   tree-riscv) and the native toolchains against it (`objtype=riscv64
+   ./build.sh native` in toolchain/gcc; it relinks what is older than the
+   tree's libap.a).
+2. Stage the distribution: `objtype=riscv64 DEV=gcc,go MCP=1
+   sys/src/build/host/guest/stage-dist.sh $CACHE/hw/vf2dist` (clang needs
+   every machine's runtimes built against tree-riscv: left out for now), and
+   serve it: `$CLI_DIR/ufs -root=$CACHE/hw/vf2dist -addr=:5661`.
+3. The network root for the installer: `objtype=riscv64
+   sys/src/build/host/guest/gen-ufs-root.sh $CACHE/hw/vf2root $CACHE/hw/vf2extra`
+   (the extra dir holds `rc/bin/mkvfroot`), served on :5660.
+4. `vf2load.py` with `INI=plan9-net.ini` (the network root) and
+   `TYPE='rc /rc/bin/mkvfroot tcp!HOST!5661'`: it keeps partitions 1-3
+   (StarFive's slots and the FAT boot partition), makes partition 4 a Plan 9
+   partition over the rest, preps nvram and fs, reams gefs and fills it with
+   disk/mkfs from the distribution's protos.
+5. The FAT partition gets the kernel and a plan9.ini with
+   `bootargs=local!/dev/sdM0/fs -A` and `nvram=#S/sdM0/nvram` (u-boot
+   `tftpboot` + `fatwrite mmc 1:3`).
+
+Known: with gefs's default cache (a quarter of the RAM, 2 GB) the copy of
+1.9 GB lands in the cache at network speed and the final sync writes it at
+the card's ~2 MB/s: the first install's sync ran for hours. Sync per part, or
+start gefs with a smaller cache (`-m`).
+
 ## State (2026-11-28)
 
 | Part | State |
