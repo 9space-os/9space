@@ -458,6 +458,11 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
     debug print that is off;
   - 386, arm64 and riscv64 are not swept yet (riscv64's own code was:
     nothing found).
+  - mkiso (2026-11-28): the guest builds the whole CD in a ramfs, so its
+    memory grows with the CD (the X1's full CD with every toolchain and the
+    browser needed about 9 GB; mkiso.sh now sizes it from the staged tree,
+    gcc 76ae87194). mk9660 could write the image to the host through the
+    9P mount, or to the guest's disk, and leave ramfs out; not done yet.
   - Before the next CD or update (2026-11-28): toolchain/gcc `build.sh
     native` and toolchain/clang `build.sh sysroot runtimes native` for each
     arch shipped; their out dirs are older than today's APE fixes, and
