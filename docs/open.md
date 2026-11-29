@@ -628,11 +628,24 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   write to mkiso.raw, ~1 % CPU, the 9P connections to ufs (root -tcp:5640,
   src9 by socat) established and idle; the first run was stopped after 50
   min, the second after 6. The same command made the X1 CD on 11-28 (main
-  901d784f9) in 17 min. State saved in cache/x1/stall-2026-11-29/. Suspects
-  in order: what changed since 901d784f9 in the guest's programs (the
-  unchecked front merge: libc's runebreak, used by mkfs/mk9660?), then the
-  kernel. Next: the guest's process list (ps, the stuck proc's stack by
-  acid) at the stall.
+  901d784f9) in 17 min. State saved in cache/x1/stall-2026-11-29/.
+  **Cause found** (an A/B the same evening): the only harness change since
+  11-28, src9's forward by `guestfwd=...-cmd:socat` (gcc bf28cdc29). With
+  the old `-tcp:` forward mkiso was done 4 min after the warning (the X1
+  CD 9space-full-x1-20261129.amd64.iso, sha256 2cff4f3b...); with socat
+  it stalls every time: socat holds 8203 bytes (one 8 KB Rread) unsent
+  towards QEMU (`/proc/net/tcp` tx_queue 0x200B on socat's socket to
+  libslirp, QEMU's end rx_queue 0) while the guest waits for that reply
+  (run5-socatlog/; socat's own log, -lf, stays empty: no error of socat's).
+  So libslirp's exec forward stops taking data from its command (libslirp
+  4.9.7, QEMU 11.1.3); gccmk's small reads got through for 5 h. Neither
+  forward is sound (-tcp: is one chardev connection, lost for good once
+  dropped: the kencc stall of 11-28). The clean fix: no guestfwd for src9
+  at all, the guest dials the host through slirp's NAT (10.0.2.2, a real
+  connection per dial), the port given to the guest instead of the fixed
+  5641 (mkiso.rc, mkkencc.rc, mkself.rc, mkstick.rc, mkboot.rc, mkdisk.rc,
+  kencc-riscv64.sh; boot-cli.sh). Until then boot-cli.sh has socat
+  (committed), which breaks mkcd.
 - **front 2f426db49 merged without any check** (2026-11-29, the user's word):
   gcc c76dd9f21, main 08e9e455b. It brings 9front's runebreak rewrite (libc
   runebreak.c, mkrunetype.c, `/lib/ucd/DerivedCoreProperties.txt`; the
