@@ -573,15 +573,22 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   gccmk: run 1 (4 CPUs) ran out of its 3 h at cmd's last programs; `pcc -TVwc`
   (ape/lib/auth) fixed in gccmk's pcc; libc/9syscall's generated `.s` stubs
   have no GAS port (`gcc-as` fails there; the build's own stubs are used).
-  **Open:** run 2 with `SMP=8 MEM=4096` lost the guest's TCP connection to
-  the root's ufs (guestfwd 10.0.2.100:564) after ~25 min: the whole guest
-  stopped, no echo on the console, no ^T^T; host side no connection on 5640,
-  no ufs or QEMU log. Not seen with 4 CPUs. To find: the guest's TCP
-  (retransmits, a reset) under 8 CPUs, or slirp's guestfwd. Run 3 (4 CPUs)
-  stopped on the user's word (2026-11-23). gccmk on hardware: done on the
-  installed X1 (2026-11-25: all of /sys/src without a failing directory,
-  `gccmk 9pc64` boots to the desktop; toolchain/gcc 6be417f). Still open:
-  the lost connection under 8 CPUs.
+  gccmk on hardware: done on the installed X1 (2026-11-25: all of /sys/src
+  without a failing directory, `gccmk 9pc64` boots to the desktop;
+  toolchain/gcc 6be417f). **kencc closed 2026-11-29**: the first green
+  kencc stage since 11-24 (`dist/bin/check kencc` on main 3c53d4b34, 4 CPUs:
+  685 programs, the kernel pc64, 68 min). Two causes: (1) boot-cli.sh's src9
+  forward was `guestfwd=...-tcp:`, one chardev connection made at QEMU's
+  start that every guest connection shared, never made again once lost (a
+  second `srv` of src9 hung at its mount); now `-cmd:socat`, one per
+  connection (gcc bf28cdc29, main 8e01394c7). (2) sys/src/cmd/build's
+  install recipe failed without Go in the system (an `if` without `if not`
+  ends with the test's false status): `status=''` after it (gcc ef0bbd2e0,
+  main 3c53d4b34). Runs 1 and 2 of 11-29 went to the end without a stall
+  and failed on (2) alone. **Still open, untried since:** run 2 of 11-23
+  (`SMP=8 MEM=4096`) lost the root's connection (guestfwd 10.0.2.100:564,
+  still `-tcp:`, one connection by bootrc) after ~25 min; not seen with 4
+  CPUs. gccmk's run on main: started 2026-11-29 08:25.
 - **Kernel heap exhausted** (2026-11-23, installed 9space in `~/9space`, KVM,
   4 CPUs, 4 GB): during the 4th gccmk run over all of `/sys/src` in one boot
   (runs 3 and 4 piped `gcc -E` of every file through grep, megabytes each)
