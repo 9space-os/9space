@@ -610,6 +610,16 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   failures, fixed in main ccf79e5e9 (audio/readtags and zuke's mkplist name
   libtags, which only tags.h's #pragma lib named; aux/gpu/intel's objects by
   their own names); a full rerun with the fixed harness is next.
+- **Not run on main 464ec3229** (2026-11-29, the close for the week's
+  budget): the long suite (guest, the boots, riscv64 guest, gpu) after the
+  merges of gcc e585e25bd (xHCI 64 KB rule and MaxBurst, patch-upstream
+  0119/0120; find-narrow-mmio.py over every kernel) and riscv aa24dd798
+  (the VisionFive 2's HDMI, NVMe on PCIe port 1, syscallargs). Run on it:
+  static 21/21 (narrow-MMIO over 386/pc, amd64/pc64, arm64/qemu, riscv64
+  virt/pf/um/vf), the amd64 and riscv64 builds. The suite of 0061cee47
+  (before these merges) was green apart from killdrv's one flaky check.
+  The xHCI change was tried in QEMU (qemu-xhci + usb-storage at
+  SuperSpeed) and riscv's head by 9space-83 (QEMU virt, the board).
 - **Kernel heap exhausted** (2026-11-23, installed 9space in `~/9space`, KVM,
   4 CPUs, 4 GB): during the 4th gccmk run over all of `/sys/src` in one boot
   (runs 3 and 4 piped `gcc -E` of every file through grep, megabytes each)
