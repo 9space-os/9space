@@ -162,7 +162,7 @@ those. Without `-check` both build as before.
 - `kencc` and `gccmk` build a copy of the tree's files as git knows them
   (`git ls-files`): a new source file has to be added (`git add`) first,
   else the guest's mk finds no recipe for it.
-- The stages take long: `kencc` about 45 minutes, `gccmk` some hours
+- The stages take long: `kencc` about 70 minutes (4 CPUs, KVM), `gccmk` some hours
   (gcc in the guest is much slower than 6c; `SMP=8 MEM=4096` gives the
   guest more CPUs), the CD tests about an hour; the quick ones (`static`,
   `build`) take minutes.
