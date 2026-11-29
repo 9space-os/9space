@@ -102,16 +102,17 @@ Each step ends with a test on the board and a commit on `riscv`.
    transmitter, a frame buffer for devdraw (software rendering; the IMG BXE
    GPU is out of reach). Then wsys and ui as on the other machines.
    Found 2026-11-29 (read only, nothing flashed):
-   - **u-boot's picture cannot be taken over.** The board's u-boot (2021.10,
-     StarFive) drives HDMI itself (dc8200, `inno_hdmi_starfive`; a 1080p
-     monitor shows its text with `setenv stdout serial,vidconsole`), but it
-     removes the video device at `bootm`: "no signal" once the kernel runs.
-     It hands over no framebuffer either: no `simple-framebuffer` node in the
-     device tree it passes (`/chosen` has only `stdout-path`), no video or
-     splash setting. A 1280x1024 DVI monitor got no picture even from u-boot,
-     which only drives 1920x1080. Leaving stdout on the vidconsole across
-     `bootm` makes u-boot loop on "Unhandled exception: Load access fault"
-     (power cycle).
+   - **u-boot gives no picture to take over.** The board's u-boot (2021.10,
+     StarFive) has an HDMI video driver (dc8200, `inno_hdmi_starfive`), but
+     neither monitor tried showed anything, not even u-boot's own text with
+     `setenv stdout serial,vidconsole`: a 1280x1024 DVI monitor (u-boot's
+     `bdinfo`: 1920x1080x32) and a 1920x1080 HDMI monitor (`bdinfo`: "FB size
+     = 0x0x32", no mode set) both stayed at "no signal". u-boot also hands
+     over no framebuffer: no `simple-framebuffer` node in the device tree it
+     passes (`/chosen` has only `stdout-path`), no video or splash setting,
+     and it removes its devices at `bootm`. Leaving stdout on the vidconsole
+     across `bootm` makes u-boot loop on "Unhandled exception: Load access
+     fault" (power cycle).
    - **So 9space needs its own driver**, and the facts for it are the open
      question. The device tree gives the blocks, clocks and resets:
      `dc8200@29400000` (`starfive,sf-dc8200`; reg 0x100 at 0x29400000 and
