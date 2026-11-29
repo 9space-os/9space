@@ -8,7 +8,7 @@ State of `main`, November 2026. "QEMU" means tested in `sys/src/build/host/tests
 | Feature | Status |
 |---|---|
 | 9front built with gcc: amd64, 386, arm64 | QEMU, hardware (amd64) |
-| riscv64 (branch `riscv`) | QEMU |
+| riscv64 (on `main` since 2026-11-28; port work on branch `riscv`) | QEMU (virt), hardware: the VisionFive 2 (`docs/visionfive2.md`: root on its SD card, Ethernet, USB, NVMe read, an HDMI test pattern; no desktop yet) |
 | NIX application cores (branch `nix`) | QEMU |
 | Self-hosting: the tree builds itself on 9space with the native gcc or clang | QEMU (`sys/src/build/host/guest/build-self.sh`) |
 | APE with C99/C11, POSIX.1-2008, pthreads, ptys, eventfd, memfd | QEMU |
@@ -23,7 +23,8 @@ State of `main`, November 2026. "QEMU" means tested in `sys/src/build/host/tests
 |---|---|---|
 | gcc 16.2, binutils 2.47 | amd64, 386, arm64, riscv64 | C, C++ (libstdc++); `gccmk` runs Plan 9 mkfiles with gcc |
 | Rust | x86_64, i686, aarch64 (`*-unknown-plan9`); riscv64 cross only | std, cargo, rustdoc, rustfmt, clippy; cargo fetches from crates.io (the CD's CA roots) |
-| Go 1.27.3 | plan9/amd64, 386, arm64 (arm64 new) | cgo with the native gcc; modules from the proxy over https |
+| clang, lld (LLVM 23), libc++ | amd64, 386, arm64, riscv64 | the whole tree builds with `CC=clang`, also on 9space itself; `#pragma varargck` |
+| Go 1.27.3 | plan9/amd64, 386, arm64, riscv64 (riscv64 native on the VisionFive 2) | cgo with the native gcc; modules from the proxy over https |
 
 ## Graphics
 

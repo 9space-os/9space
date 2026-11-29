@@ -2,7 +2,7 @@
 
 9space (working name) is a distribution built on [9front](https://9front.org):
 
-- 9front built with **gcc** on Linux (amd64, 386, arm64; riscv64 as a port)
+- 9front built with **gcc** on Linux (amd64, 386, arm64, riscv64: QEMU and the VisionFive 2 board)
 - a **GPU stack**: gpu(4), Linux's DRM drivers on a LinuxKPI, Mesa (Vulkan, OpenGL)
 - **wsys**, a GPU-composing window system, and **ui**, a declarative UI framework served as files
 - toolchains for 9space: **gcc**, **Rust**, **Go**

@@ -58,7 +58,7 @@ memory for the last sync. The first installs hung in a gefs deadlock that
 the slow card exposed (a ctl write blocked on the full admin channel while
 holding the mutator's lock; fixed on gcc, 31eb2506c).
 
-## State (2026-11-28)
+## State (2026-11-29)
 
 | Part | State |
 |---|---|
@@ -66,14 +66,16 @@ holding the mutator's lock; fixed on gcc, 31eb2506c).
 | uart0 console, in and out (DesignWare busy detect; U-Boot's Linux `bootargs` cleared) | works |
 | PLIC, timer | works |
 | reboot, reset after a panic (the JH7110 watchdog: OpenSBI's reset does nothing) | works |
+| `*watchdog=N`: the board resets itself when a kernel hangs (plan9.ini(8)) | works; used for every test kernel |
 | Ethernet ×2 (`etherdwmac.c`, YT8531): clocks and resets on, MACs from the device tree | works: ETH1 1000 Mbps, DHCP |
 | root over the network (host: `gen-ufs-root.sh` for riscv64 and ufs; `vf2load.py INI=`) | works: init, termrc, rc |
-| SD card, eMMC (`sddwmmc.c`; at most 25 MHz with programmed i/o) | works: the local root (gefs on partition 4) |
-| userland at `-O2` with -fno-strict-aliasing, -fwrapv, -fno-delete-null-pointer-checks | works: QEMU boot 12/12, guest 341/341; on the board under load |
-| PCI Express port 0 (`pcivf.c`, PLDA root port) | works: link up, the VL805 found |
-| USB by the VL805 (`usbxhcipci`) | works: root hubs and the VL805's hub enumerate |
-| PCIe port 1 (the M.2 slot; the NVMe may be read, never written) | not yet: one root only |
-| no RTC: timesync wants `/dev/rtc`; no `#i`, `#m` (display); SD DMA | open |
+| SD card, eMMC (`sddwmmc.c`; at most 25 MHz with programmed i/o) | works: the local root (gefs on partition 4); the board boots its card as CPU server `vf2` |
+| userland at `-O2` with -fno-strict-aliasing, -fwrapv, -fno-delete-null-pointer-checks | works: QEMU boot 12/12, guest 344/344; on the board under load |
+| PCI Express, both ports (`pcivf.c`, PLDA root ports) | works: port 0 the VL805, port 1 the M.2 slot |
+| NVMe on port 1 (`sdnvme`; the drive is read only for us, never written) | works: read ~163 MB/s |
+| USB by the VL805 (`usbxhcipci`; the 64 KB TRB rule, SuperSpeed MaxBurst) | works: hubs, sticks |
+| HDMI (`vout.c`: DC8200 output 0, the HDMI TX and PHY; `*fbmem=`, `*vout=`, `*voutmode=`, plan9.ini(8)) | a test pattern: 1920x1080 on an HDMI monitor, 1280x1024 in DVI mode on a DVI monitor; no console or devdraw yet |
+| no RTC (timesync wants `/dev/rtc`); no `#i`; SD DMA; the SoC's own USB 2.0; HDMI mode, EDID, hot-plug | open |
 
 ## Order
 
@@ -93,12 +95,18 @@ Each step ends with a test on the board and a commit on `riscv`.
 4. **Clocks, resets, pins** (syscrg, aoncrg, stgcrg; sys/aon iomux): a small
    driver for what the next steps need, instead of relying on U-Boot's state
    (NetBSD `jh7110_clkc.c`, `jh7110_pinctrl.c`).
-5. **PCIe** (port 0 done 2026-11-28) (PLDA XpressRICH, two ports; NetBSD `jh7110_pcie.c`,
+5. **PCIe** (done 2026-11-29: both ports, NVMe read only) (PLDA XpressRICH, two ports; NetBSD `jh7110_pcie.c`,
    `jh7110_pciephy.c`, OpenBSD `stfpcie.c`): port 0 carries the VL805 USB 3
    controller, port 1 the M.2 slot (the SSD: only enumerated, never written).
-6. **USB** (xHCI on the VL805 done 2026-11-28). xHCI on the VL805 (9front's `usbxhci`) for keyboard, mouse,
+6. **USB** (xHCI on the VL805 done 2026-11-28; the 64 KB TRB rule and
+   SuperSpeed MaxBurst 2026-11-29). xHCI on the VL805 (9front's `usbxhci`) for keyboard, mouse,
    sticks; then the SoC's own USB 2.0 (Cadence, NetBSD `jh71x0_usb.c`).
-7. **Display.** HDMI: the DC8200 display controller and the Innosilicon HDMI
+7. **Display** (a test pattern 2026-11-29: `vout.c`, 1920x1080 HDMI and
+   1280x1024 DVI; next the console and devdraw on the frame buffer, then
+   rio, wsys and ui). Written in a clean room: one agent read the sources
+   and wrote a specification, another wrote the driver from it alone; an
+   agent that has read Linux's display code does not touch `vout.c` or the
+   screen driver. HDMI: the DC8200 display controller and the Innosilicon HDMI
    transmitter, a frame buffer for devdraw (software rendering; the IMG BXE
    GPU is out of reach). Then wsys and ui as on the other machines.
    Found 2026-11-29 (read only, nothing flashed):
@@ -137,10 +145,10 @@ Each step ends with a test on the board and a commit on `riscv`.
      under Control Registers). No BSD has a driver for either block. What
      else exists is GPL (Linux's and StarFive's drivers, u-boot's) or, for
      the [jh71xx-pac](https://codeberg.org/weathered-steel/jh71xx-pac) crate,
-     GPLv3 by its commit history (unverified) and made from the TRM. Whether
-     the driver may take register facts from GPL sources, or waits for
-     StarFive's documents, is the user's decision; until then nothing for
-     the display is read from them.
+     GPLv3 by its commit history (unverified) and made from the TRM. The user
+     decided (2026-11-29) on the clean room above: the specification
+     (`cache/drafts/hdmi-spec/spec.md`, outside git) holds the facts, the
+     driver is written from it only.
 8. **The rest.** I2C and the AXP15060 PMIC (power off, CPU voltage), GPIO,
    temperature sensor (`jh71x0_temp.c`), random number generator
    (`jh7110_trng.c`) for /dev/random, CPU frequency. No RTC on the board: time
