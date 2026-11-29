@@ -620,6 +620,14 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   (before these merges) was green apart from killdrv's one flaky check.
   The xHCI change was tried in QEMU (qemu-xhci + usb-storage at
   SuperSpeed) and riscv's head by 9space-83 (QEMU virt, the board).
+- **front 2f426db49 merged without any check** (2026-11-29, the user's word):
+  gcc c76dd9f21, main 08e9e455b. It brings 9front's runebreak rewrite (libc
+  runebreak.c, mkrunetype.c, `/lib/ucd/DerivedCoreProperties.txt`; the
+  functions now return nil at the end of a string, runecomp(2)) and spin
+  6.5.3. To do: build all arches (gcc and clang), the Unicode tables made
+  anew with our mkrunetype fixes (upstream 0075) and compared, every caller
+  of runebreak checked for the nil return (ui, wsys, Rust), spin's
+  declarations for gcc/clang, static, check -native; riscv has not merged it.
 - **Kernel heap exhausted** (2026-11-23, installed 9space in `~/9space`, KVM,
   4 CPUs, 4 GB): during the 4th gccmk run over all of `/sys/src` in one boot
   (runs 3 and 4 piped `gcc -E` of every file through grep, megabytes each)
