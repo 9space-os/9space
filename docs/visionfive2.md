@@ -40,14 +40,23 @@ and the whole card (here 256 GB) becomes the root. On the host:
    (StarFive's slots and the FAT boot partition), makes partition 4 a Plan 9
    partition over the rest, preps nvram and fs, reams gefs and fills it with
    disk/mkfs from the distribution's protos.
-5. The FAT partition gets the kernel and a plan9.ini with
-   `bootargs=local!/dev/sdM0/fs -A` and `nvram=#S/sdM0/nvram` (u-boot
-   `tftpboot` + `fatwrite mmc 1:3`).
+   After the copy it configures the machine as 9front's installer does:
+   `sys=vf2` with the MACs of the ports that have a link in `/lib/ndb/local`,
+   `/cfg/vf2/cpurc` and `termrc` binding `#l1` (the namespace binds only
+   `#l0`), and the FAT partition's plan9.ini (`service=cpu`,
+   `nobootprompt=local!/dev/sdM0/fs -A`, `nvram=#S/sdM0/nvram`,
+   `sysname=vf2`, `*watchdog=60`). It takes about 22 minutes (the card
+   writes 2-3 MB/s).
+5. The kernel onto the FAT partition: at u-boot, `tftpboot 0x60000000 9vf.u`
+   and `fatwrite mmc 1:3 0x60000000 9vf.u ${filesize}` (vf2load.py's `BEFORE=`
+   does it). Then `vf2load.py` without `INI=` boots from the card: it loads
+   the card's plan9.ini.
 
-Known: with gefs's default cache (a quarter of the RAM, 2 GB) the copy of
-1.9 GB lands in the cache at network speed and the final sync writes it at
-the card's ~2 MB/s: the first install's sync ran for hours. Sync per part, or
-start gefs with a smaller cache (`-m`).
+gefs runs with a 256 MB cache (`-m`) and is synced every minute during the
+copy: with its default (a quarter of the RAM) most of the copy waits in
+memory for the last sync. The first installs hung in a gefs deadlock that
+the slow card exposed (a ctl write blocked on the full admin channel while
+holding the mutator's lock; fixed on gcc, 31eb2506c).
 
 ## State (2026-11-28)
 
