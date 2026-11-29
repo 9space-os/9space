@@ -60,6 +60,7 @@ pacman -S --needed rustup cmake ninja && rustup default stable
 | `ufs`: the tree's (`sys/src/build/host/hw/ufs`, Harvey's ufs without TCP keepalive, its ninep vendored), built with the host's go into `$CLI_DIR/ufs` by `sys/src/build/host/hw/ufs/build.sh` when missing or older than its sources: nothing to install | serves the guest's root from the host (`boot-cli.sh`, `pxe.sh`, `dist/bin/pxe`) | |
 | grub (`grub-mkrescue`) | the guest's multiboot ISO (`boot-cli.sh`, amd64 and 386) | |
 | rsync | the guest's root, kept between boots: only what differs is written (`gen-ufs-root.sh`) | |
+| socat | the guest's second file server (`SRC9`: CD, disk, kencc and self builds): `boot-cli.sh` forwards each guest connection by its own socat | 1.8.1 |
 | edk2 OVMF (where `OVMF_CODE` and `OVMF_VARS` of `dist/paths.env` say: `/usr/share/edk2/x64/OVMF_{CODE,VARS}.4m.fd` on Arch; another distribution changes them there) | UEFI boots (`UEFI=1`, `sys/src/build/host/tests/iso`, `pxe.sh QEMU=1`) | |
 | mtools (`mcopy`, `mformat`) | FAT images for guests | |
 | e2fsprogs (`mkfs.ext4`, `debugfs`) | self-hosting build, toolchain tests in the guest | |
