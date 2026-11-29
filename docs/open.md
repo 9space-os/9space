@@ -609,7 +609,9 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   CPUs. gccmk's run on main (2026-11-29 08:25-12:57, 619 programs): two
   failures, fixed in main ccf79e5e9 (audio/readtags and zuke's mkplist name
   libtags, which only tags.h's #pragma lib named; aux/gpu/intel's objects by
-  their own names); a full rerun with the fixed harness is next.
+  their own names). The full rerun on main 0061cee47 (2026-11-29
+  15:11-20:00, 4 CPUs) passed: 688 programs installed, no directory with
+  errors (dist/logs/gccmk-rerun-guest.log).
 - **Not run on main 464ec3229** (2026-11-29, the close for the week's
   budget): the long suite (guest, the boots, riscv64 guest, gpu) after the
   merges of gcc e585e25bd (xHCI 64 KB rule and MaxBurst, patch-upstream
