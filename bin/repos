@@ -171,4 +171,7 @@ if sources and not bad:
 
 if bad:
 	print('repos: %d left alone or failed (see !)' % bad)
+	if sources:
+		print('repos: --sources not run (the fetch.sh scripts, bin/fetch): their patches'
+			' would not match the parts left alone; fix the ! lines, then repos --sources again')
 sys.exit(1 if bad else 0)
