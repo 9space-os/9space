@@ -165,6 +165,12 @@ those. Without `-check` both build as before.
 - The stages take long: `kencc` about 70 minutes (4 CPUs, KVM), `gccmk` some hours
   (gcc in the guest is much slower than 6c; `SMP=8 MEM=4096` gives the
   guest more CPUs), the CD tests about an hour; the quick ones (`static`,
-  `build`) take minutes.
+  `build`) take minutes. To try a fix in a few directories, `DIRS` limits
+  `kencc` and `gccmk` to them (`DIRS="cmd/audio/readtags cmd/aux/gpu/intel"
+  dist/bin/check gccmk`, a few minutes); without the libraries among them,
+  `kencc`'s kernel fails to link.
+- The stages list each directory with a failure (`mkkencc: status DIR
+  failed`, "dirs with errors" in the guest's log), read from mk's messages:
+  `mk -k` itself exits without an error status after failed recipes.
 
 See also: [[Building]] (section 6, "Tests"), [[Releasing]].
