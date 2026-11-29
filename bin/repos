@@ -130,6 +130,10 @@ def tree():
 		elif git(main, 'merge-base', '--is-ancestor', branch, '9space/' + branch) is not None:
 			# no worktree: the ref, fast-forwarded (only that)
 			run(['git', '-C', main, 'update-ref', 'refs/heads/' + branch, 'refs/remotes/9space/' + branch])
+		elif branch == 'upstream' and '+' not in (git(main, 'cherry', '9space/' + branch, branch) or '').split():
+			# upstream is rebased (docs/upstream.md): an older copy of it, every
+			# commit of it in GitHub's under another id, follows GitHub's
+			run(['git', '-C', main, 'update-ref', 'refs/heads/' + branch, 'refs/remotes/9space/' + branch])
 		else:
 			note('tree: %s and 9space/%s have gone apart: left alone' % (branch, branch))
 		if branch in mkwt:
