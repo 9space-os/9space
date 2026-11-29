@@ -28,12 +28,12 @@
 		},
 		"go": {
 			"branch": "main",
-			"commit": "9fa4e88e4d3fafab9c08f95019b5d2232fa186bf",
+			"commit": "5ddb4f4aa9cc264e7b6c40263d716e8be0ebe77c",
 			"path": "GO_DIR"
 		},
 		"go/go": {
 			"branch": "plan9",
-			"commit": "00e8c94c348d00b36b1a4277e14581fc9d665c1b",
+			"commit": "c8fffc03a30c0fbbea01ec48c9dcd5f9983c37fd",
 			"path": "GO_DIR/go"
 		},
 		"mcp": {
@@ -63,12 +63,12 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "901d784f9aba6aac6f4003501e6b778b74da092d",
+			"commit": "e6c622fcf2aec1487e3409bf46b9205f0be03cca",
 			"path": "TREE"
 		},
 		"tree-gcc": {
 			"branch": "gcc",
-			"commit": "94e58c9830f904cf54f0fd0a91e03591beaf24e7",
+			"commit": "f890161aa64967f10b1530845385a56d7b5ef167",
 			"path": "TREE_GCC"
 		},
 		"tree-nix": {
@@ -78,12 +78,12 @@
 		},
 		"tree-riscv": {
 			"branch": "riscv",
-			"commit": "9ae999505a1591de899cdf61d0bbcfa58bf7927f",
+			"commit": "8a7a638cea3f645da51b8b11f8b043b0b6c8fa10",
 			"path": "TREE_RISCV"
 		},
 		"tree-upstream": {
 			"branch": "upstream",
-			"commit": "c69a61d30c58d6d8d9f67b59f506b0b3e22d7bd5",
+			"commit": "8cdf1690d2c51fdfc0a37f949b11c9ac3580b6fe",
 			"path": "TREE_UPSTREAM"
 		}
 	}
