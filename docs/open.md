@@ -622,6 +622,17 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   (before these merges) was green apart from killdrv's one flaky check.
   The xHCI change was tried in QEMU (qemu-xhci + usb-storage at
   SuperSpeed) and riscv's head by 9space-83 (QEMU virt, the board).
+- **mkcd's guest stalls** (2026-11-29 evening, main 08e9e455b, `mkcd -dev
+  gcc,rust,go,clang -mcp -browser full`): twice in a row the guest stood
+  still right after mkiso's "warning: proto lists amd64/mkfile twice": no
+  write to mkiso.raw, ~1 % CPU, the 9P connections to ufs (root -tcp:5640,
+  src9 by socat) established and idle; the first run was stopped after 50
+  min, the second after 6. The same command made the X1 CD on 11-28 (main
+  901d784f9) in 17 min. State saved in cache/x1/stall-2026-11-29/. Suspects
+  in order: what changed since 901d784f9 in the guest's programs (the
+  unchecked front merge: libc's runebreak, used by mkfs/mk9660?), then the
+  kernel. Next: the guest's process list (ps, the stuck proc's stack by
+  acid) at the stall.
 - **front 2f426db49 merged without any check** (2026-11-29, the user's word):
   gcc c76dd9f21, main 08e9e455b. It brings 9front's runebreak rewrite (libc
   runebreak.c, mkrunetype.c, `/lib/ucd/DerivedCoreProperties.txt`; the
