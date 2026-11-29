@@ -101,6 +101,45 @@ Each step ends with a test on the board and a commit on `riscv`.
 7. **Display.** HDMI: the DC8200 display controller and the Innosilicon HDMI
    transmitter, a frame buffer for devdraw (software rendering; the IMG BXE
    GPU is out of reach). Then wsys and ui as on the other machines.
+   Found 2026-11-29 (read only, nothing flashed):
+   - **u-boot's picture cannot be taken over.** The board's u-boot (2021.10,
+     StarFive) drives HDMI itself (dc8200, `inno_hdmi_starfive`; a 1080p
+     monitor shows its text with `setenv stdout serial,vidconsole`), but it
+     removes the video device at `bootm`: "no signal" once the kernel runs.
+     It hands over no framebuffer either: no `simple-framebuffer` node in the
+     device tree it passes (`/chosen` has only `stdout-path`), no video or
+     splash setting. A 1280x1024 DVI monitor got no picture even from u-boot,
+     which only drives 1920x1080. Leaving stdout on the vidconsole across
+     `bootm` makes u-boot loop on "Unhandled exception: Load access fault"
+     (power cycle).
+   - **So 9space needs its own driver**, and the facts for it are the open
+     question. The device tree gives the blocks, clocks and resets:
+     `dc8200@29400000` (`starfive,sf-dc8200`; reg 0x100 at 0x29400000 and
+     0x2000 at 0x29400800; 12 clocks, 5 resets) and `hdmi@29590000`
+     (`starfive,inno-hdmi`, 0x4000; clocks sysclk, mclk, bclk; reset hdmi_tx).
+     StarFive's public documentation (copyright StarFive, "All rights
+     reserved", no licence grant) has register maps only for the glue around
+     them:
+     - [DOM VOUT CRG](https://doc-en.rvspace.org/JH7110/TRM/JH7110_TRM/dom_vout_crg.html):
+       the clock gates (dc8200 axi/core/ahb/pix0/pix1, hdmi_tx mclk/bclk/sys,
+       ...) and resets (offsets 0x0-0x4c; the page has inconsistencies, e.g.
+       0x38 named twice);
+     - [DOM VOUT SYSCON](https://doc-en.rvspace.org/JH7110/TRM/JH7110_TRM/dom_vout_syscon.html):
+       the dc8200 panel and DP/DPI select, HDMI data mapping.
+     There is no register map for the DC8200 or for the HDMI TX and its
+     PHY/PLL, and no 1080p initialisation sequence. Their documents
+     ("DC8200 ... Exposed Accessible Registers (STF Edition)", "INNO HDMI2.0
+     TRANSMITTER ... Datasheet") are available from StarFive on request only
+     ([Display: more information](https://doc-en.rvspace.org/JH7110/TRM/JH7110_TRM/detail_info_display.html);
+     the [TRM](https://doc-en.rvspace.org/JH7110/PDF/JH7110_TRM_StarFive_Preliminary_V2.pdf)'s
+     Display Subsystem lists only VOUT CRG, VOUT SYSCON and MIPITX APBIF
+     under Control Registers). No BSD has a driver for either block. What
+     else exists is GPL (Linux's and StarFive's drivers, u-boot's) or, for
+     the [jh71xx-pac](https://codeberg.org/weathered-steel/jh71xx-pac) crate,
+     GPLv3 by its commit history (unverified) and made from the TRM. Whether
+     the driver may take register facts from GPL sources, or waits for
+     StarFive's documents, is the user's decision; until then nothing for
+     the display is read from them.
 8. **The rest.** I2C and the AXP15060 PMIC (power off, CPU voltage), GPIO,
    temperature sensor (`jh71x0_temp.c`), random number generator
    (`jh7110_trng.c`) for /dev/random, CPU frequency. No RTC on the board: time
