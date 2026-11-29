@@ -644,8 +644,11 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   at all, the guest dials the host through slirp's NAT (10.0.2.2, a real
   connection per dial), the port given to the guest instead of the fixed
   5641 (mkiso.rc, mkkencc.rc, mkself.rc, mkstick.rc, mkboot.rc, mkdisk.rc,
-  kencc-riscv64.sh; boot-cli.sh). Until then boot-cli.sh has socat
-  (committed), which breaks mkcd.
+  kencc-riscv64.sh; boot-cli.sh). **Done** the same evening: gcc
+  a6246058c, main 32f1dc5e8 and 61247b17e (src9=tcp!10.0.2.2!PORT as a
+  kernel parameter, `srv $src9 src9`); mkcd's X1 CD went through with it
+  (mkiso done in 4 min), static 21/21. Still to run with it: gccmk (~5 h)
+  and kencc, which use src9 too.
 - **front 2f426db49 merged without any check** (2026-11-29, the user's word):
   gcc c76dd9f21, main 08e9e455b. It brings 9front's runebreak rewrite (libc
   runebreak.c, mkrunetype.c, `/lib/ucd/DerivedCoreProperties.txt`; the
