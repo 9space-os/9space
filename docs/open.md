@@ -657,6 +657,17 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   anew with our mkrunetype fixes (upstream 0075) and compared, every caller
   of runebreak checked for the nil return (ui, wsys, Rust), spin's
   declarations for gcc/clang, static, check -native; riscv has not merged it.
+  **Checked** (2026-11-29 night, main 61247b17e): gcc builds of amd64, 386,
+  arm64, riscv64 and clang's of amd64 (tree-clang) ok; the four tables
+  made anew (mkrunetype with 0075, plan9port) are byte for byte the
+  checked-in ones; no caller of the break functions outside libc's test
+  (ui, wsys, the Rust side have none); spin without warnings of its own
+  (clang's three are in yacc's code); static 21/21 and check build ok;
+  riscv fast-forwarded to main, riscv64 QEMU boot 12/12, guest 344/344.
+  Upstream gap: libc/ucd/mkfile's UCD list lacks DerivedCoreProperties.txt.
+  **Skipped** (no time, the user's word): clang 386/arm64/riscv64, check
+  guest/boot on amd64, kencc and gccmk (the NAT src9 untried there),
+  check -iso on the X1 CD, the long suite.
 - **Kernel heap exhausted** (2026-11-23, installed 9space in `~/9space`, KVM,
   4 CPUs, 4 GB): during the 4th gccmk run over all of `/sys/src` in one boot
   (runs 3 and 4 piped `gcc -E` of every file through grep, megabytes each)
