@@ -92,7 +92,7 @@ the first failure, showing the end of its log:
 | `stage1-again-A` | `./x build --stage 1 library …` (stage 2 removed the other targets' std) | 1 min |
 | `cargo-A` | `objtype=A scripts/build-cargo.sh`: cargo for 9space (its output starts anew when the stage-1 std changed: `tests/out/cargo-port.std`) | 5 min |
 | `install-A` | `objtype=A scripts/install.sh`: `out/A`, which is `/A/rust` on 9space | 1 min |
-| `go-A` | `toolchain/go`: `objtype=A sys/src/build/step.sh && scripts/install.sh` (the host Go only for the first arch) | 1–3 min |
+| `go-A` | `toolchain/go`: `objtype=A scripts/build.sh && scripts/install.sh` (the host Go only for the first arch) | 1–3 min |
 | `clang-host` | `toolchain/clang`: `./build.sh host`: clang and lld for Linux with every 9space target (from `toolchain/rust`'s llvm-project, which need not be built) | 30–45 min |
 | `clang-A` | `objtype=A ./build.sh sysroot runtimes native`: the tree of A as the sysroot (tree-base's APE, libz for lld), libc++ and compiler-rt, then clang and lld for 9space in `out/A` (`/A/clang` there) | 45–65 min per arch (with a warm ccache 15–20) |
 

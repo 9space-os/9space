@@ -131,8 +131,8 @@ the stage-1 rustc (`rust/build/host/stage1/bin/rustc`) with the cross gcc, not
 
 ```sh
 cd toolchain/go
-objtype=amd64 HOST=1 bash -c 'sys/src/build/step.sh && scripts/install.sh'   # HOST=1: also the host's Go, once
-objtype=386 HOST=0 bash -c 'sys/src/build/step.sh && scripts/install.sh'
+objtype=amd64 HOST=1 bash -c 'scripts/build.sh && scripts/install.sh'   # HOST=1: also the host's Go, once
+objtype=386 HOST=0 bash -c 'scripts/build.sh && scripts/install.sh'
 cd ../..
 ```
 
