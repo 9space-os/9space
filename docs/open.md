@@ -573,9 +573,16 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   gccmk: run 1 (4 CPUs) ran out of its 3 h at cmd's last programs; `pcc -TVwc`
   (ape/lib/auth) fixed in gccmk's pcc; libc/9syscall's generated `.s` stubs
   have no GAS port (`gcc-as` fails there; the build's own stubs are used).
-  gccmk on hardware: done on the installed X1 (2026-11-25: all of /sys/src
-  without a failing directory, `gccmk 9pc64` boots to the desktop;
-  toolchain/gcc 6be417f). **kencc closed 2026-11-29**: the first green
+  gccmk on hardware: the installed X1 (2026-11-25, `gccmk 9pc64` boots to
+  the desktop; toolchain/gcc 6be417f); its "all of /sys/src without a
+  failing directory" is not to be trusted: mkkencc's list of failing
+  directories took them from mk -k's status, which 9front's mk leaves ''
+  after failed recipes (main.c: exits(0)), so it was always empty; aux/gpu/
+  intel's ambiguous recipes (since 11-11) failed there too. Fixed
+  2026-11-29 (gcc 8561ddfc6, main 4bbc3a122): mkkencc reads mk's messages,
+  build-kencc.sh no longer ends without a word under set -e when no status
+  line exists (check-gccmk.log stayed empty), DIRS for short runs; tried
+  with a missing directory, a clean run and a failing recipe. **kencc closed 2026-11-29**: the first green
   kencc stage since 11-24 (`dist/bin/check kencc` on main 3c53d4b34, 4 CPUs:
   685 programs, the kernel pc64, 68 min). Two causes: (1) boot-cli.sh's src9
   forward was `guestfwd=...-tcp:`, one chardev connection made at QEMU's
@@ -588,7 +595,10 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   and failed on (2) alone. **Still open, untried since:** run 2 of 11-23
   (`SMP=8 MEM=4096`) lost the root's connection (guestfwd 10.0.2.100:564,
   still `-tcp:`, one connection by bootrc) after ~25 min; not seen with 4
-  CPUs. gccmk's run on main: started 2026-11-29 08:25.
+  CPUs. gccmk's run on main (2026-11-29 08:25-12:57, 619 programs): two
+  failures, fixed in main ccf79e5e9 (audio/readtags and zuke's mkplist name
+  libtags, which only tags.h's #pragma lib named; aux/gpu/intel's objects by
+  their own names); a full rerun with the fixed harness is next.
 - **Kernel heap exhausted** (2026-11-23, installed 9space in `~/9space`, KVM,
   4 CPUs, 4 GB): during the 4th gccmk run over all of `/sys/src` in one boot
   (runs 3 and 4 piped `gcc -E` of every file through grep, megabytes each)
