@@ -63,12 +63,12 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "64ac28b8e4c422d40658df513bc1e36e286956ad",
+			"commit": "5e24abaee8de82c1ab5b1072e3c1a4a675a43b89",
 			"path": "TREE"
 		},
 		"tree-gcc": {
 			"branch": "gcc",
-			"commit": "2d8d9cd69c597ddbd4e46ca96c7767cc9afe4af0",
+			"commit": "4efc262579122c47411b53f3f8cbf5ac4b37010f",
 			"path": "TREE_GCC"
 		},
 		"tree-nix": {
@@ -78,7 +78,7 @@
 		},
 		"tree-riscv": {
 			"branch": "riscv",
-			"commit": "f56a1c99ea45873d15c2856ff82374c22ac3c77a",
+			"commit": "87ca1cf4b85c6a3431e676bac44d2e1f505dc96e",
 			"path": "TREE_RISCV"
 		},
 		"tree-upstream": {
