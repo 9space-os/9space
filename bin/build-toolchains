@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# build-toolchains [-n] [-from STEP] [ARCH...]: gcc, Rust, Go and clang for 9front, from
-# scratch, in the one order that works (wiki: Building). ARCH: amd64 386 arm64
-# (default all three). Needs the sources: dist/bin/repos --sources. Only the
+# build-toolchains [-n] [-only LIST] [-from STEP] [ARCH...]: gcc, Rust, Go and clang for
+# 9front, from scratch, in the one order that works (wiki: Building). ARCH: amd64 386
+# arm64 (default all three). -only: some of them, comma-separated (gcc,rust,go,clang);
+# tree-base runs when gcc, Rust or clang is among them; Rust needs gcc's cross
+# compilers, so -only rust without gcc wants a gcc already built for each ARCH. Needs the sources: dist/bin/repos --sources. Only the
 # toolchains: the tree of an installation profile is dist/bin/build-profile's.
 #
 #   tree-base      of the tree only what the toolchains are built against (gcc's
@@ -29,17 +31,24 @@
 # only. One run at a time.
 set -e
 HERE=$(cd -P "$(dirname "$0")/.." && pwd -P)
-dry=0 from=
+dry=0 from= only=gcc,rust,go,clang
 while [ $# -gt 0 ]; do
 	case $1 in
 	-n)	dry=1; shift ;;
 	-from)	from=$2; shift 2 ;;
-	-*)	echo "usage: build-toolchains [-n] [-from STEP] [ARCH...]" >&2; exit 2 ;;
+	-only)	only=$2; shift 2 ;;
+	-*)	echo "usage: build-toolchains [-n] [-only gcc,rust,go,clang] [-from STEP] [ARCH...]" >&2; exit 2 ;;
 	*)	break ;;
 	esac
 done
 arches=("$@")
 [ ${#arches[@]} -gt 0 ] || arches=(amd64 386 arm64)
+# -only: the toolchains of this run
+for t in ${only//,/ }; do
+	case $t in gcc|rust|go|clang) ;; *) echo "build-toolchains: -only: no toolchain $t (gcc rust go clang)" >&2; exit 2 ;; esac
+done
+want(){ case ,$only, in *,$1,*) return 0 ;; esac; return 1; }
+want gcc || want rust || want go || want clang || { echo "build-toolchains: -only names none" >&2; exit 2; }
 . "$HERE/lib/tree-build.sh"	# TREE, GCC_DIR, RUST_DIR, GO_DIR, CLANG_DIR; tb_groups, tb_projects
 LOGS=$HERE/logs
 mkdir -p "$LOGS"
@@ -58,13 +67,16 @@ tree-first) from=tree-base ;;
 tree) echo "build-toolchains: the tree is not built here any more: dist/bin/build-profile PROFILE ${arches[*]}" >&2; exit 2 ;;
 esac
 if [ -n "$from" ]; then
-	steps="tree-base"
-	for a in "${arches[@]}"; do steps="$steps gcc-$a"; done
-	steps="$steps rust-stage1"
-	for a in "${arches[@]}"; do steps="$steps llvm-$a rustc-$a stage1-again-$a cargo-$a install-$a"; done
-	for a in "${arches[@]}"; do steps="$steps go-$a"; done
-	steps="$steps clang-host"
-	for a in "${arches[@]}"; do steps="$steps clang-$a"; done
+	steps=
+	{ want gcc || want rust || want clang; } && steps="tree-base"
+	want gcc && for a in "${arches[@]}"; do steps="$steps gcc-$a"; done
+	if want rust; then
+		steps="$steps rust-stage1"
+		for a in "${arches[@]}"; do steps="$steps llvm-$a rustc-$a stage1-again-$a cargo-$a install-$a"; done
+	fi
+	want go && for a in "${arches[@]}"; do steps="$steps go-$a"; done
+	want clang && steps="$steps clang-host"
+	want clang && for a in "${arches[@]}"; do steps="$steps clang-$a"; done
 	case " $steps " in *" $from "*) ;; *)
 		echo "build-toolchains: no step $from in this run; the steps: $steps" >&2; exit 2 ;; esac
 fi
@@ -116,10 +128,17 @@ treebase(){
 	done
 	exec 9>&-
 }
-step tree-base treebase
-for a in "${arches[@]}"; do
+# Rust without gcc in this run: gcc's cross compilers built before (GCC_DIR/build)
+if want rust && ! want gcc; then
+	for a in "${arches[@]}"; do
+		[ -d "$GCC_DIR/out/$a" ] || { echo "build-toolchains: -only rust needs gcc for $a ($GCC_DIR/out/$a): add gcc" >&2; exit 2; }
+	done
+fi
+{ want gcc || want rust || want clang; } && step tree-base treebase
+want gcc && for a in "${arches[@]}"; do
 	step gcc-$a env objtype=$a bash -c "cd '$GCC_DIR' && ./build.sh cross hostlibs native plan9"
 done
+if want rust; then
 step rust-stage1 bash -c "cd '$RUST_DIR/rust' && ./x build --stage 1 library --target $all"
 for a in "${arches[@]}"; do
 	t=$(rtarget "$a")
@@ -129,16 +148,17 @@ for a in "${arches[@]}"; do
 	step cargo-$a env objtype=$a bash -c "cd '$RUST_DIR' && scripts/build-cargo.sh"
 	step install-$a env objtype=$a bash -c "cd '$RUST_DIR' && scripts/install.sh"
 done
+fi
 host=1
-for a in "${arches[@]}"; do
+want go && for a in "${arches[@]}"; do
 	step go-$a env objtype=$a HOST=$host bash -c "cd '$GO_DIR' && scripts/build.sh && scripts/install.sh"
 	host=0
 done
-step clang-host bash -c "cd '$CLANG_DIR' && ./build.sh host"
-for a in "${arches[@]}"; do
+want clang && step clang-host bash -c "cd '$CLANG_DIR' && ./build.sh host"
+want clang && for a in "${arches[@]}"; do
 	step clang-$a env objtype=$a bash -c "cd '$CLANG_DIR' && ./build.sh sysroot runtimes native"
 done
 if [ $dry = 0 ]; then
-	echo "$(date +%H:%M) build-toolchains: done (${arches[*]})"
+	echo "$(date +%H:%M) build-toolchains: done (${only//,/ }; ${arches[*]})"
 	echo "next: the tree of a profile, e.g. dist/bin/build-profile full; then dist/bin/mkcd full"
 fi

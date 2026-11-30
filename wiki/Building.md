@@ -111,6 +111,16 @@ dist/bin/build-toolchains -from rustc-386
 
 (`-from tree-first`, the step's old name, still works: it means `tree-base`.)
 
+Only some of the toolchains: `-only` with a comma-separated list of `gcc`,
+`rust`, `go`, `clang` (the others' steps are left out; `tree-base` runs when gcc,
+Rust or clang is among them). Rust is built with gcc's cross compilers: `-only
+rust` without `gcc` refuses to start unless gcc was built before for each arch.
+
+```sh
+dist/bin/build-toolchains -only go              # Go for amd64 386 arm64, nothing else
+dist/bin/build-toolchains -only gcc,rust amd64  # gcc and Rust for amd64
+```
+
 ## 4. The tree of a profile
 
 ```sh

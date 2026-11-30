@@ -54,8 +54,8 @@ the attic into git: a copy of 9space must carry no GPL material.
 - `fetch [-n]`: the archives of `distfiles.list` into `distfiles/`, checked by sha256.
 - `cacert [-n]`: the CA roots to curl's newest `cacert-DATE.pem` (DISTFILES and
   `distfiles.list`), before each release.
-- `build-toolchains [-n] [-from STEP] [ARCH...]`: the toolchains from scratch
-  (the tree's base for them, gcc, Rust, Go), one log per step in `dist/logs/`; the
+- `build-toolchains [-n] [-only gcc,rust,go,clang] [-from STEP] [ARCH...]`: the toolchains from scratch
+  (the tree's base for them, gcc, Rust, Go, clang; `-only` some of them), one log per step in `dist/logs/`; the
   build the wiki's Building page describes. Keep the two in step, and
   wiki/Building-by-hand.md (the single steps) too.
 - `build-profile [-n] [-check] [-cd [mkcd options]] PROFILE [ARCH...]`: the tree for one
