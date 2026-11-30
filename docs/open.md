@@ -437,11 +437,15 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
 - Go: after `syscall.Exec` the other procs go on and hold the inherited
   fds (a parent never sees EOF); the exit-message patch to carry to each
   release, the vendored `x/sys/plan9` still old.
-- riscv64: no ISO, the tree never built itself there. (Long double math
-  for binary128, arm64 and riscv64: done on gcc 95dc8c35e, 2026-11-30:
-  musl had placeholders in 15 files, now FreeBSD msun's ld128 code, tested
-  against MPFR by the guest suite's ldbltest; with it build.exe -D's
-  dropped Append members, gcc b749b49d2. Not yet in main or riscv.)
+- riscv64: no ISO yet. Done 2026-11-30: the tree builds itself (QEMU
+  virt, build-self.sh: all programs and the four kernels, 838 files; 6229
+  objects as on Linux, 103 differ in the known classes); long double math
+  for binary128 (arm64, riscv64: FreeBSD msun's ld128, ldbltest against
+  MPFR) in main and riscv; the VisionFive 2 passes /tests/run with riscv's
+  c97cab437 kernel (42 s). Open: the arm64 cases of the rc kernel steps
+  are untested (no arm64 self-build run); after u-boot's `loady` (YMODEM)
+  the console's input was dead too, but only with bootargs left: vf2load
+  now clears them (b402d0810), YMODEM itself not tried again.
 - `build.exe` built with Go on 9space: done on the X1 (build-tool.rc,
   2026-11-25, MEMORY "build installiert"); its md5 differs from the Linux
   build (Go version and buildid still to compare; wiki Toolchains says so).

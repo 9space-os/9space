@@ -18,7 +18,14 @@ U-Boot are GPL and only read for facts (register meanings), never copied.
 (CH340 on the B550 host, `/dev/serial/by-id/usb-1a86_USB2.0-Ser_-if00-port0`),
 fetches the kernel by TFTP from the host (dnsmasq, root `cache/hw/tftp`), arms
 the JH7110 watchdog (`WDT=seconds`: the board resets itself, so no power
-cycle is needed), boots it and logs to `cache/hw/vf2.log`.
+cycle is needed), boots it and logs to `cache/hw/vf2.log`. Before `bootm` it
+clears u-boot's Linux `bootargs` and sets the device tree's memory, as the
+card's boot2 does: with the bootargs left the console prints but takes no
+input, without `fdt memory` the kernel sees 4 GB of the 8. The board's
+system starts the MCP server from `/cfg/vf2/cpurc` (port 8090, the token
+in `/cfg/vf2/mcptoken` = `cache/hw/vf2-mcptoken`): `MCPURL=http://vf2:8090/mcp
+MCPTOKEN=... sys/src/build/host/guest/mcp.py rc 'cmd'` runs commands on it,
+`echo reboot >/dev/reboot` restarts it without the console.
 
 ## Installing 9space onto the card from the board
 
