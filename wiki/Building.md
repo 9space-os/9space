@@ -74,7 +74,7 @@ knows it.
 ## 3. Toolchains
 
 ```sh
-dist/bin/build-toolchains            # amd64 386 arm64; or name the architectures
+dist/bin/build-toolchains            # amd64 386 arm64; or name the architectures (riscv64 too)
 ```
 
 It builds gcc, Rust, Go and clang for 9space, and of the tree only what they are built
@@ -442,14 +442,15 @@ file not yet in git would be lost too. It does not start while a build runs.
 
 ## Not in `build-toolchains`
 
-- **riscv64's toolchains**: the tree builds riscv64 on `main` since
-  2026-11-28 (`dist/bin/build-all riscv64`, `dist/bin/build-profile PROFILE
-  riscv64`; QEMU virt and the VisionFive 2), but `build-toolchains` does not
-  make its gcc yet. It needs `riscv64-linux-gnu-gcc`, see
-  [[Host-requirements]]:
+- **Rust for riscv64**: `build-toolchains riscv64` makes its gcc, Go and
+  clang (tree-base, `gcc-riscv64`, `go-riscv64`, `clang-host`, `clang-riscv64`;
+  gcc needs `riscv64-linux-gnu-gcc`, see [[Host-requirements]]), but no Rust:
+  there is a stage-1 std for `riscv64gc-unknown-plan9`, but no LLVM, rustc or
+  `install.sh` case for 9space on riscv64 yet, so its Rust steps are left out
+  with a note. riscv64 is not among the default architectures: name it.
 
   ```sh
-  (cd toolchain/gcc && objtype=riscv64 ./build.sh cross hostlibs native plan9)   # ~30 min
+  dist/bin/build-toolchains riscv64      # gcc ~30 min, Go, clang
   dist/bin/build-all riscv64
   ```
 - **Self-hosting**: the tree built inside 9space with the native gcc,

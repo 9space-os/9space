@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # build-toolchains [-n] [-only LIST] [-from STEP] [ARCH...]: gcc, Rust, Go and clang for
 # 9front, from scratch, in the one order that works (wiki: Building). ARCH: amd64 386
-# arm64 (default all three). -only: some of them, comma-separated (gcc,rust,go,clang);
+# arm64 riscv64 (default amd64 386 arm64; riscv64 needs riscv64-linux-gnu-gcc, and has
+# no Rust yet: no LLVM and no rustc for it, its steps are left out with a note). -only: some of them, comma-separated (gcc,rust,go,clang);
 # tree-base runs when gcc, Rust or clang is among them; Rust needs gcc's cross
 # compilers, so -only rust without gcc wants a gcc already built for each ARCH. Needs the sources: dist/bin/repos --sources. Only the
 # toolchains: the tree of an installation profile is dist/bin/build-profile's.
@@ -58,8 +59,16 @@ if [ $dry = 0 ]; then
 fi
 
 rtarget(){ case $1 in amd64) echo x86_64-unknown-plan9;; 386) echo i686-unknown-plan9;; arm64) echo aarch64-unknown-plan9;;
-	*) echo "build-toolchains: no architecture $1 (amd64 386 arm64)" >&2; exit 2;; esac; }
+	riscv64) echo riscv64gc-unknown-plan9;;
+	*) echo "build-toolchains: no architecture $1 (amd64 386 arm64 riscv64)" >&2; exit 2;; esac; }
 for a in "${arches[@]}"; do rtarget "$a" >/dev/null; done
+# Rust's arches: riscv64 has a stage-1 std, but no LLVM, rustc or install.sh case
+# for 9front yet (toolchain/rust NOTES): its Rust steps are left out
+rarches=()
+for a in "${arches[@]}"; do [ $a = riscv64 ] || rarches+=("$a"); done
+if want rust && [ ${#rarches[@]} -lt ${#arches[@]} ]; then
+	echo "build-toolchains: no Rust for riscv64 yet (no LLVM or rustc for it): its Rust steps are left out"
+fi
 # -from: one of the steps of this run (an unknown name would skip them all)
 # the steps' old names: tree-first is tree-base now, tree is build-profile's
 case $from in
@@ -68,11 +77,11 @@ tree) echo "build-toolchains: the tree is not built here any more: dist/bin/buil
 esac
 if [ -n "$from" ]; then
 	steps=
-	{ want gcc || want rust || want clang; } && steps="tree-base"
+	{ want gcc || want clang || { want rust && [ ${#rarches[@]} -gt 0 ]; }; } && steps="tree-base"
 	want gcc && for a in "${arches[@]}"; do steps="$steps gcc-$a"; done
 	if want rust; then
-		steps="$steps rust-stage1"
-		for a in "${arches[@]}"; do steps="$steps llvm-$a rustc-$a stage1-again-$a cargo-$a install-$a"; done
+		[ ${#rarches[@]} -gt 0 ] && steps="$steps rust-stage1"
+		for a in "${rarches[@]}"; do steps="$steps llvm-$a rustc-$a stage1-again-$a cargo-$a install-$a"; done
 	fi
 	want go && for a in "${arches[@]}"; do steps="$steps go-$a"; done
 	want clang && steps="$steps clang-host"
@@ -112,7 +121,7 @@ step(){
 }
 
 all=x86_64-unknown-linux-gnu
-for a in "${arches[@]}"; do all=$all,$(rtarget "$a"); done
+for a in "${rarches[@]}"; do all=$all,$(rtarget "$a"); done
 
 # of the tree what the toolchains need, with build-all's lock (the tree's objects):
 # a function, under step's if (no set -e): every command checked
@@ -130,17 +139,17 @@ treebase(){
 }
 # Rust without gcc in this run: gcc's cross compilers built before (GCC_DIR/build)
 if want rust && ! want gcc; then
-	for a in "${arches[@]}"; do
+	for a in "${rarches[@]}"; do
 		[ -d "$GCC_DIR/out/$a" ] || { echo "build-toolchains: -only rust needs gcc for $a ($GCC_DIR/out/$a): add gcc" >&2; exit 2; }
 	done
 fi
-{ want gcc || want rust || want clang; } && step tree-base treebase
+{ want gcc || want clang || { want rust && [ ${#rarches[@]} -gt 0 ]; }; } && step tree-base treebase
 want gcc && for a in "${arches[@]}"; do
 	step gcc-$a env objtype=$a bash -c "cd '$GCC_DIR' && ./build.sh cross hostlibs native plan9"
 done
-if want rust; then
+if want rust && [ ${#rarches[@]} -gt 0 ]; then
 step rust-stage1 bash -c "cd '$RUST_DIR/rust' && ./x build --stage 1 library --target $all"
-for a in "${arches[@]}"; do
+for a in "${rarches[@]}"; do
 	t=$(rtarget "$a")
 	step llvm-$a env objtype=$a bash -c "cd '$RUST_DIR' && scripts/build-llvm.sh"
 	step rustc-$a bash -c "cd '$RUST_DIR/rust' && ./x build --stage 2 --host $t --target $t compiler/rustc src/tools/rustdoc src/tools/rustfmt src/tools/clippy"
