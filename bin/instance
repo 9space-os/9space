@@ -255,7 +255,7 @@ update(){
 	fi
 	echo "instance: putting the build on ($(basename "$ARCHIVE"))" >&2
 	serve "$CLI_DIR"
-	job update "rm -rf /tmp/up && mkdir /tmp/up && cd /tmp/up && hget http://10.0.2.2:$SERVE_PORT/$(basename "$ARCHIVE") | gunzip | tar x && rc apply.rc && cd / && rm -rf /tmp/up"
+	job update "rm -rf /tmp/up && mkdir /tmp/up && cd /tmp/up && hget http://10.0.2.2:$SERVE_PORT/$(basename "$ARCHIVE") | gunzip | tar xT && rc apply.rc && cd / && rm -rf /tmp/up"
 	unserve
 	echo "instance: rebooting into the update" >&2
 	mcp rc 'fshalt -r' 20 >/dev/null 2>&1 || true

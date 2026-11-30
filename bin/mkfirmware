@@ -6,7 +6,7 @@
 # The firmware alone (the CDs and update archives carry it too, unless FIRMWARE=0):
 # to bring a machine's firmware up to date, or one installed without it, as an update:
 #
-#	mkdir /tmp/fw && cd /tmp/fw && tar xzf /path/to/9space-firmware.tgz && rc apply.rc
+#	mkdir /tmp/fw && cd /tmp/fw && tar xzTf /path/to/9space-firmware.tgz && rc apply.rc
 #
 # (apply.rc copies root/, i.e. /lib/firmware, over the system: dist/lib/updatepack.py).
 #   -o FILE   default $CLI_DIR/9space-firmware.tgz

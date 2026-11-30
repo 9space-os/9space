@@ -71,6 +71,17 @@ apply = '''#!/bin/rc
 rfork ne
 here=`{pwd}
 test -d $here/root || { echo apply: no root/ here >[1=2]; exit noroot }
+# tar keeps the archive's modes only with -T: unpacked without it, each file
+# and directory takes the mask of the directory it was unpacked in, and the
+# copy below would put that onto the system (unpacked under a private /tmp:
+# /amd64/bin 700, nobody but its owner gets in)
+for(d in $here/root/*){
+	m=`{ls -ld $d}
+	if(test -d $d && ! ~ $m(1) d-r?xr?xr?x){
+		echo apply: $d is $m(1), not open to all as in the archive: unpack it with tar xT >[1=2]
+		exit modes
+	}
+}
 %(gone)scat $here/MANIFEST
 fs=()
 for(s in /srv/hjfs.cmd /srv/cwfs.cmd)
@@ -87,7 +98,13 @@ for(t in %(a)s/rust %(a)s/go %(a)s/clang %(a)s/gnu)
 		rm -rf /$t
 	}
 echo apply: copying root/ over /
-dircp $here/root / || { echo apply: copy failed >[1=2]; exit copy }
+# onto the file server's /tmp, not the user's $home/tmp bound over it (this
+# namespace is ours: rfork n above); root/ reached by a name outside /tmp first
+bind $here /n/apply
+unmount /tmp >[2]/dev/null
+# root/'s entries, not root/ itself (dircp's "."): its mode would go onto /
+@{builtin cd /n/apply/root && tar cif /fd/1 *} | @{builtin cd / && tar xTf /fd/0} || { echo apply: copy failed >[1=2]; exit copy }
+here=/n/apply
 %(remove)sif(test -e $here/root/%(a)s/%(k)s && 9fs 9fat >[2]/dev/null){
 	if(test -e /n/9fat/%(k)s)
 		cp /n/9fat/%(k)s /n/9fat/%(k)s.orig

@@ -369,7 +369,7 @@ dist/bin/mkfirmware [-u]            # cache/cli/9space-firmware.tgz: WLAN and GP
 On the machine (both archives the same way):
 
 ```rc
-mkdir /tmp/up && cd /tmp/up && tar xzf /path/to/9space-update-full.amd64.tgz && rc apply.rc
+mkdir /tmp/up && cd /tmp/up && tar xzTf /path/to/9space-update-full.amd64.tgz && rc apply.rc
 fshalt -r
 ```
 
@@ -384,7 +384,7 @@ mkdir -p cache/up && ln -sf "$PWD"/cache/cli/9space-update-full-mcp-browser.amd6
 ```
 
 ```rc
-mkdir /tmp/up && cd /tmp/up && hget http://HOSTADDR:18099/up.tgz | gunzip | tar x && rc apply.rc
+mkdir /tmp/up && cd /tmp/up && hget http://HOSTADDR:18099/up.tgz | gunzip | tar xT && rc apply.rc
 ```
 
 Through 9front-mcp (an agent's way, `tree/sys/src/build/host/guest/mcp.py` with

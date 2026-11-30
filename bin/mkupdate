@@ -19,7 +19,7 @@
 # build, the same fingerprint; dist/bin/instance tells by it whether a machine has
 # this build). On the machine:
 #
-#	mkdir /tmp/up && cd /tmp/up && tar xzf /path/to/the.tgz && rc apply.rc
+#	mkdir /tmp/up && cd /tmp/up && tar xzTf /path/to/the.tgz && rc apply.rc
 #
 # apply.rc copies root/ over / (the file server's permission checks off meanwhile:
 # hjfs or cwfs "allow"), puts the kernel into 9fat (the old one as 9pc64.orig, 386:
