@@ -537,6 +537,12 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   waits 5 minutes for MCP and fails), and `monitor=virtiogpu` while
   `instance` gives QEMU `-vga std` (set to `vesa`). `instance install`
   should finish the disk itself (plan9.ini, token, the start line).
+- Updates on gefs (2026-11-30, dist 8503c8a): apply.rc's files come out
+  `sys glenda` (gefs lets glenda set the mode but not the group sys: the
+  owner is no group leader of it); hjfs and cwfs get "allow", gefs has no
+  such switch (its permissive mount `%main` is only for the adm group).
+  Harmless so far; files owned by other users (adm, bootes) the update
+  cannot write there.
 - MCP: `aux/pstate` started inside an rc call keeps the call open until its timeout
   (the server waits on the call's stdout, which the background proc holds).
 
