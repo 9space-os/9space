@@ -704,6 +704,14 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   (patch-upstream 0068, 2026-11-27). gccmk again
   on the test host with the fix: all of 9front's mkfiles build (mp3enc
   fixed after it), the kernel heap 5.7 -> 7.1 MB through the run.
+- Sporadic, 2026-11-30 (main 03cb9e6a1, amd64): tests/guest hung once in four
+  runs in apegnutest's testmanyfds, after "fwide on a stream from the heap",
+  i.e. in "8 threads fopen and fclose at once" (pthread_create/join, each
+  thread fopen/fclose 100 times; APE's per-FILE locks of 32bab4bc8): no rc
+  prompt for 60 s, the guest's state lost with TMPD. Three reruns passed
+  (350/350). A deadlock in APE's stdio or pthread code is likely; not seen
+  before in the logs kept. To do: reproduce in a loop (the test alone, many
+  runs) and take the threads' stacks (sys/src/build/host/debug/thread-dump.py).
 - Sporadic, cause not found: tests/boot with an empty console (L1583;
   boot-cli now keeps `$CLI_DIR/serial.log`, written by QEMU, to tell a
   silent guest from a lost pty), wayland "wlvk subsurface" (L1623), wlan
