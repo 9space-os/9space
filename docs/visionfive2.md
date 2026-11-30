@@ -3,7 +3,8 @@
 Goal: 9space on the StarFive VisionFive 2 (v1.3b, JH7110, 8 GB) as a complete
 system — booted from its SD card, root on the card or over the network, the
 desktop (wsys, ui) on HDMI with a USB keyboard and mouse. Kernel `9vf`,
-branch `riscv`, worktree `tree-riscv` (debug kernels in `tree-vf`).
+built from the tree (`main`); branch `riscv` (`tree-riscv`) for work not merged
+yet, debug kernels in `tree-vf`.
 
 Rules for the board: the SD card is ours to write (U-Boot `fatwrite mmc 1:3`,
 or on the host); the NVMe SSD (a Debian) is off limits — no writes, no tests on
@@ -24,13 +25,20 @@ cycle is needed), boots it and logs to `cache/hw/vf2.log`.
 The board installs its own card, as 9front's installer does: no card reader,
 and the whole card (here 256 GB) becomes the root. On the host:
 
-1. Build riscv64 (`CC=gcc ARCH=riscv64 sys/src/cmd/build/build.exe` in
-   tree-riscv) and the native toolchains against it (`objtype=riscv64
-   ./build.sh native` in toolchain/gcc; it relinks what is older than the
-   tree's libap.a).
-2. Stage the distribution: `objtype=riscv64 DEV=gcc,go MCP=1
-   sys/src/build/host/guest/stage-dist.sh $CACHE/hw/vf2dist` (clang needs
-   every machine's runtimes built against tree-riscv: left out for now), and
+1. Build riscv64 and its native toolchains from the tree (`TREE`, branch
+   `main`, which carries the port): `dist/bin/build-toolchains riscv64` (the
+   tree's base, gcc, Go and clang for riscv64; Rust has no riscv64 yet), then
+   the whole tree, `CC=gcc ARCH=riscv64 sys/src/cmd/build/build.exe -D` in
+   `TREE`. After a change to APE (a newer `riscv64/lib.gcc/ape/libap.a`)
+   the native toolchains are linked again: `objtype=riscv64 ./build.sh
+   native` in toolchain/gcc (it relinks what is older than libap.a), and
+   after a change to APE's headers clang as well: `objtype=riscv64
+   ./build.sh sysroot runtimes native` in toolchain/clang. stage-dist
+   refuses a toolchain older than libap.a or APE's headers. The board's kernels (`9vf`, its plan9.ini kernels) come from
+   `TREE` as well; branch `riscv` (`tree-riscv`) holds only what is not
+   merged yet, so a kernel with such a fix is built there the same way.
+2. Stage the distribution: `objtype=riscv64 DEV=gcc,go,clang MCP=1
+   sys/src/build/host/guest/stage-dist.sh $CACHE/hw/vf2dist` in `TREE`, and
    serve it: `$CLI_DIR/ufs -root=$CACHE/hw/vf2dist -addr=:5661`.
 3. The network root for the installer: `objtype=riscv64
    sys/src/build/host/guest/gen-ufs-root.sh $CACHE/hw/vf2root $CACHE/hw/vf2extra`
