@@ -709,9 +709,23 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   i.e. in "8 threads fopen and fclose at once" (pthread_create/join, each
   thread fopen/fclose 100 times; APE's per-FILE locks of 32bab4bc8): no rc
   prompt for 60 s, the guest's state lost with TMPD. Three reruns passed
-  (350/350). A deadlock in APE's stdio or pthread code is likely; not seen
-  before in the logs kept. To do: reproduce in a loop (the test alone, many
-  runs) and take the threads' stacks (sys/src/build/host/debug/thread-dump.py).
+  (350/350). Not seen before in the logs kept. Not reproduced on
+  2026-11-30: apegnutest alone 400 times in one guest (SMP 4, 256 MB), then
+  /tests/run's whole list 100 times in another (reservetest's memory
+  pressure just before apegnutest each round), each apegnutest under a
+  watchdog (120 s, then ps, /proc/N/regs, tests/gpu/kstacks.rc): no hang, no
+  FAIL of apegnutest (cache/hang/extra/tests/hangloop). Reading flockfile.c,
+  _IO_newfile.c, pthread.c's create/join/threadend and the kernel's
+  semacquire found no lost wakeup. To do: such a watchdog in run.rc for
+  apegnutest, so that the next hang in tests/guest leaves its stacks.
+- segtest's dma32 and dma32c (8 MB, contiguous, below 4 GB) fail once a
+  guest has run /tests/run's list ~35 times (2026-11-30, 256 MB guest):
+  1319 of 42483 user pages in use, 40894 free, but no free run of 2048
+  pages; fixedseg (devsegment.c) skips used pages and image-cached ones,
+  as 9front's does. Fragmentation, not a leak (the counts stay). Only a
+  long-running system with little memory meets it (one above 4 GB keeps
+  the low pages for dma32); aux/rtw89 on such a system would not get its
+  buffers. To do: decide whether dma32 needs pages kept from boot.
 - Sporadic, cause not found: tests/boot with an empty console (L1583;
   boot-cli now keeps `$CLI_DIR/serial.log`, written by QEMU, to tell a
   silent guest from a lost pty), wayland "wlvk subsurface" (L1623), wlan
