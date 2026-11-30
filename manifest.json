@@ -18,17 +18,17 @@
 		},
 		"clang": {
 			"branch": "main",
-			"commit": "52de08edb30467b068420421590b6ebec2c15310",
+			"commit": "7a0e6d6b5f4a665b74c7064f42907f5a7bdee970",
 			"path": "CLANG_DIR"
 		},
 		"gcc": {
 			"branch": "main",
-			"commit": "5a0e2d16f7a93cb5997915c415ba4161a4cdebb4",
+			"commit": "beddc8da1c64035d9150a24e9e25919661efd2f1",
 			"path": "GCC_DIR"
 		},
 		"go": {
 			"branch": "main",
-			"commit": "5ddb4f4aa9cc264e7b6c40263d716e8be0ebe77c",
+			"commit": "6391742b8d076403a13d4eb856f06a8e203ace6a",
 			"path": "GO_DIR"
 		},
 		"go/go": {
@@ -63,12 +63,12 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "61247b17e14e020be5852c8871a39a58dfc90339",
+			"commit": "70dc48bf006ba6166c5075a9c4a58f3bf47d37e6",
 			"path": "TREE"
 		},
 		"tree-gcc": {
 			"branch": "gcc",
-			"commit": "a6246058c81b49165817e2ce2b20b18a55dcd352",
+			"commit": "0e8164f33efd96db729f5f86a0885ef6965d6aa7",
 			"path": "TREE_GCC"
 		},
 		"tree-nix": {
@@ -78,7 +78,7 @@
 		},
 		"tree-riscv": {
 			"branch": "riscv",
-			"commit": "61247b17e14e020be5852c8871a39a58dfc90339",
+			"commit": "c97cab4373cea060ace74320d5adebddd0a5a8ae",
 			"path": "TREE_RISCV"
 		},
 		"tree-upstream": {
