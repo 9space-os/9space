@@ -716,8 +716,8 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   watchdog (120 s, then ps, /proc/N/regs, tests/gpu/kstacks.rc): no hang, no
   FAIL of apegnutest (cache/hang/extra/tests/hangloop). Reading flockfile.c,
   _IO_newfile.c, pthread.c's create/join/threadend and the kernel's
-  semacquire found no lost wakeup. To do: such a watchdog in run.rc for
-  apegnutest, so that the next hang in tests/guest leaves its stacks.
+  semacquire found no lost wakeup. No watchdog in run.rc (user,
+  2026-11-30): a recurrence is reproduced by hand as above.
 - segtest's dma32 and dma32c (8 MB, contiguous, below 4 GB) fail once a
   guest has run /tests/run's list ~35 times (2026-11-30, 256 MB guest):
   1319 of 42483 user pages in use, 40894 free, but no free run of 2048
