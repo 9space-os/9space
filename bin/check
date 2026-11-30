@@ -95,8 +95,9 @@ if [ "$CHECK_LOCKED" != 1 ]; then
 	flock -n 9 || { echo "check: build-all, build-profile, mkcd or build-toolchains runs" >&2; exit 1; }
 fi
 export CHECK_LOCKED=1	# the stages' mkupdate (instance up) under this lock
-# one guest at a time: none of this distribution's may run (its QEMU names CLI_DIR's files)
-if pgrep -af qemu-system | grep -qF "$CLI_DIR"; then
+# one guest at a time: none of this distribution's may run (its QEMU names CLI_DIR's files:
+# "CLI_DIR/", so a private CLI_DIR beside it, cache/cli-riscv, does not count)
+if pgrep -af qemu-system | grep -qF "$CLI_DIR/"; then
 	echo "check: a guest of $CLI_DIR runs (one at a time)" >&2
 	exit 1
 fi
