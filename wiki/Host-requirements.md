@@ -65,11 +65,12 @@ pacman -S --needed rustup cmake ninja && rustup default stable
 | e2fsprogs (`mkfs.ext4`, `debugfs`) | self-hosting build, toolchain tests in the guest | |
 | ImageMagick (`convert`) | disk images (`mkdisk.sh`) | |
 | xorriso | checking the CD (`check-install.py`) | |
+| MPFR, GMP (headers), libquadmath | the reference table of the guest suite's long double test on arm64 and riscv64 (`sys/src/build/host/tests/guest/ldblgen.c`, built with the host's gcc); without them the test says it is skipped | MPFR 4.2 |
 
 Arch Linux:
 
 ```sh
-pacman -S --needed qemu-full edk2-ovmf mtools e2fsprogs imagemagick libisoburn grub rsync
+pacman -S --needed qemu-full edk2-ovmf mtools e2fsprogs imagemagick libisoburn grub rsync mpfr gmp libquadmath
 ```
 
 ## Real machines by PXE

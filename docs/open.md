@@ -437,8 +437,11 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
 - Go: after `syscall.Exec` the other procs go on and hold the inherited
   fds (a parent never sees EOF); the exit-message patch to carry to each
   release, the vendored `x/sys/plan9` still old.
-- riscv64: no ISO, the tree never built itself there, musl without real
-  quad `expl`/`logl`/`log1pl`.
+- riscv64: no ISO, the tree never built itself there. (Long double math
+  for binary128, arm64 and riscv64: done on gcc 95dc8c35e, 2026-11-30:
+  musl had placeholders in 15 files, now FreeBSD msun's ld128 code, tested
+  against MPFR by the guest suite's ldbltest; with it build.exe -D's
+  dropped Append members, gcc b749b49d2. Not yet in main or riscv.)
 - `build.exe` built with Go on 9space: done on the X1 (build-tool.rc,
   2026-11-25, MEMORY "build installiert"); its md5 differs from the Linux
   build (Go version and buildid still to compare; wiki Toolchains says so).
