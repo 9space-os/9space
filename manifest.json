@@ -3,7 +3,7 @@
 	"parts": {
 		"browser": {
 			"branch": "main",
-			"commit": "c8f88aa6686fe4d2fb68b05b51bacf6d5f85d2f0",
+			"commit": "0ca9b08d50178dccb987c9ddd5f9a96a2300951e",
 			"path": "BROWSER_DIR"
 		},
 		"browser/mozjs": {
@@ -63,12 +63,12 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "08e9e455b6beb9cdfe85fb46024f865c9b0a31ed",
+			"commit": "61247b17e14e020be5852c8871a39a58dfc90339",
 			"path": "TREE"
 		},
 		"tree-gcc": {
 			"branch": "gcc",
-			"commit": "c76dd9f21f5b555b10448b1ebb5cc36f30336a7d",
+			"commit": "a6246058c81b49165817e2ce2b20b18a55dcd352",
 			"path": "TREE_GCC"
 		},
 		"tree-nix": {
@@ -78,7 +78,7 @@
 		},
 		"tree-riscv": {
 			"branch": "riscv",
-			"commit": "8a7a638cea3f645da51b8b11f8b043b0b6c8fa10",
+			"commit": "61247b17e14e020be5852c8871a39a58dfc90339",
 			"path": "TREE_RISCV"
 		},
 		"tree-upstream": {
