@@ -524,6 +524,14 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   0e470dffe (boot/firmwareproto; tests/iso checks the CD against firmware.list);
   the B550 CD of 22:35 (mkcd -dev gcc,rust,go -mcp) holds all 674 files, check -iso ok;
   still to try on the B550: gpustart amdgpu straight from that CD.
+- MCP: a system installed from a `-mcp` CD does not start its MCP server
+  (2026-11-30, `~/9space` reinstalled with gefs from the X1 CD of
+  2026-11-29): the token and the start line are put into
+  `$home/lib/mcptoken` and `$home/lib/profile` by hand (on the instance:
+  `9front-mcp -http 'tcp!*!8090' -tokenfile $home/lib/mcptoken -disks -dir
+  $home` under `case terminal`, guarded by `ps | grep -s ' 9front-mcp$'`).
+  The installer or the CD should set it up (asking for the token or making
+  one), and `dist/bin/instance install` and `~/9space/run.sh` say what to do.
 - MCP: `aux/pstate` started inside an rc call keeps the call open until its timeout
   (the server waits on the call's stdout, which the background proc holds).
 
