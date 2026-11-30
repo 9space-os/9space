@@ -532,6 +532,11 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   $home` under `case terminal`, guarded by `ps | grep -s ' 9front-mcp$'`).
   The installer or the CD should set it up (asking for the token or making
   one), and `dist/bin/instance install` and `~/9space/run.sh` say what to do.
+  The installed plan9.ini also needs hand work for the instance: no
+  `nobootprompt` and no `user` (bootrc asks for both, so `instance up`
+  waits 5 minutes for MCP and fails), and `monitor=virtiogpu` while
+  `instance` gives QEMU `-vga std` (set to `vesa`). `instance install`
+  should finish the disk itself (plan9.ini, token, the start line).
 - MCP: `aux/pstate` started inside an rc call keeps the call open until its timeout
   (the server waits on the call's stdout, which the background proc holds).
 
