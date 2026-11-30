@@ -13,9 +13,12 @@ ROOT=$TREE
 . "$TREE/sys/src/build/lib/paths.sh"	# GCC_DIR, RUST_DIR, GO_DIR, CACHE, CLI_DIR (paths.env)
 
 # the build tool, with the host's go if it is not there
+# build.exe, built anew when missing or older than one of its Go sources (a merge
+# that changes build.go would otherwise run with the old tool)
 tb_buildexe(){
-	[ -x "$TREE/sys/src/cmd/build/build.exe" ] ||
-		(cd "$TREE/sys/src/cmd/build" && GO111MODULE=off go build -o build.exe .)
+	local d=$TREE/sys/src/cmd/build
+	[ -x "$d/build.exe" ] && [ -z "$(find "$d" -maxdepth 1 -name '*.go' -newer "$d/build.exe" -print -quit)" ] ||
+		(cd "$d" && GO111MODULE=off go build -o build.exe .)
 }
 
 # build.exe for ARCH, in the tree. arm64: the binutils of aarch64-linux-musl-cross
