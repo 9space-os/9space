@@ -57,9 +57,24 @@ details (`MEMORY.md` line numbers as of this date, "L").
     9front has none of.
   - OpenBSD: the drm_linux.c idr/xarray fix (`patches.md`) and older
     findings (fence-wait overflow, `min_array`, `dma_fence_chain_walk`;
-    L1107, L1124).
+    L1107, L1124). **Ready to send** (2026-11-30, checked against OpenBSD
+    HEAD 610cfc2f8d1d, drm_linux.c 1.150): cache/upstream/openbsd/SUBMIT.md,
+    four mails to tech@ (Cc jsg@): the idr/xa walk (userland-tested
+    against OpenBSD's tree.h: 40000 entries 14 s -> 0.5 ms), the fence-wait
+    timeout's negative return, reserved NULL entries that end xa_for_each
+    (i915's context_xa: contexts after a reserved slot never closed; found
+    on the way), min_array (cleanup, optional). Not built on OpenBSD:
+    build and test there before sending. dma_fence_chain_walk: no small
+    fix (needs get-unless-zero and delayed freeing), noted only.
   - Mesa: the zink vertex-buffer fix, its merge request text written
-    (`cache/mesa/upstream`, L1688).
+    (`cache/mesa/upstream`, L1688). **Ready to send** (2026-11-30, both
+    zink fixes, checked against Mesa main 5b06a721dd18, libzink builds):
+    cache/upstream/mesa/*/SUBMIT.md, branches in cache/upstream/src/mesa.
+    The vertex-buffer one only in part (main marks the vertex buffers dirty
+    on rebind now; the descriptor-refs loop still follows a mask optimal
+    keys do not update). Mesa's rules: commit messages, comments and MR
+    texts in the contributor's own words (no AI-written text), an
+    `Assisted-by: LLM` trailer: the user rewrites them before pushing.
   - wgpu: wgpu-core's Surface::present/discard return on an invalid
     (lost) device before they take the acquired texture, so the
     swapchain can never be destroyed (a panic in wgpu-hal); trunk has
@@ -72,7 +87,8 @@ details (`MEMORY.md` line numbers as of this date, "L").
   - Mesa: zink's read of deferred scissored clears (tree patch 0047:
     `zink_fb_clears_apply_region` applied them only when the read lay
     inside a scissor; main unchanged on 2026-11-19), its merge request
-    text in `cache/mesa/upstream/zink-read-applies-clears.md`.
+    text in `cache/mesa/upstream/zink-read-applies-clears.md`. Ready to
+    send, see the vertex-buffer item above.
   - Linux: amdgpu does not bound the firmware's `number_of_points` (L1453).
     **Fixed upstream** (checked 2026-11-30): mainline 7ba7655701c5
     ("drm/amdgpu: Clamp the ATIF backlight curve to its 99 points",
