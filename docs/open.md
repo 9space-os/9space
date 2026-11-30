@@ -723,9 +723,10 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   1319 of 42483 user pages in use, 40894 free, but no free run of 2048
   pages; fixedseg (devsegment.c) skips used pages and image-cached ones,
   as 9front's does. Fragmentation, not a leak (the counts stay). Only a
-  long-running system with little memory meets it (one above 4 GB keeps
-  the low pages for dma32); aux/rtw89 on such a system would not get its
-  buffers. To do: decide whether dma32 needs pages kept from boot.
+  long-running system with little memory meets it (with memory above
+  4 GB, pageinit puts the low pages last on the free list, *dma32; freed
+  pages go back to its head, so they mix in over time too); aux/rtw89 on
+  such a system would not get its buffers. To do: decide whether dma32 needs pages kept from boot.
 - Sporadic, cause not found: tests/boot with an empty console (L1583;
   boot-cli now keeps `$CLI_DIR/serial.log`, written by QEMU, to tell a
   silent guest from a lost pty), wayland "wlvk subsurface" (L1623), wlan
