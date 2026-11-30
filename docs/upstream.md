@@ -6,7 +6,7 @@ work on several branches at once: `dist/bin/repos --worktrees=gcc,...`):
 
 | Branch | Worktree, if any | What |
 |---|---|---|
-| `front` | (none) | mirror of github.com/9front/9front, branch `front`; fast-forward only |
+| `front` | (none) | mirror of git://git.9front.org/plan9front/9front (9front's own server; GitHub's 9front/9front is gone since 2026-11-30), branch `front`; fast-forward only |
 | `gcc` | `tree-gcc` | 9front built with gcc; minimal changes against `front` |
 | `main` | `tree` | 9space: gcc + the GPU stack + wsys/ui (`ui` until 2026-11-12) |
 | `nix`, `riscv` | `tree-nix`, `tree-riscv` | ports on `gcc` |

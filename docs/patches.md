@@ -5,7 +5,7 @@ update is a rebase of that series.
 
 | Part | Template | Patches | Where |
 |---|---|---|---|
-| 9front | github.com/9front/9front `front` | 47 fixes for 9front itself | tree `sys/src/build/host/patch-upstream/` (its README: the status of each patch) |
+| 9front | git://git.9front.org/plan9front/9front `front` | 47 fixes for 9front itself | tree `sys/src/build/host/patch-upstream/` (its README: the status of each patch) |
 | 9front, the port | `front` | branch `gcc` (minimal changes, each marked `/* GCC port */`), branch `main` | tree |
 | Mesa | 26.2.7 | 42 | tree `sys/src/mesa/patches`, `sys/src/build/mesa/patches.sh` |
 | Linux DRM | 7.3.1 (MIT files only, `vendor/`) | none; own versions in `replace/`, the LinuxKPI in `kpi/` (templates OpenBSD a9becb03c, FreeBSD 584f44221f45, drm-kmod drm_v6.14) | tree `sys/src/linux` (NOTICE, REJECTED, PROVENANCE) |

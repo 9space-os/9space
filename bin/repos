@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import parts
 
 GITHUB = os.environ.get('NINESPACE_GITHUB', 'https://github.com/9space-os').rstrip('/')
-NINEFRONT = 'https://github.com/9front/9front.git'
+NINEFRONT = 'git://git.9front.org/plan9front/9front'
 PUSH = os.environ.get('NINESPACE_PUSH', '').rstrip('/')
 # part: paths.env variable, repository, branch
 REPOS = {
