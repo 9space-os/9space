@@ -69,7 +69,6 @@ details (`MEMORY.md` line numbers as of this date, "L").
     inside a scissor; main unchanged on 2026-11-19), its merge request
     text in `cache/mesa/upstream/zink-read-applies-clears.md`.
   - Linux: amdgpu does not bound the firmware's `number_of_points` (L1453).
-- rtw89 in the install profiles, or on every CD as now (L1531).
 - draw(3) on the GPU (glyphs and fills), deferred (L1369).
 - The tree's tag `gcc-before-rebase-2026-10-31` looks like a backup ref,
   which the rules forbid: delete it only with the user's word.
