@@ -64,6 +64,11 @@ details (`MEMORY.md` line numbers as of this date, "L").
     (lost) device before they take the acquired texture, so the
     swapchain can never be destroyed (a panic in wgpu-hal); trunk has
     the same order (2026-11-20). toolchain/rust ad26ee2's patch.
+    **Fixed upstream** (checked 2026-11-30, trunk 96984cb36): wgpu #10230
+    ("Unreleased" in CHANGELOG; wgpu-hal skips a semaphore a live surface
+    texture holds, wgpu-core's take_presentation destroys the acquired
+    texture on unconfigure, reconfigure and drop). Nothing to send; our
+    patch stays until 9space's wgpu-core/hal version has #10230.
   - Mesa: zink's read of deferred scissored clears (tree patch 0047:
     `zink_fb_clears_apply_region` applied them only when the read lay
     inside a scissor; main unchanged on 2026-11-19), its merge request
