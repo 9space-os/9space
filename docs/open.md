@@ -695,7 +695,11 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   check -iso on the X1 CD, the long suite. Since run: kencc, gccmk and
   the long suite (2026-11-30, main 03cb9e6a1: static, build, boot ok,
   riscv64 364/364, gpu 203/204 with killdrv's flaky check, guest once a
-  hang, below). Left: clang 386/arm64/riscv64, check -iso on the X1 CD.
+  hang, below). clang's 386, arm64, riscv64 builds too (2026-11-30,
+  tree-clang at main 03cb9e6a1: 845, 843, 838 files, no error; spin's three
+  warnings in yacc's code, as on amd64; arm64's check-install misses only
+  9qemu.u, which build-boot.sh makes in a guest, a fresh tree's gap with gcc
+  too). Left: check -iso on a CD of the current main.
 - **Kernel heap exhausted** (2026-11-23, installed 9space in `~/9space`, KVM,
   4 CPUs, 4 GB): during the 4th gccmk run over all of `/sys/src` in one boot
   (runs 3 and 4 piped `gcc -E` of every file through grep, megabytes each)
