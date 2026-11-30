@@ -638,7 +638,8 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   budget): the long suite (guest, the boots, riscv64 guest, gpu) after the
   merges of gcc e585e25bd (xHCI 64 KB rule and MaxBurst, patch-upstream
   0119/0120; find-narrow-mmio.py over every kernel) and riscv aa24dd798
-  (the VisionFive 2's HDMI, NVMe on PCIe port 1, syscallargs). Run on it:
+  (the VisionFive 2's HDMI, NVMe on PCIe port 1, syscallargs). **Run** on
+  2026-11-30 on main 03cb9e6a1 (above, the front merge). Run on it then:
   static 21/21 (narrow-MMIO over 386/pc, amd64/pc64, arm64/qemu, riscv64
   virt/pf/um/vf), the amd64 and riscv64 builds. The suite of 0061cee47
   (before these merges) was green apart from killdrv's one flaky check.
@@ -669,8 +670,10 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   kencc-riscv64.sh; boot-cli.sh). **Done** the same evening: gcc
   a6246058c, main 32f1dc5e8 and 61247b17e (src9=tcp!10.0.2.2!PORT as a
   kernel parameter, `srv $src9 src9`); mkcd's X1 CD went through with it
-  (mkiso done in 4 min), static 21/21. Still to run with it: gccmk (~5 h)
-  and kencc, which use src9 too.
+  (mkiso done in 4 min), static 21/21. gccmk and kencc with it
+  **passed** on 2026-11-30 (main 6a9654edc: gccmk 688 programs, kencc ok),
+  after the fix of our ufs's header read (one Read of 7 bytes: the NAT
+  split it; main 6a9654edc, gcc 9a9131048).
 - **front 2f426db49 merged without any check** (2026-11-29, the user's word):
   gcc c76dd9f21, main 08e9e455b. It brings 9front's runebreak rewrite (libc
   runebreak.c, mkrunetype.c, `/lib/ucd/DerivedCoreProperties.txt`; the
@@ -689,7 +692,10 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   Upstream gap: libc/ucd/mkfile's UCD list lacks DerivedCoreProperties.txt.
   **Skipped** (no time, the user's word): clang 386/arm64/riscv64, check
   guest/boot on amd64, kencc and gccmk (the NAT src9 untried there),
-  check -iso on the X1 CD, the long suite.
+  check -iso on the X1 CD, the long suite. Since run: kencc, gccmk and
+  the long suite (2026-11-30, main 03cb9e6a1: static, build, boot ok,
+  riscv64 364/364, gpu 203/204 with killdrv's flaky check, guest once a
+  hang, below). Left: clang 386/arm64/riscv64, check -iso on the X1 CD.
 - **Kernel heap exhausted** (2026-11-23, installed 9space in `~/9space`, KVM,
   4 CPUs, 4 GB): during the 4th gccmk run over all of `/sys/src` in one boot
   (runs 3 and 4 piped `gcc -E` of every file through grep, megabytes each)
