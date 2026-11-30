@@ -313,11 +313,12 @@ dist/bin/mkcd -ini 'monitor=virtiogpu' full    # or vesa, i915, amdgpu
 A CD without the GPU stack (`minimal`, `ui`) asks only for VESA's kinds of
 screen. If `monitor` names a GPU driver anyway, it says so and takes VESA.
 
-The guest that makes the CD holds the whole image in memory. mkiso sizes the
-guest from the staged tree: twice its size plus 2 GB of memory (at least 6 GB;
-a full CD with every toolchain and the browser takes about 9 GB), and a disk
-of the tree's size plus some room. It stops with a message when the host has
-less memory available (`MEM=` to set it; `mkcd` runs
+The guest that makes the CD writes the image into a file system (hjfs) on its
+scratch disk, not into memory: it gets 2 GB of memory whatever the CD's
+size, so an 8 GB machine makes the full CD too. mkiso sizes the disk from
+the staged tree (about three times its size, sparse: only what is written
+takes room on the host). It stops with a message when the host has less
+memory available (`MEM=` to set it; `mkcd` runs
 `tree/sys/src/build/host/guest/mkiso.sh`).
 
 ## 6. Tests

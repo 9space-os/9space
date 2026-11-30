@@ -480,7 +480,12 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
     memory grows with the CD (the X1's full CD with every toolchain and the
     browser needed about 9 GB; mkiso.sh now sizes it from the staged tree,
     gcc 76ae87194). mk9660 could write the image to the host through the
-    9P mount, or to the guest's disk, and leave ramfs out; not done yet.
+    9P mount, or to the guest's disk, and leave ramfs out. **Done**
+    (2026-11-30, main): mkiso.rc writes it into hjfs on the scratch disk's
+    partition iso and copies it into the disk's first RAW MB; the guest
+    gets 2 GB whatever the CD (the X1, 8 GB, had stopped: "the guest needs
+    7912 MB"). A full CD (3.5 GB tree, every toolchain, MCP) made with 2 GB,
+    a minimal one with 1 GB.
   - Before the next CD or update (2026-11-28): toolchain/gcc `build.sh
     native` and toolchain/clang `build.sh sysroot runtimes native` for each
     arch shipped; their out dirs are older than today's APE fixes, and
