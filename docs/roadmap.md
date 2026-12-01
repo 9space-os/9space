@@ -62,7 +62,7 @@ replica and ISOs. 9front's `front` stays the source, brought in regularly
   brightness keys), `aux/pstate` (P-states), the WLAN (etheriwl: 802.11n,
   5 GHz, A-MPDU both ways, roaming by a background scan; 40-77 Mbit/s).
   The CD carries linux-firmware's WLAN and GPU firmware, each file checked.
-- Graphics: Mesa 26.2.7. The i915 driver spent a CPU while drawing and
+- Graphics: Mesa 26.2.8. The i915 driver spent a CPU while drawing and
   minutes freeing buffers: the LinuxKPI's xarray and idr (OpenBSD's
   drm_linux.c) find the next entry by walking a splay tree from its start;
   splaying the tree at the index fixed it (tree 991f1c79d, amortized

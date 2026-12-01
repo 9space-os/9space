@@ -2,11 +2,11 @@
 # bin/fetch checks them and fetches the missing ones
 Inter-4.1.zip	9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e	https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
 SDL3-3.4.20.tar.gz	f3bb06f55bed9557227a700af2ea62e49497ebdf58037732a731a5fb3ef8581f	https://github.com/libsdl-org/SDL/releases/download/release-3.4.20/SDL3-3.4.20.tar.gz
-expat-2.10.0.tar.gz	5466a341f9c692ef7a958a6881311be597f8e1ce345984cf78414f54793dea4c	https://github.com/libexpat/libexpat/releases/download/R_2_10_0/expat-2.10.0.tar.gz
-expat-2.10.0.tar.gz.asc	2941bd050fa96fdf6deaac7e724f0755f2a65babc85a68d375087a2581c5ccd7	https://github.com/libexpat/libexpat/releases/download/R_2_10_0/expat-2.10.0.tar.gz.asc
+expat-2.11.0.tar.gz	b3e3fcbb629e4d357a9cc0af5b146b85959bcf1cefe87e529d2c0a9234be737f	https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.gz
+expat-2.11.0.tar.gz.asc	4af5fc1c08e7603b51d9d4a076f0dbfc53c13fdfc68eb9f000564ec09ebd4d0e	https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.gz.asc
 fcft-3.3.3.tar.gz	b0c0f4a599f43723736c8565b8b84337c4195077f07f1bb8bb3252bb13a2306a	https://codeberg.org/dnkl/fcft/archive/3.3.3.tar.gz
-fontconfig-2.18.3.tar.xz	4f7b554a38cdf78c033f666c8871f3749e14a094f65a07f630c91ed0b43d35e3	https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.3/fontconfig-2.18.3.tar.xz
-fontconfig-2.18.3.tar.xz.sha256sum	3948d53e3d052dfa9a36a8a0a4691085d2c97347fa42a9bcdc2b8061150ba165	https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.3/fontconfig-2.18.3.tar.xz.sha256sum
+fontconfig-2.18.4.tar.xz	95013637eff5f81d4871dd16cd098c273264c16d0f9f0b27cc43b81b2794bee3	https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.4/fontconfig-2.18.4.tar.xz
+fontconfig-2.18.4.tar.xz.sha256sum	0fa1dd5df5437031fc7d8cb9cc222c6567aaa4c393d4343a27159da93b384af1	https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.4/fontconfig-2.18.4.tar.xz.sha256sum
 foot-1.28.0.tar.gz	4296be402b5684d049534598e69db92b918f92beac9dab76b585207045f0b037	https://codeberg.org/dnkl/foot/archive/1.28.0.tar.gz
 freetype-2.15.0.tar.xz	93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5	https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz
 freetype-2.15.0.tar.xz.sig	6664ef375e30abffaf16d124d878ae2d4903d7af260692da7e975442eeca3462	https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz.sig

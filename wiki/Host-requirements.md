@@ -93,7 +93,7 @@ background: `dist/bin/pxe` (start: dnsmasq by sudo, then ufs serving
 
 | Requirement | For |
 |---|---|
-| Linux 7.3.1 and 6.6 sources from kernel.org, unpacked as `../linux-7.3.1` and `../linux-6.6` beside `~/Devel/9space` (`LINUX`, `LINUX_OLD` in `dist/paths.env`) | the LinuxKPI's GPL check and its manifests (they fail without them and say what is missing) |
+| Linux 7.3.7 and 6.6 sources from kernel.org, unpacked as `../linux-7.3.7` and `../linux-6.6` beside `~/Devel/9space` (`LINUX`, `LINUX_OLD` in `dist/paths.env`) | the LinuxKPI's GPL check and its manifests (they fail without them and say what is missing) |
 
 ## GPU tests (`sys/src/build/host/tests/gpu`)
 
