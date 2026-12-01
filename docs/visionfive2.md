@@ -87,7 +87,7 @@ holding the mutator's lock; fixed on gcc, 31eb2506c).
 | PLIC, timer | works |
 | reboot, reset after a panic (the JH7110 watchdog: OpenSBI's reset does nothing) | works |
 | `*watchdog=N`: the board resets itself when a kernel hangs (plan9.ini(8)) | works; used for every test kernel |
-| Ethernet ×2 (`etherdwmac.c`, YT8531): clocks and resets on, MACs from the device tree | works: 1000 Mbps, DHCP, on ETH0 (2026-12-01: hget 6 MB in 0.33 s); ETH1's link flaps since 2026-11-30, u-boot's as well (its socket, cable or switch port). The tx clock comes from rmii_rtx at every speed, as the board's device tree says (riscv 2e9ef4a10): port 0 sends at 100 and 1000 Mbps. Both ports are in ndb, with a cable or not (a cableless port once stopped termrc: `/net/arp` never ended, gcc 86a842bcc) |
+| Ethernet ×2 (`etherdwmac.c`, YT8531): clocks and resets on, MACs from the device tree | works: 1000 Mbps, DHCP, on ETH0 (2026-12-01: hget 6 MB in 0.33 s); ETH1's link flaps since 2026-11-30, u-boot's as well (its socket, cable or switch port). The tx clock comes from rmii_rtx at every speed, as the board's device tree says (riscv 2e9ef4a10): both ports send at 100 and 1000 Mbps (2026-12-01). Both ports are in ndb, with a cable or not (a cableless port once stopped termrc: `/net/arp` never ended, gcc 86a842bcc) |
 | root over the network (host: `gen-ufs-root.sh` for riscv64 and ufs; `vf2load.py INI=`) | works: init, termrc, rc |
 | SD card, eMMC (`sddwmmc.c`; at most 25 MHz with programmed i/o) | works: the local root (gefs on partition 4); the board boots its card as CPU server `vf2` |
 | userland at `-O2` with -fno-strict-aliasing, -fwrapv, -fno-delete-null-pointer-checks | works: QEMU boot 12/12, guest 344/344; on the board under load |
@@ -95,6 +95,7 @@ holding the mutator's lock; fixed on gcc, 31eb2506c).
 | NVMe on port 1 (`sdnvme`; the drive is read only for us, never written) | works: read ~163 MB/s |
 | USB by the VL805 (`usbxhcipci`; the 64 KB TRB rule, SuperSpeed MaxBurst) | works: hubs, sticks |
 | HDMI (`vout.c`: DC8200 output 0, the HDMI TX and PHY; `*fbmem=`, `*vout=`, `*voutmode=`, plan9.ini(8)) | 1920x1080 on an HDMI monitor, 1280x1024 in DVI mode on a DVI monitor; the mode from the monitor's EDID; the kernel's console and devdraw (`screen.c`), rio at boot (2026-12-01, seen on the monitor); the mode follows the monitor: a monitor that comes is read by its EDID and the screen changes size, rio follows (riscv 3f996dc81, bef474780; a monitor that keeps hot-plug low, as an ASUS VY279HGR does, is found by an EDID read every 3 s); the transmitter goes off when the screen blanks (`blanktime` in mouse(3), off by default as in 9front) |
+| hardware random numbers (the JH7110's TRNG, for random.c's hwrandbuf) | works |
 | USB keyboard and mouse (behind the VL805's hub) | works. kbmap: set it with `kbmap=` in plan9.ini or in a rio window other than the serial console's (that window runs its own kbdfs, as in 9front) |
 | no battery-backed clock on the board (the time comes from NTP: termrc runs timesync -n without `#r/rtc`); SD DMA; the SoC's own USB 2.0; HDMI mode (`*vout=hdmi`); modes beyond the table's three (1920x1080, 1280x720, 1280x1024); cpu frequency (the clock stays as u-boot set it, no scaling) | open |
 
