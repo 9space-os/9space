@@ -107,7 +107,7 @@ holding the mutator's lock; fixed on gcc, 31eb2506c).
 | hardware random numbers (the JH7110's TRNG, for random.c's hwrandbuf) | works |
 | temperature (the JH7110's sensor as `#P/cputemp`, arch(3)) | works: 57 °C at idle |
 | USB keyboard and mouse (behind the VL805's hub) | works. kbmap: set it with `kbmap=` in plan9.ini or in a rio window other than the serial console's (that window runs its own kbdfs, as in 9front) |
-| no battery-backed clock on the board (the time comes from NTP: termrc runs timesync -n without `#r/rtc`); SD DMA; the SoC's own USB 2.0; HDMI mode (`*vout=hdmi`); modes beyond the table's three (1920x1080, 1280x720, 1280x1024); cpu frequency (the clock stays as u-boot set it, no scaling) | open |
+| no battery-backed clock on the board (the time comes from NTP: termrc runs timesync -n without `#r/rtc`); SD DMA; the SoC's own USB 2.0; HDMI mode (`*vout=hdmi`); modes beyond the table's three (1920x1080, 1280x720, 1280x1024); cpu frequency: 1000 MHz as u-boot sets it (measured, `#P/cputype`); 1.5 GHz needs pll0 and the cpu supply (the PMIC over I2C) changed, no scaling | open |
 
 ## Order
 
