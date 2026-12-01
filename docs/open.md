@@ -469,11 +469,12 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   c97cab437 kernel (42 s). Open: the arm64 cases of the rc kernel steps
   are untested (no arm64 self-build run). YMODEM with bootargs cleared
   (b402d0810) works, console input included (2026-12-01). The VisionFive
-  2's HDMI console and rio run (riscv 5496378aa, by a devdraw capture;
-  the monitor not yet seen), the USB keyboard works; open: the monitor
-  check, the mouse, HDMI mode, EDID and hot-plug, blanking, the board's
-  ethernet (link flaps since 2026-11-30; the tx clock per speed fix
-  waits for a wire test).
+  2 boots from its card to rio (riscv 5496378aa, 326bb9e9e: console,
+  devdraw, the mode from EDID, hot-plug messages, blanking; checked by
+  devdraw captures, the monitor not yet seen), the USB keyboard works;
+  open: the monitor check, the mouse, HDMI mode, blanking and hot-plug
+  exercised, the board's ethernet (link flaps since 2026-11-30, also
+  with the tx clock per speed fix: cache/riscv/ether-txclk.patch).
 - `build.exe` built with Go on 9space: done on the X1 (build-tool.rc,
   2026-11-25, MEMORY "build installiert"); its md5 differs from the Linux
   build (Go version and buildid still to compare; wiki Toolchains says so).
