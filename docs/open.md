@@ -473,8 +473,10 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   devdraw, the mode from EDID, hot-plug messages, blanking; checked by
   devdraw captures, the monitor not yet seen), the USB keyboard works;
   open: the monitor check, the mouse, HDMI mode, blanking and hot-plug
-  exercised, the board's ethernet (link flaps since 2026-11-30, also
-  with the tx clock per speed fix: cache/riscv/ether-txclk.patch).
+  exercised; ethernet: port 0 works (the cable moved, 2026-12-01), port 1's
+  link trouble is outside the board's software; open: the tx clock per
+  link speed (a first try was wrong, MEMORY 734ff4da1), a cableless port
+  in ndb stops termrc (ipconfig -6 spins).
 - `build.exe` built with Go on 9space: done on the X1 (build-tool.rc,
   2026-11-25, MEMORY "build installiert"); its md5 differs from the Linux
   build (Go version and buildid still to compare; wiki Toolchains says so).
