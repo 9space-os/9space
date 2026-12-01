@@ -94,7 +94,7 @@ holding the mutator's lock; fixed on gcc, 31eb2506c).
 | PCI Express, both ports (`pcivf.c`, PLDA root ports) | works: port 0 the VL805, port 1 the M.2 slot |
 | NVMe on port 1 (`sdnvme`; the drive is read only for us, never written) | works: read ~163 MB/s |
 | USB by the VL805 (`usbxhcipci`; the 64 KB TRB rule, SuperSpeed MaxBurst) | works: hubs, sticks |
-| HDMI (`vout.c`: DC8200 output 0, the HDMI TX and PHY; `*fbmem=`, `*vout=`, `*voutmode=`, plan9.ini(8)) | 1920x1080 on an HDMI monitor, 1280x1024 in DVI mode on a DVI monitor; the mode from the monitor's EDID; the kernel's console and devdraw (`screen.c`), rio at boot (2026-12-01; checked by devdraw captures, the monitor not yet seen with rio); hot-plug messages; the transmitter off when the screen blanks |
+| HDMI (`vout.c`: DC8200 output 0, the HDMI TX and PHY; `*fbmem=`, `*vout=`, `*voutmode=`, plan9.ini(8)) | 1920x1080 on an HDMI monitor, 1280x1024 in DVI mode on a DVI monitor; the mode from the monitor's EDID; the kernel's console and devdraw (`screen.c`), rio at boot (2026-12-01; checked by devdraw captures, the monitor not yet seen with rio); hot-plug messages and the transmitter off when the screen blanks (both untried) |
 | USB keyboard (a PS/2-to-USB converter behind the VL805's hub) | works |
 | no RTC (timesync wants `/dev/rtc`); SD DMA; the SoC's own USB 2.0; HDMI mode (`*vout=hdmi`); the mouse untried; a mode change on another monitor | open |
 
