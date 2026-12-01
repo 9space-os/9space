@@ -87,7 +87,7 @@ holding the mutator's lock; fixed on gcc, 31eb2506c).
 | PLIC, timer | works |
 | reboot, reset after a panic (the JH7110 watchdog: OpenSBI's reset does nothing) | works |
 | `*watchdog=N`: the board resets itself when a kernel hangs (plan9.ini(8)) | works; used for every test kernel |
-| Ethernet ×2 (`etherdwmac.c`, YT8531): clocks and resets on, MACs from the device tree | works: 1000 Mbps, DHCP, on ETH0 (2026-12-01: hget 6 MB in 0.33 s); ETH1's link flaps since 2026-11-30, u-boot's as well (its socket, cable or switch port). The tx clock comes from rmii_rtx at every speed, as the board's device tree says (riscv 2e9ef4a10): both ports send at 100 and 1000 Mbps (2026-12-01). Both ports are in ndb, with a cable or not (a cableless port once stopped termrc: `/net/arp` never ended, gcc 86a842bcc) |
+| Ethernet ×2 (`etherdwmac.c`, YT8531): clocks and resets on, MACs from the device tree | works: 1000 Mbps, DHCP, on ETH0 (2026-12-01: hget 6 MB in 0.33 s); ETH1's link flapped on 2026-11-30, u-boot's as well; with the cable moved there on 2026-12-01 it works. The tx clock comes from rmii_rtx at every speed, as the board's device tree says (riscv 2e9ef4a10): both ports send at 100 and 1000 Mbps (2026-12-01). Both ports are in ndb, with a cable or not (a cableless port once stopped termrc: `/net/arp` never ended, gcc 86a842bcc) |
 | root over the network (host: `gen-ufs-root.sh` for riscv64 and ufs; `vf2load.py INI=`) | works: init, termrc, rc |
 | SD card, eMMC (`sddwmmc.c`; at most 25 MHz with programmed i/o) | works: the local root (gefs on partition 4); the board boots its card as CPU server `vf2` |
 | userland at `-O2` with -fno-strict-aliasing, -fwrapv, -fno-delete-null-pointer-checks | works: QEMU boot 12/12, guest 344/344; on the board under load |
