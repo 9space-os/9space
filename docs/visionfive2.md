@@ -72,6 +72,15 @@ and the whole card (here 256 GB) becomes the root. On the host:
    does it). Then `vf2load.py` without `INI=` boots from the card: it loads
    the card's plan9.ini.
 
+Kernels later, from the running system: `hget` the image, then `dossrv`,
+`mount -c /srv/dos /n/dos '#S/sdM0/dos'`, copy it there (a test kernel as
+`9vftest.u`, booted once by `CARD=1 vf2load.py ... 9vftest.u`; the new
+`9vf.u` once it passed, the old one kept under another name). The FAT
+partition is small: keep at most four kernel images on it, check its free
+space against the image's size before each copy, and `cmp` the copy before
+any reboot. A copy into a full partition failed with an I/O error at its end
+and left a truncated `9vf.u` (2026-12-01; caught by the `cmp`).
+
 gefs runs with a 256 MB cache (`-m`) and is synced every minute during the
 copy: with its default (a quarter of the RAM) most of the copy waits in
 memory for the last sync. The first installs hung in a gefs deadlock that
