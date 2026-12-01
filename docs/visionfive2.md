@@ -57,7 +57,7 @@ and the whole card (here 256 GB) becomes the root. On the host:
    partition over the rest, preps nvram and fs, reams gefs and fills it with
    disk/mkfs from the distribution's protos.
    After the copy it configures the machine as 9front's installer does:
-   `sys=vf2` with the MACs of the ports that have a link in `/lib/ndb/local`,
+   `sys=vf2` with the MACs of both ports in `/lib/ndb/local`,
    `/cfg/vf2/cpurc` and `termrc` binding `#l1` (the namespace binds only
    `#l0`) and running `/cfg/vf2/mcprc` (the MCP server, once
    `/cfg/vf2/mcptoken` is put in by hand), and the FAT partition's
@@ -87,7 +87,7 @@ holding the mutator's lock; fixed on gcc, 31eb2506c).
 | PLIC, timer | works |
 | reboot, reset after a panic (the JH7110 watchdog: OpenSBI's reset does nothing) | works |
 | `*watchdog=N`: the board resets itself when a kernel hangs (plan9.ini(8)) | works; used for every test kernel |
-| Ethernet ×2 (`etherdwmac.c`, YT8531): clocks and resets on, MACs from the device tree | works: 1000 Mbps, DHCP, on ETH0 (2026-12-01: hget 6 MB in 0.33 s); ETH1's link flaps since 2026-11-30, u-boot's as well (its socket, cable or switch port). The tx clock stays as u-boot left it for its own link speed: a kernel that negotiates another speed does not send (the two ports' clocks are wired differently; open). A port without a cable listed in ndb stops termrc (`ipconfig -6` spins): list only the cabled one |
+| Ethernet ×2 (`etherdwmac.c`, YT8531): clocks and resets on, MACs from the device tree | works: 1000 Mbps, DHCP, on ETH0 (2026-12-01: hget 6 MB in 0.33 s); ETH1's link flaps since 2026-11-30, u-boot's as well (its socket, cable or switch port). The tx clock stays as u-boot left it for its own link speed: a kernel that negotiates another speed does not send (the two ports' clocks are wired differently; open). Both ports are in ndb, with a cable or not (a cableless port once stopped termrc: `/net/arp` never ended, gcc 86a842bcc) |
 | root over the network (host: `gen-ufs-root.sh` for riscv64 and ufs; `vf2load.py INI=`) | works: init, termrc, rc |
 | SD card, eMMC (`sddwmmc.c`; at most 25 MHz with programmed i/o) | works: the local root (gefs on partition 4); the board boots its card as CPU server `vf2` |
 | userland at `-O2` with -fno-strict-aliasing, -fwrapv, -fno-delete-null-pointer-checks | works: QEMU boot 12/12, guest 344/344; on the board under load |

@@ -475,8 +475,9 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   open: the monitor check, the mouse, HDMI mode, blanking and hot-plug
   exercised; ethernet: port 0 works (the cable moved, 2026-12-01), port 1's
   link trouble is outside the board's software; open: the tx clock per
-  link speed (a first try was wrong, MEMORY 734ff4da1), a cableless port
-  in ndb stops termrc (ipconfig -6 spins).
+  link speed (a first try was wrong, MEMORY 734ff4da1). Done 2026-12-01:
+  a cableless port in ndb no longer stops termrc (arpread's LP64 offset,
+  gcc 86a842bcc; riscv 882bd045b, the card's kernel).
 - `build.exe` built with Go on 9space: done on the X1 (build-tool.rc,
   2026-11-25, MEMORY "build installiert"); its md5 differs from the Linux
   build (Go version and buildid still to compare; wiki Toolchains says so).
