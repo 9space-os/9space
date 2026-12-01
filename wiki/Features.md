@@ -8,7 +8,7 @@ State of `main`, November 2026. "QEMU" means tested in `sys/src/build/host/tests
 | Feature | Status |
 |---|---|
 | 9front built with gcc: amd64, 386, arm64 | QEMU, hardware (amd64) |
-| riscv64 (on `main` since 2026-11-28; port work on branch `riscv`) | QEMU (virt), hardware: the VisionFive 2 (`docs/visionfive2.md`: root on its SD card, Ethernet, USB, NVMe read, an HDMI test pattern; no desktop yet) |
+| riscv64 (on `main` since 2026-11-28; port work on branch `riscv`) | QEMU (virt), hardware: the VisionFive 2 (`docs/visionfive2.md`: root on its SD card, Ethernet, USB, NVMe read; on branch `riscv`, not yet on `main`: HDMI with the kernel's console and rio at boot, the mode from the monitor's EDID) |
 | NIX application cores (branch `nix`) | QEMU |
 | Self-hosting: the tree builds itself on 9space with the native gcc or clang | QEMU (`sys/src/build/host/guest/build-self.sh`) |
 | APE with C99/C11, POSIX.1-2008, pthreads, ptys, eventfd, memfd | QEMU |

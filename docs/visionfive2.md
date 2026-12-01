@@ -22,8 +22,9 @@ cycle is needed), boots it and logs to `cache/hw/vf2.log`. Before `bootm` it
 clears u-boot's Linux `bootargs` and sets the device tree's memory, as the
 card's boot2 does: with the bootargs left the console prints but takes no
 input, without `fdt memory` the kernel sees 4 GB of the 8. The board's
-system starts the MCP server from `/cfg/vf2/cpurc` (port 8090, the token
-in `/cfg/vf2/mcptoken` = `cache/hw/vf2-mcptoken`): `MCPURL=http://vf2:8090/mcp
+system starts the MCP server from `/cfg/vf2/mcprc`, which `cpurc` and
+`termrc` run (port 8090, the token in `/cfg/vf2/mcptoken` =
+`cache/hw/vf2-mcptoken`, put there by hand): `MCPURL=http://vf2:8090/mcp
 MCPTOKEN=... sys/src/build/host/guest/mcp.py rc 'cmd'` runs commands on it,
 `echo reboot >/dev/reboot` restarts it without the console.
 
@@ -58,10 +59,14 @@ and the whole card (here 256 GB) becomes the root. On the host:
    After the copy it configures the machine as 9front's installer does:
    `sys=vf2` with the MACs of the ports that have a link in `/lib/ndb/local`,
    `/cfg/vf2/cpurc` and `termrc` binding `#l1` (the namespace binds only
-   `#l0`), and the FAT partition's plan9.ini (`service=cpu`,
+   `#l0`) and running `/cfg/vf2/mcprc` (the MCP server, once
+   `/cfg/vf2/mcptoken` is put in by hand), and the FAT partition's
+   plan9.ini (`service=terminal`, `user=glenda`,
    `nobootprompt=local!/dev/sdM0/fs -A`, `nvram=#S/sdM0/nvram`,
-   `sysname=vf2`, `*watchdog=60`). It takes about 22 minutes (the card
-   writes 2-3 MB/s).
+   `sysname=vf2`, `*watchdog=60`, `*vout=dvi`, `*fbmem=8388608`): the
+   board boots to rio on the HDMI screen, the serial line in riostart's
+   console window. `mkvfroot -c` makes a cpu server without the screen
+   instead. It takes about 22 minutes (the card writes 2-3 MB/s).
 5. The kernel onto the FAT partition: at u-boot, `tftpboot 0x60000000 9vf.u`
    and `fatwrite mmc 1:3 0x60000000 9vf.u ${filesize}` (vf2load.py's `BEFORE=`
    does it). Then `vf2load.py` without `INI=` boots from the card: it loads
@@ -73,7 +78,7 @@ memory for the last sync. The first installs hung in a gefs deadlock that
 the slow card exposed (a ctl write blocked on the full admin channel while
 holding the mutator's lock; fixed on gcc, 31eb2506c).
 
-## State (2026-11-29)
+## State (2026-12-01)
 
 | Part | State |
 |---|---|
@@ -82,15 +87,16 @@ holding the mutator's lock; fixed on gcc, 31eb2506c).
 | PLIC, timer | works |
 | reboot, reset after a panic (the JH7110 watchdog: OpenSBI's reset does nothing) | works |
 | `*watchdog=N`: the board resets itself when a kernel hangs (plan9.ini(8)) | works; used for every test kernel |
-| Ethernet ×2 (`etherdwmac.c`, YT8531): clocks and resets on, MACs from the device tree | works: ETH1 1000 Mbps, DHCP |
+| Ethernet ×2 (`etherdwmac.c`, YT8531): clocks and resets on, MACs from the device tree | works: ETH1 1000 Mbps, DHCP (since 2026-11-30 the link flaps at 1000 and passes nothing at 100, u-boot's as well: the cable or the switch port, not yet checked) |
 | root over the network (host: `gen-ufs-root.sh` for riscv64 and ufs; `vf2load.py INI=`) | works: init, termrc, rc |
 | SD card, eMMC (`sddwmmc.c`; at most 25 MHz with programmed i/o) | works: the local root (gefs on partition 4); the board boots its card as CPU server `vf2` |
 | userland at `-O2` with -fno-strict-aliasing, -fwrapv, -fno-delete-null-pointer-checks | works: QEMU boot 12/12, guest 344/344; on the board under load |
 | PCI Express, both ports (`pcivf.c`, PLDA root ports) | works: port 0 the VL805, port 1 the M.2 slot |
 | NVMe on port 1 (`sdnvme`; the drive is read only for us, never written) | works: read ~163 MB/s |
 | USB by the VL805 (`usbxhcipci`; the 64 KB TRB rule, SuperSpeed MaxBurst) | works: hubs, sticks |
-| HDMI (`vout.c`: DC8200 output 0, the HDMI TX and PHY; `*fbmem=`, `*vout=`, `*voutmode=`, plan9.ini(8)) | a test pattern: 1920x1080 on an HDMI monitor, 1280x1024 in DVI mode on a DVI monitor; no console or devdraw yet |
-| no RTC (timesync wants `/dev/rtc`); no `#i`; SD DMA; the SoC's own USB 2.0; HDMI mode, EDID, hot-plug | open |
+| HDMI (`vout.c`: DC8200 output 0, the HDMI TX and PHY; `*fbmem=`, `*vout=`, `*voutmode=`, plan9.ini(8)) | 1920x1080 on an HDMI monitor, 1280x1024 in DVI mode on a DVI monitor; the mode from the monitor's EDID; the kernel's console and devdraw (`screen.c`), rio at boot (2026-12-01; checked by devdraw captures, the monitor not yet seen with rio); hot-plug messages; the transmitter off when the screen blanks |
+| USB keyboard (a PS/2-to-USB converter behind the VL805's hub) | works |
+| no RTC (timesync wants `/dev/rtc`); SD DMA; the SoC's own USB 2.0; HDMI mode (`*vout=hdmi`); the mouse untried; a mode change on another monitor | open |
 
 ## Order
 
