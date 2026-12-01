@@ -467,9 +467,13 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   for binary128 (arm64, riscv64: FreeBSD msun's ld128, ldbltest against
   MPFR) in main and riscv; the VisionFive 2 passes /tests/run with riscv's
   c97cab437 kernel (42 s). Open: the arm64 cases of the rc kernel steps
-  are untested (no arm64 self-build run); after u-boot's `loady` (YMODEM)
-  the console's input was dead too, but only with bootargs left: vf2load
-  now clears them (b402d0810), YMODEM itself not tried again.
+  are untested (no arm64 self-build run). YMODEM with bootargs cleared
+  (b402d0810) works, console input included (2026-12-01). The VisionFive
+  2's HDMI console and rio run (riscv 5496378aa, by a devdraw capture;
+  the monitor not yet seen), the USB keyboard works; open: the monitor
+  check, the mouse, HDMI mode, EDID and hot-plug, blanking, the board's
+  ethernet (link flaps since 2026-11-30; the tx clock per speed fix
+  waits for a wire test).
 - `build.exe` built with Go on 9space: done on the X1 (build-tool.rc,
   2026-11-25, MEMORY "build installiert"); its md5 differs from the Linux
   build (Go version and buildid still to compare; wiki Toolchains says so).
