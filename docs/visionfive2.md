@@ -106,6 +106,26 @@ files, `9vf.u` equal to the build's; in a riscv64 virt guest its gefs mounts, al
 binaries equal the staging, rc from it runs, the gefs check is ok. Written to a card it replaces
 the board's root: only on the user's word.
 
+Writing it to the card, from the board booted over the network root (the card's root not
+mounted; the steps run in an rc there):
+
+1. On the host, the card's MBR with partition 4 to the card's end (the image's ends at 3.7 GB):
+   `sys/src/build/host/hw/vf2-mbr.sh SECTORS mbr.bin`, SECTORS the card's (`geometry` in
+   `#S/sdM0/ctl`; this card's 499744768). Serve the image and `mbr.bin` (e.g. `python3 -m
+   http.server`).
+2. `hget http://HOST:PORT/9space-vf2-full.img | dd -of '#S/sdM0/data' -bs 65536 -trunc 0`, then
+   `hget http://HOST:PORT/mbr.bin | dd -of '#S/sdM0/data' -bs 512 -count 1 -trunc 0`.
+3. `d='#S/sdM0'; disk/fdisk -p $d/data >$d/ctl; disk/prep -p $d/plan9 >$d/ctl`, then grow fs:
+   `echo delpart fs >$d/ctl; {echo d fs; echo 'a fs 3 $'; echo w; echo q} | disk/prep $d/plan9;
+   disk/prep -p $d/plan9 >$d/ctl` (nvram, sectors 2-3, stays).
+4. `gefs -g -f $d/fs` (the file system unmounted, gefs(4)): it adds arenas up to the partition's end.
+5. Boot from the card; put back `/cfg/vf2` and the token from the backup below, and `ndb` the
+   board's ethernet addresses as mkvfroot writes them (`sys=vf2 ether=…`).
+
+Tried 2026-12-02 on an 8 GB copy of the image in a riscv64 virt guest: nvram, the FAT and the
+first sectors unchanged, gefs grew from 3.56 to 7.87 GiB, its check and sampled files right,
+after a remount too.
+
 Before replacing the card's root, a backup (2026-12-02, `cache/riscv/card-backup-20261202`, not
 in git, readable by the user only): the FAT partition (all kernels and ini files), the plan9
 partition's first sectors (its table and nvram), and a tar of `/cfg/vf2` and `/usr/glenda`
