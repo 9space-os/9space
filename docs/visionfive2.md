@@ -87,6 +87,32 @@ memory for the last sync. The first installs hung in a gefs deadlock that
 the slow card exposed (a ctl write blocked on the full admin channel while
 holding the mutator's lock; fixed on gcc, 31eb2506c).
 
+## The card image from the host
+
+`ROOTFS=1 sys/src/build/host/hw/mksd-vf.sh FILE` makes the whole card as a 3770 MB image file
+(an amd64 guest: `guest/mkdisk.sh MACHINE=vf`; the riscv64 build and `guest/build-boot.sh`
+first). Its partitions are StarFive's, to the sector (`hw/vf2-layout.sh`, shared with the boot
+image): 1 and 2 empty, 3 the FAT with `vf2_uEnv.txt`, `boot.scr`, `plan9.ini` and `9vf.u`, 4 Plan 9
+with nvram and a gefs root from `stage-dist.sh`'s riscv64 tree; on a larger card gefs grows to the
+partition. Until 2026-12-02 the image's FAT was partition 2 (9front's `disk/fdisk` counts in
+cylinders), so it never booted.
+
+Both installers, this image and the board's `mkvfroot`, write the same plan9.ini,
+`/sys/src/boot/vf/plan9.ini` (a terminal with rio on HDMI, the watchdog, the card by dma), plus
+`nobootprompt=local!/dev/sdM0/fs -A`; `mkvfroot -c` drops the terminal's lines for `service=cpu`.
+
+Checked 2026-12-02 (cache/riscv/9space-vf2-full.img, md5 beside it): the table, the FAT's
+files, `9vf.u` equal to the build's; in a riscv64 virt guest its gefs mounts, all 729 riscv64
+binaries equal the staging, rc from it runs, the gefs check is ok. Written to a card it replaces
+the board's root: only on the user's word.
+
+Before replacing the card's root, a backup (2026-12-02, `cache/riscv/card-backup-20261202`, not
+in git, readable by the user only): the FAT partition (all kernels and ini files), the plan9
+partition's first sectors (its table and nvram), and a tar of `/cfg/vf2` and `/usr/glenda`
+(which holds the board's mcptoken); their md5s in `MD5`. The way back: `mkvfroot` from the
+network root (above, about 22 minutes) or this image, then the tar's `/cfg/vf2` and home
+directory, and the FAT's kernels; the gefs data beyond those is not in the backup.
+
 ## State (2026-12-01)
 
 | Part | State |
