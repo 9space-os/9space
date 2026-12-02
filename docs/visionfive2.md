@@ -108,6 +108,8 @@ the board's root: only on the user's word.
 
 Writing it to the card, from the board booted over the network root (the card's root not
 mounted; the steps run in an rc there):
+(a network root booted with `service=cpu` has no host owner when factotum's authid was left empty:
+`echo -n glenda >/dev/hostowner` before mounting the card's gefs, which runs with `-A`)
 
 1. On the host, the card's MBR with partition 4 to the card's end (the image's ends at 3.7 GB):
    `sys/src/build/host/hw/vf2-mbr.sh SECTORS mbr.bin`, SECTORS the card's (`geometry` in
@@ -118,9 +120,21 @@ mounted; the steps run in an rc there):
 3. `d='#S/sdM0'; disk/fdisk -p $d/data >$d/ctl; disk/prep -p $d/plan9 >$d/ctl`, then grow fs:
    `echo delpart fs >$d/ctl; {echo d fs; echo 'a fs 3 $'; echo w; echo q} | disk/prep $d/plan9;
    disk/prep -p $d/plan9 >$d/ctl` (nvram, sectors 2-3, stays).
-4. `gefs -g -f $d/fs` (the file system unmounted, gefs(4)): it adds arenas up to the partition's end.
+4. Zero the fs partition's last 1 MB, then `gefs -g -f $d/fs` (the file system unmounted, gefs(4)): it
+   adds arenas up to the partition's end. gefs reads a second superblock from the partition's last
+   block before it writes one there; on a card the grown area holds the old installation's data, and
+   gefs -g stopped with `load fs: invalid block type 134` (2026-12-02; a gefs bug for the upstream
+   series). So first: `n=` the fs partition's length in 16 KB blocks (its sectors / 32), then
+   `dd -if /dev/zero -of $d/fs -bs 16384 -oseek $n-64 -count 64 -trunc 0` (here n = 15608831).
 5. Boot from the card; put back `/cfg/vf2` and the token from the backup below, and `ndb` the
    board's ethernet addresses as mkvfroot writes them (`sys=vf2 ether=…`).
+
+Done 2026-12-02 on the board's card: the image's md5 before and after the write equal, gefs at
+238 GiB, its check ok; first boot at 1500 MHz with dma, rio, the network, MCP. Three things the
+image lacked were added by hand and are to come from the image itself: `sysname=vf2` in plan9.ini
+(for `/cfg/vf2`'s termrc: port 1, MCP), `9front-mcp` with `/sys/lib/mcp/deny`, and Go
+(`/riscv64/go`, from the earlier staging, compared file by file); gcc was in the image. C (APE
+and native) and Go hello programs build and run on the board.
 
 Tried 2026-12-02 on an 8 GB copy of the image in a riscv64 virt guest: nvram, the FAT and the
 first sectors unchanged, gefs grew from 3.56 to 7.87 GiB, its check and sampled files right,
