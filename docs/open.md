@@ -458,9 +458,10 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   during a read. Two "open" entries in Rust's `NOTES.md` are done (TCP half
   close: tree 7e5a710d1; loopback connect under load: patch-upstream 0025):
   to be updated there (the file has no uncommitted work now, 2026-11-27).
-- Go: after `syscall.Exec` the other procs go on and hold the inherited
-  fds (a parent never sees EOF); the exit-message patch to carry to each
-  release, the vendored `x/sys/plan9` still old.
+- Go: the exit-message patch (syscall) to carry to each release; the vendored
+  `x/sys/plan9` has the old `Await` but no part of cmd calls it (only x/term
+  imports the package): a matter for x/sys upstream. `syscall.Exec` fixed
+  2026-12-02 (go 963e0602: m0 execs, the other procs exit first).
 - riscv64: no ISO yet. Done 2026-11-30: the tree builds itself (QEMU
   virt, build-self.sh: all programs and the four kernels, 838 files; 6229
   objects as on Linux, 103 differ in the known classes); long double math
@@ -529,10 +530,6 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   series with `Triple::Plan9`: rebuilt and confirmed without effect
   (2026-11-27; tests/run.sh 15/15, rustc.sh 3/3 on amd64, 386, arm64:
   toolchain/rust NOTES.md, "clang's patches in the llvm-project series").
-- APE's own `sin`/`cos` (double) are inaccurate: `cos(M_PI)` is 2 ulp off,
-  `sin(M_PI)` is -0 (found by clang's tests, 2026-11-25; gcc programs alike,
-  hidden at -O2 by constant folding). Candidate: musl's, as for float and
-  long double (tree MEMORY.md).
 - rust-analyzer (the user, 2026-11-20; shelved 2026-11-21: the current tasks
   first): (1) on the Linux host, a
   `rust-analyzer.toml` per workspace (the tree's, toolchain/rust's, browser's)
