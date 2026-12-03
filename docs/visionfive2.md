@@ -188,7 +188,7 @@ Each step ends with a test on the board and a commit on `riscv`.
    then a 9front file system there (gefs or hjfs) as the local root; the
    card's layout made by `mksd-vf.sh` (p1/p2 StarFive's, p3 FAT boot, p4 the
    root).
-4. **Clocks, resets, pins** (done 2026-12-03: `jh7110crg.c`, `jh7110pin.c`'s `jhpinmux`; riscv 234a459d3, tried on the board; the HDMI picture and a USB stick not yet seen) (syscrg, aoncrg, stgcrg; sys/aon iomux): a small
+4. **Clocks, resets, pins** (done 2026-12-03: `jh7110crg.c`, `jh7110pin.c`'s `jhpinmux`; riscv 234a459d3, tried on the board: all blocks, the HDMI picture seen, a USB stick read and written, the mouse unplugged and plugged in again) (syscrg, aoncrg, stgcrg; sys/aon iomux): a small
    driver for what the next steps need, instead of relying on U-Boot's state
    (NetBSD `jh7110_clkc.c`, `jh7110_pinctrl.c`).
 5. **PCIe** (done 2026-11-29: both ports, NVMe read only) (PLDA XpressRICH, two ports; NetBSD `jh7110_pcie.c`,
