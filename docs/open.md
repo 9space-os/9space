@@ -893,6 +893,11 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   over the network. Next by `docs/visionfive2.md`: the SD card (sddwmmc) as root,
   clocks/resets/pins as a driver, PCIe, USB, HDMI. Test kernels:
   `sys/src/build/host/hw/vf2load.py` (TFTP, watchdog, one log `cache/hw/vf2.log`).
+  SD card DMA: the read error of about 1 boot in 4 is fixed (riscv 9a6f053ba:
+  a dma_reset before each dma request; upstream 0125, gcc 1850ba335: one block
+  by CMD17), 10/10 boots and md5 tests with the card's 9vf.u. **Open:** one
+  cold boot from power-off with that kernel (the user at the board); the
+  merge of gcc 1850ba335 and riscv 9a6f053ba into main (the coordinator).
 The inventory of 2026-11-19 (`hardware.md`: the X1, the ThinkBook, the
 build host); what is missing on more than one machine or blocks one:
 
