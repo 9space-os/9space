@@ -167,6 +167,7 @@ directory, and the FAT's kernels; the gefs data beyond those is not in the backu
 | hardware random numbers (the JH7110's TRNG, for random.c's hwrandbuf) | works |
 | temperature (the JH7110's sensor as `#P/cputemp`, arch(3)) | works: 57 °C at idle |
 | power off (`#P/pmctl`, arch(3): `fshalt` → `scram` sets the AXP15060's power-disable bit) | built, not yet tried on the board |
+| GPIO, the 40-pin header among them (`#γ`, gpio(3): `gpiovf.c`, `jh7110pin.c`; pins of the device tree's groups and the peripherals' are refused) | built, not yet tried on the board; no interrupts |
 | USB keyboard and mouse (behind the VL805's hub) | works. kbmap: set it with `kbmap=` in plan9.ini or in a rio window other than the serial console's (that window runs its own kbdfs, as in 9front) |
 | no battery-backed clock on the board (the time comes from NTP: termrc runs timesync -n without `#r/rtc`); the SoC's own USB 2.0; HDMI mode (`*vout=hdmi`); modes beyond the table's three (1920x1080, 1280x720, 1280x1024); cpu frequency: 1000 MHz as u-boot sets it (measured, `#P/cputype`); with `*vfopp=1` (off by default, riscv 88d8b26de, 9f7fea370) the device tree's operating points by load (pll0 1500, vdd_cpu by the AXP15060 on i2c5): 1500 MHz at 1.04V when busy, 375 MHz at 0.8V when idle (riscv 48b33b214), 375 MHz at 85 °C: tried, 67–69 °C under mixed load, 77 °C after ten minutes of full load at 1500; the installers' plan9.ini sets it | open |
 
