@@ -166,6 +166,7 @@ directory, and the FAT's kernels; the gefs data beyond those is not in the backu
 | HDMI (`vout.c`: DC8200 output 0, the HDMI TX and PHY; `*fbmem=`, `*vout=`, `*voutmode=`, plan9.ini(8)) | 1920x1080 on an HDMI monitor, 1280x1024 in DVI mode on a DVI monitor; the mode from the monitor's EDID; the kernel's console and devdraw (`screen.c`), rio at boot (2026-12-01, seen on the monitor); the mode follows the monitor: a monitor that comes is read by its EDID and the screen changes size, rio follows (riscv 3f996dc81, bef474780; a monitor that keeps hot-plug low, as an ASUS VY279HGR does, is found by an EDID read every 3 s); the transmitter goes off when the screen blanks (`blanktime` in mouse(3), off by default as in 9front) |
 | hardware random numbers (the JH7110's TRNG, for random.c's hwrandbuf) | works |
 | temperature (the JH7110's sensor as `#P/cputemp`, arch(3)) | works: 57 °C at idle |
+| I²C (i2c(3), DesignWare: `i2cdw.c`): `i2c5` the PMIC's (the kernel's), `i2c2` the DSI connector's; not enumerated | both attach (2026-12-03, riscv 4380e9264); nothing wired to i2c2 |
 | power off (`#P/pmctl`, arch(3): `fshalt` → `scram` sets the AXP15060's power-disable bit) | built, not yet tried on the board |
 | GPIO, the 40-pin header among them (`#γ`, gpio(3): `gpiovf.c`, `jh7110pin.c`; pins of the device tree's groups and the peripherals' are refused) | built, not yet tried on the board; interrupts by edge or level (the controller's interrupt from the device tree) |
 | USB keyboard and mouse (behind the VL805's hub) | works. kbmap: set it with `kbmap=` in plan9.ini or in a rio window other than the serial console's (that window runs its own kbdfs, as in 9front) |
@@ -186,7 +187,7 @@ Each step ends with a test on the board and a commit on `riscv`.
    then a 9front file system there (gefs or hjfs) as the local root; the
    card's layout made by `mksd-vf.sh` (p1/p2 StarFive's, p3 FAT boot, p4 the
    root).
-4. **Clocks, resets, pins** (syscrg, aoncrg, stgcrg; sys/aon iomux): a small
+4. **Clocks, resets, pins** (done 2026-12-03: `jh7110crg.c`, `jh7110pin.c`'s `jhpinmux`; riscv 234a459d3, tried on the board; the HDMI picture and a USB stick not yet seen) (syscrg, aoncrg, stgcrg; sys/aon iomux): a small
    driver for what the next steps need, instead of relying on U-Boot's state
    (NetBSD `jh7110_clkc.c`, `jh7110_pinctrl.c`).
 5. **PCIe** (done 2026-11-29: both ports, NVMe read only) (PLDA XpressRICH, two ports; NetBSD `jh7110_pcie.c`,
