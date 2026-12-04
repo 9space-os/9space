@@ -163,12 +163,13 @@ built system, in a QEMU guest (needs "Guests" of [[Host-requirements]]):
 ```sh
 cd tree && sys/src/build/host/guest/build-boot.sh && cd ..
 dist/bin/mkcd full                    # ~/Devel/9space/cache/cli/9space-full.amd64.iso
+```
 
 The CD of a profile needs the tree built for it (section 4): `mkcd minimal`
 after `build-profile minimal`, `mkcd full` after `build-profile full`. A CD of a
 profile the build does not cover stops at stage-dist's check
-("distribution incomplete").
-```
+("distribution incomplete"). After `clean-build tree` the boot loaders are gone
+too: without `build-boot.sh` first, mkiso stops at "no 386/mbr".
 
 ### Installation profiles
 

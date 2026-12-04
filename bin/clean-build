@@ -122,4 +122,4 @@ done
 if want tree && [ "$ntree" -gt 0 ]; then
 	git -C "$TREE" clean -fdxq "${keep[@]}"
 fi
-echo "clean-build: done. Fresh build: dist/bin/build-toolchains, then dist/bin/build-profile PROFILE"
+echo "clean-build: done. Fresh build: dist/bin/build-toolchains, then dist/bin/build-profile PROFILE; for a CD also tree/sys/src/build/host/guest/build-boot.sh (the boot loaders) before mkcd"
