@@ -3,37 +3,37 @@
 	"parts": {
 		"browser": {
 			"branch": "main",
-			"commit": "0ca9b08d50178dccb987c9ddd5f9a96a2300951e",
+			"commit": "95e9e595e6d16aff26a080ea5fad60619a4ff1d8",
 			"path": "BROWSER_DIR"
 		},
 		"browser/mozjs": {
 			"branch": "plan9",
-			"commit": "d39abe3a344f4a0b9948fe1cef6007ce016a8856",
+			"commit": "6d7c67128bda61584b41bfa8923fc6ff4ed1a2de",
 			"path": "BROWSER_DIR/mozjs"
 		},
 		"browser/servo": {
 			"branch": "plan9",
-			"commit": "13a5635d8dd4efd8ba4750907d0cfb1b1b94d6ba",
+			"commit": "877c14d0aceb457556faa693d19f30c8545e63b1",
 			"path": "BROWSER_DIR/servo"
 		},
 		"clang": {
 			"branch": "main",
-			"commit": "7a0e6d6b5f4a665b74c7064f42907f5a7bdee970",
+			"commit": "847bf423db53ed25e4e9ef2884840cc39de73390",
 			"path": "CLANG_DIR"
 		},
 		"gcc": {
 			"branch": "main",
-			"commit": "beddc8da1c64035d9150a24e9e25919661efd2f1",
+			"commit": "8478685ca323cb9bbe0f750c7933ecfa6b9cfac4",
 			"path": "GCC_DIR"
 		},
 		"go": {
 			"branch": "main",
-			"commit": "6391742b8d076403a13d4eb856f06a8e203ace6a",
+			"commit": "302719779b633c6a6dcf7e7d3049d04879978a60",
 			"path": "GO_DIR"
 		},
 		"go/go": {
 			"branch": "plan9",
-			"commit": "c8fffc03a30c0fbbea01ec48c9dcd5f9983c37fd",
+			"commit": "963e0602cbc4478f503f0235e1336e8bdc0b75b5",
 			"path": "GO_DIR/go"
 		},
 		"mcp": {
@@ -48,7 +48,7 @@
 		},
 		"rust": {
 			"branch": "main",
-			"commit": "f43dd1da1763b93a0fe3280bd8622ad01942e584",
+			"commit": "8bd6ba336efb8433b77cdc30b74b1e84cd3160bf",
 			"path": "RUST_DIR"
 		},
 		"rust/libc": {
@@ -58,17 +58,17 @@
 		},
 		"rust/rust": {
 			"branch": "plan9",
-			"commit": "9218b71a55ec4cb01f95d39081010060d9cd4755",
+			"commit": "1a44cbd97adca8d217f0e73be5312de7acfd0107",
 			"path": "RUST_DIR/rust"
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "5e24abaee8de82c1ab5b1072e3c1a4a675a43b89",
+			"commit": "64f978fc7deca92d9ededd5c4f522353f00c5cd4",
 			"path": "TREE"
 		},
 		"tree-gcc": {
 			"branch": "gcc",
-			"commit": "4efc262579122c47411b53f3f8cbf5ac4b37010f",
+			"commit": "1850ba335b156d7f20fdc0ba340d528a2f73cbd8",
 			"path": "TREE_GCC"
 		},
 		"tree-nix": {
@@ -78,12 +78,12 @@
 		},
 		"tree-riscv": {
 			"branch": "riscv",
-			"commit": "87ca1cf4b85c6a3431e676bac44d2e1f505dc96e",
+			"commit": "0de7032071b510a5f864deb56cadbb650be15ab6",
 			"path": "TREE_RISCV"
 		},
 		"tree-upstream": {
 			"branch": "upstream",
-			"commit": "8cdf1690d2c51fdfc0a37f949b11c9ac3580b6fe",
+			"commit": "6552ff92725058d52b9ac50ff0ed6fa28ce4c0ac",
 			"path": "TREE_UPSTREAM"
 		}
 	}
