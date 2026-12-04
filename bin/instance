@@ -112,12 +112,16 @@ start(){
 		[ "${SNAPSHOT:-0}" = 1 ] && { snap=(-snapshot); touch "$D/qemu.snapshot"; printf '%s\n' "$QEMU_EXTRA" > "$D/qemu.extra"; }
 		local accel=(-cpu host -enable-kvm)
 		[ "${KVM:-1}" = 1 ] || accel=(-cpu max -accel tcg,thread=multi)
+		# the RTC in local time: 9front's timesync takes it so (termrc: -rLa1000000), as a
+		# PC beside Windows has it; in UTC the system ran an hour slow in CET (Matrix
+		# verification requests, stamped an hour old, were dropped by the other devices)
 		local q=(qemu-system-x86_64 "${accel[@]}" -smp "$SMP" -m "$MEM"
 			-netdev user,id=n0,hostfwd=tcp:127.0.0.1:$MCP_PORT-:8090,hostfwd=tcp:127.0.0.1:$CPU_PORT-:17019
 			-device virtio-net-pci,netdev=n0,mac=52:54:00:00:EE:03
 			-device virtio-scsi-pci,id=scsi
 			-drive if=none,id=vd0,format=raw,file="$DISK" -device scsi-hd,drive=vd0
 			-vga std
+			-rtc base=localtime
 			-qmp "unix:$D/qmp.sock,server=on,wait=off"
 			-serial "unix:$D/serial.sock,server=on,wait=off"
 			-pidfile "$D/qemu.pid" "${snap[@]}" "${disp[@]}")

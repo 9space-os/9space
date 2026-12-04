@@ -54,15 +54,15 @@ remove = '''if(! ~ $#gone 0){
 	echo apply: removing $#gone paths the last update had and this one has not
 	rev=()
 	for(f in $gone){
-		if(test -d /$f)
+		if(test -d $root/$f)
 			rev=($f $rev)
-		if not if(test -e /$f){
+		if not if(test -e $root/$f){
 			echo apply: removing /$f
-			rm /$f
+			rm $root/$f
 		}
 	}
 	for(d in $rev)
-		rm /$d >[2]/dev/null && echo apply: removing /$d
+		rm $root/$d >[2]/dev/null && echo apply: removing /$d
 }
 '''
 apply = '''#!/bin/rc
@@ -89,13 +89,26 @@ for(s in /srv/hjfs.cmd /srv/cwfs.cmd)
 		fs=($fs $s)
 fn sigexit{ for(s in $fs) echo disallow >>$s }
 for(s in $fs) echo allow >>$s
+# gefs has no "allow": its attach to "%%main" (a member of adm) checks no
+# permissions (gefs(4)); the copy and the toolchains' removal go there.
+# Without it (hjfs, cwfs: allow above) the root is / itself
+root=()
+if(~ $#fs 0 && test -e /srv/gefs){
+	mkdir -p /n/applyroot >[2]/dev/null
+	if(mount -c /srv/gefs /n/applyroot %%main)
+		root=/n/applyroot
+	if not {
+		echo apply: no permissive attach to gefs (%%main: the user must be in adm) >[1=2]
+		exit gefs
+	}
+}
 # the toolchains' trees are the distribution's alone: replaced, not copied
 # over (their libraries carry hashes in their names: rustc refuses two
 # libstd it finds side by side, the old one and the new)
 for(t in %(a)s/rust %(a)s/go %(a)s/clang %(a)s/gnu)
-	if(test -d $here/root/$t && test -d /$t){
+	if(test -d $here/root/$t && test -d $root/$t){
 		echo apply: replacing /$t
-		rm -rf /$t
+		rm -rf $root/$t
 	}
 echo apply: copying root/ over /
 # onto the file server's /tmp, not the user's $home/tmp bound over it (this
@@ -103,7 +116,7 @@ echo apply: copying root/ over /
 bind $here /n/apply
 unmount /tmp >[2]/dev/null
 # root/'s entries, not root/ itself (dircp's "."): its mode would go onto /
-@{builtin cd /n/apply/root && tar cif /fd/1 *} | @{builtin cd / && tar xTf /fd/0} || { echo apply: copy failed >[1=2]; exit copy }
+@{builtin cd /n/apply/root && tar cif /fd/1 *} | @{builtin cd $root/ && tar xTf /fd/0} || { echo apply: copy failed >[1=2]; exit copy }
 here=/n/apply
 %(remove)sif(test -e $here/root/%(a)s/%(k)s && 9fs 9fat >[2]/dev/null){
 	if(test -e /n/9fat/%(k)s)

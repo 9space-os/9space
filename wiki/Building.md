@@ -407,7 +407,8 @@ MCP server: gcc and rustc are back in its namespace after the reboot. Stop
 the HTTP server afterwards.
 
 `apply.rc` copies the archive's `root/` over the system (the file server's
-permission checks off meanwhile) and puts the new kernel into 9fat, the old
+permission checks off meanwhile: hjfs's and cwfs's `allow`; on gefs through its
+permissive attach to `%main`, which the user must be in `adm` for) and puts the new kernel into 9fat, the old
 one as `9pc64.orig`. The machine's own files are left alone (`/adm`,
 `/cfg`, `/usr`, `/mail`, `/lib/ndb/local`, `plan9.ini`). What the last
 update put on and this one no longer has (old sources, programs,
