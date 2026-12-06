@@ -8,12 +8,12 @@
 		},
 		"browser/mozjs": {
 			"branch": "plan9",
-			"commit": "6d7c67128bda61584b41bfa8923fc6ff4ed1a2de",
+			"commit": "f5e730fb238104d61f01b1ef7c9f8af827cf5f3d",
 			"path": "BROWSER_DIR/mozjs"
 		},
 		"browser/servo": {
 			"branch": "plan9",
-			"commit": "877c14d0aceb457556faa693d19f30c8545e63b1",
+			"commit": "d74920181d8922b72d0c53026cd6db5b33ac63f5",
 			"path": "BROWSER_DIR/servo"
 		},
 		"clang": {
@@ -63,22 +63,22 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "64f978fc7deca92d9ededd5c4f522353f00c5cd4",
+			"commit": "712959522624b0ee7097cffb3f35b458750e353c",
 			"path": "TREE"
 		},
 		"tree-gcc": {
 			"branch": "gcc",
-			"commit": "1850ba335b156d7f20fdc0ba340d528a2f73cbd8",
+			"commit": "7b1819650e317d6c4b6cc8d4e56c02b977471fb0",
 			"path": "TREE_GCC"
 		},
 		"tree-nix": {
 			"branch": "nix",
-			"commit": "fb912d4e1766296f0613a87800cceca9e03abd50",
+			"commit": "d81bef958ea7b1f7dece498ebb6120be93eac7c5",
 			"path": "TREE_NIX"
 		},
 		"tree-riscv": {
 			"branch": "riscv",
-			"commit": "0de7032071b510a5f864deb56cadbb650be15ab6",
+			"commit": "83a1fe21732c736526243f86d09bcf9217caed0c",
 			"path": "TREE_RISCV"
 		},
 		"tree-upstream": {
