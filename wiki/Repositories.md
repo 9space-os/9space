@@ -35,7 +35,7 @@ them (see [[Branches]]):
 | `toolchain/clang` | `build.sh` (host, sysroot, runtimes, native), `fetch.sh` (checks the sources), `scripts/`, `tests/`, `NOTES.md`; the port itself is in `toolchain/rust`'s `patches/llvm-project` | LLVM 23 (Rust's llvm-project) |
 | `tools/plan9port` | rc, yacc and the generators of the host build (`PLAN9PORT`); 9fans' repository, unchanged: its `INSTALL` writes the install path into ~75 files, `bin/repos` knows that | github.com/9fans/plan9port |
 | `tools/mcp` | `9front-mcp`: lets an agent on Linux work on a 9space system (read, write, edit, glob, grep, rc); on the CD with `dist/bin/mkcd -mcp` | — |
-| `browser` | `fetch.sh`, `prepare.sh`, `build.sh`, `patches/` (servo, mozjs, crates: stylo's, a git source Servo brings), `webfs-rs/`, `tests/`; the crates.io crates it changes are `toolchain/rust`'s (`patches/crates`, `cargo-plan9.toml`); MPL-2.0 for Servo's and mozjs' parts (`LICENSES.md`) | servo/servo (a nightly's commit), servo/mozjs, servo/stylo |
+| `browser` | `fetch.sh`, `prepare.sh`, `build.sh`, `REBASE.md` (moving to a newer Servo nightly), `patches/` (servo, mozjs, crates: stylo's, a git source Servo brings), `webfs-rs/`, `tests/`; the crates.io crates it changes are `toolchain/rust`'s (`patches/crates`, `cargo-plan9.toml`); MPL-2.0 for Servo's and mozjs' parts (`LICENSES.md`) | servo/servo (a nightly's commit), servo/mozjs, servo/stylo |
 | `browser/servo`, `mozjs` | the archives of those commits (`fetch.sh`) as repositories of their own, tag `pristine`; the port on branch `plan9` (from `patches/`) | servo/servo, servo/mozjs |
 
 Outside 9space, referenced by `dist/paths.env`:
