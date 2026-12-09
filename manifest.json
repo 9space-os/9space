@@ -23,7 +23,7 @@
 		},
 		"gcc": {
 			"branch": "main",
-			"commit": "8478685ca323cb9bbe0f750c7933ecfa6b9cfac4",
+			"commit": "6cf60da8a61fde270fdc3ab833d5f4db55d5cd3d",
 			"path": "GCC_DIR"
 		},
 		"go": {
@@ -63,7 +63,7 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "c996434b54b74f1c16a35fd6fb32e628e4e70c09",
+			"commit": "1c4b66f47baacd880ef7657bab17e4e78fc81afb",
 			"path": "TREE"
 		},
 		"tree-gcc": {
