@@ -21,9 +21,9 @@ State of `main`, November 2026. "QEMU" means tested in `sys/src/build/host/tests
 
 | Toolchain | Targets | Notes |
 |---|---|---|
-| gcc 16.2, binutils 2.47 | amd64, 386, arm64, riscv64 | C, C++ (libstdc++); `gccmk` runs Plan 9 mkfiles with gcc |
+| gcc 16.2, binutils 2.47 | amd64, 386, arm64, riscv64 | C, C++ (libstdc++); `gccmk` (`ccmk(1)`) runs Plan 9 mkfiles with gcc |
 | Rust | x86_64, i686, aarch64 (`*-unknown-plan9`); riscv64 cross only | std, cargo, rustdoc, rustfmt, clippy; cargo fetches from crates.io (the CD's CA roots) |
-| clang, lld (LLVM 23), libc++ | amd64, 386, arm64, riscv64 | the whole tree builds with `CC=clang`, also on 9space itself; `#pragma varargck` |
+| clang, lld (LLVM 23), libc++ | amd64, 386, arm64, riscv64 | the whole tree builds with `CC=clang`, also on 9space itself; `clangmk` (`ccmk(1)`) runs Plan 9 mkfiles with clang; `#pragma varargck` |
 | Go 1.27.4 | plan9/amd64, 386, arm64, riscv64 (riscv64 native on the VisionFive 2) | cgo with the native gcc; modules from the proxy over https |
 
 ## Graphics

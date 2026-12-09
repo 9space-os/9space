@@ -11,8 +11,14 @@
 #   boot     sys/src/build/host/tests/run.sh boot: the built kernel boots to rc
 #   kencc    (-native) sys/src/build/host/guest/build-kencc.sh: 9front's own compilers
 #            (6c, 6a, 6l, mk) build the tree, kernel included, in a guest
-#   gccmk    (-native) build-kencc.sh gcc: 9front's mkfiles with gccmk, the
-#            native gcc (GCC_DIR/out/amd64, build.sh plan9), userland
+#   ccmk     (-native) sys/src/build/host/tests/ccmk: ccmk(1) with gcc and clang
+#            over a few of 9front's mkfiles in a guest, gcc's objects the
+#            build's (minutes)
+#   gccmk    (-native) build-kencc.sh gcc: 9front's mkfiles with gccmk (ccmk(1)),
+#            the native gcc (GCC_DIR/out/amd64), userland
+#   clangmk  (by name only: hours) build-kencc.sh clang: the same with clangmk,
+#            the native clang (CLANG_DIR/out/amd64); before a release, after
+#            changes to clang
 #   gpu      (-gpu) sys/src/build/host/tests/gpu/run.sh: the GPU stack on virtio-gpu (~1 h, a host GPU)
 #   iso      (-iso ISO) sys/src/build/host/tests/run.sh iso rio usb gcc go rust clang mcp with ISO=ISO:
 #            that CD boots (CD and disk, BIOS and UEFI) to its desktop, mouse
@@ -26,7 +32,7 @@
 #            and an update archive when it has another build); the desktop ones
 #            (draw ... wayland) on a throwaway boot of it (instance fresh)
 #
-# Without STAGE: static build guest boot, with -native kencc gccmk, -gpu gpu,
+# Without STAGE: static build guest boot, with -native kencc ccmk gccmk, -gpu gpu,
 # -iso iso, -instance instance. -n prints the stages only. build-all -check and build-profile
 # -check run it before they make a CD (and build-profile -check -cd with
 # -iso after, on the CD it made).
@@ -35,7 +41,7 @@
 # (build-all's) is taken, unless the caller holds it (CHECK_LOCKED=1).
 set -e
 HERE=$(cd -P "$(dirname "$0")/.." && pwd -P)
-usage(){ echo "usage: check [-n] [-native] [-gpu] [-iso ISO] [-instance] [static|build|guest|boot|kencc|gccmk|gpu|iso|instance...]" >&2; exit 2; }
+usage(){ echo "usage: check [-n] [-native] [-gpu] [-iso ISO] [-instance] [static|build|guest|boot|kencc|ccmk|gccmk|clangmk|gpu|iso|instance...]" >&2; exit 2; }
 dry=0 native=0 gpu=0 iso= instance=0
 while [ $# -gt 0 ]; do
 	case $1 in
@@ -51,14 +57,14 @@ done
 stages=("$@")
 if [ ${#stages[@]} = 0 ]; then
 	stages=(static build guest boot)
-	[ $native = 1 ] && stages+=(kencc gccmk)
+	[ $native = 1 ] && stages+=(kencc ccmk gccmk)
 	[ $gpu = 1 ] && stages+=(gpu)
 	[ -n "$iso" ] && stages+=(iso)
 	[ $instance = 1 ] && stages+=(instance)
 fi
 for s in "${stages[@]}"; do
 	case $s in
-	static|build|guest|boot|kencc|gccmk|gpu|instance) ;;
+	static|build|guest|boot|kencc|ccmk|gccmk|clangmk|gpu|instance) ;;
 	iso)	[ -n "$iso" ] || { echo "check: the stage iso needs -iso ISO" >&2; exit 2; } ;;
 	*)	usage ;;
 	esac
@@ -79,7 +85,9 @@ cmd(){
 	static)	echo "bash sys/src/build/host/tests/static/run.sh" ;;
 	build|guest|boot)	echo "bash sys/src/build/host/tests/run.sh $1" ;;
 	kencc)	echo "bash sys/src/build/host/guest/build-kencc.sh" ;;
+	ccmk)	echo "bash sys/src/build/host/tests/run.sh ccmk" ;;
 	gccmk)	echo "bash sys/src/build/host/guest/build-kencc.sh gcc" ;;
+	clangmk)	echo "bash sys/src/build/host/guest/build-kencc.sh clang" ;;
 	gpu)	echo "bash sys/src/build/host/tests/gpu/run.sh" ;;
 	iso)	echo "env ISO=$iso bash sys/src/build/host/tests/run.sh iso rio usb gcc go rust clang mcp" ;;
 	instance)	echo "env INSTANCE=1 bash sys/src/build/host/tests/run.sh gcc go rust clang mcp rio workflow draw glfw winit uiserver sdl wayland" ;;

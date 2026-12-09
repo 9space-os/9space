@@ -64,16 +64,22 @@ Things to know:
 
 More detail: `toolchain/gcc/README.md`.
 
-### Plan 9 mkfiles with gcc: gccmk
+### Plan 9 mkfiles with gcc or clang: ccmk
 
 ```rc
-bind -b /$objtype/gnu/bin /bin
-cd /sys/src/cmd/hoc && gccmk install
+cd /sys/src/cmd/hoc && gccmk install      # gcc and binutils of /$objtype/gnu
+cd /sys/src/libbio && clangmk install     # clang, lld and LLVM's binutils of /$objtype/clang
 ```
 
-`gccmk` runs mk with gcc instead of 6c/6a/6l (8c, 7c). The objects come out
-the same as the tree's own build. It works for programs and libraries, but not
-for the kernel or libc as a whole: libc's `9syscall` writes 6a assembly.
+`ccmk` (`ccmk(1)`) runs mk with gcc or clang instead of 6c/6a/6l (8c, 7c);
+`CC` chooses (default gcc), `gccmk` and `clangmk` set it. The compiler, its
+tools and flags are the build tool's: `ccmk` asks it (`build -flags`) for
+those of the installed tree's manifests (`PLAN9`, default `/`), so the
+objects come out the same as the tree's own build with that compiler.
+Libraries install into `/$objtype/lib.gcc`. It works for programs, libraries
+and the kernels (`cd /sys/src/9/pc64 && clangmk 9pc64`, the kernel's flags and
+`klib*.a` from its `build.json`), but not for libc as a whole: libc's `9syscall`
+writes 6a assembly. The wrappers are in `/sys/lib/ccmk`.
 
 ## Rust
 
@@ -254,7 +260,9 @@ only some manifests, name them: `sys/src/cmd/build/build.exe sys/src/cmd/cmds.js
 
 ### The same with clang
 
-`build-self.sh` takes the toolset from `CC`, as the build tool does:
+`build-self.sh` takes the toolset from `CC`, as the build tool does (the
+build tool and its manifests; for 9front's mkfiles with clang see `clangmk`
+above):
 
 ```sh
 cd ~/Devel/9space/tree-clang          # a tree built with CC=x86_64-unknown-plan9-clang

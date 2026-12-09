@@ -93,15 +93,12 @@ cd toolchain/gcc
 objtype=amd64 ./build.sh cross       # binutils, gcc (C, C++) on Linux for 9space, libgcc, libstdc++ -> build/amd64/cross
 objtype=amd64 ./build.sh hostlibs    # gmp, mpfr, mpc for 9space                                   -> build/amd64/hostlibs
 objtype=amd64 ./build.sh native      # binutils and gcc that run on 9space                         -> out/amd64
-objtype=amd64 ./build.sh plan9       # gccmk: mk with gcc on 9space                                -> out/amd64
 cd ../..
 ```
 
 `cross` needs section 1's sysroot. The stages' logs are `toolchain/gcc/*.log`.
-`plan9` copies gccmk's wrappers (`toolchain/gcc/plan9`) and writes their flags
-from the tree's manifests; the CDs and update archives take them from `out/`,
-and `stage-dist.sh` (mkcd, mkupdate) runs `plan9` again by itself when
-`plan9/` or those manifests are newer than its output. A
+`gccmk` (mk with gcc on 9space) is the tree's `ccmk(1)`, no step of its own: it
+takes its flags from the build tool on the installed system. A
 stage whose arguments have not changed since the last run is not configured again.
 
 ## 3. Rust

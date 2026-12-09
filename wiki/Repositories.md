@@ -27,7 +27,7 @@ them (see [[Branches]]):
 |---|---|---|
 | `dist` | `paths.env` (all paths), `manifest.json` (commits that belong together), `bin/` (`repos`, `status`, `pin`, `fetch`, `build-toolchains`, `build-profile`, `build-all`, `clean-build`, `mkcd`, `wiki`, `pxe`; `lib/tree-build.sh`), `docs/` (roadmap, upstream, patches), this wiki | — |
 | `tree` | 9front with the gcc port, the GPU stack, wsys, ui, build tool (`sys/src/cmd/build`); its root holds only 9front's directories: what a build needs is in `sys/src/build` (the top manifests `build.json`, `build.$ARCH.json`, the steps `step/`, the generators `gen/`), what only the Linux host uses in `sys/src/build/host` (guest and CD scripts, the test suites `tests/`, `patch-upstream/`, the log `MEMORY.md`; not on the CD) | git://git.9front.org/plan9front/9front |
-| `toolchain/gcc` | `build.sh`, `fetch.sh`, `patches/` (gcc.patch, binutils.patch), `plan9/` (gccmk) | gcc 16.2.0, binutils 2.47 |
+| `toolchain/gcc` | `build.sh`, `fetch.sh`, `patches/` (gcc.patch, binutils.patch) | gcc 16.2.0, binutils 2.47 |
 | `toolchain/rust` | `patches/` (rust, cargo, backtrace, llvm-project, libc, crates), `crates/`, `scripts/`, `tests/` | rust-lang/rust, rust-lang/libc |
 | `toolchain/rust/rust`, `libc` | the release archives (`fetch.sh`: nightly source, libc's crate) as repositories of their own (Rust's git data in `rust.git` beside `rust/`: Rust's bootstrap treats `rust/` as a source archive only without `.git`); the port on branch `plan9` (from `patches/`) | rust-lang/rust, rust-lang/libc |
 | `toolchain/go` | `patches/go`, `scripts/build.sh`, `install.sh`, tests | go1.27.4 |

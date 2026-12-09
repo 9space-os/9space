@@ -15,7 +15,7 @@
 #      (sys/src/build/host/guest/mkiso.sh; RUST_OUT, GO_OUT, CLANG_OUT), into $CLI_DIR; the CDs of the
 #      installation profiles (minimal, gpu, ui, full; -dev): dist/bin/mkcd
 #   -check: after 2, dist/bin/check -native (sys/src/build/host/tests/static, the build's tests,
-#      the guest's, kencc and gccmk over 9front's mkfiles); a failure stops
+#      the guest's, kencc, ccmk and gccmk over 9front's mkfiles); a failure stops
 #      before the CD. With -iso, check -iso on the CD afterwards (it boots,
 #      its desktop, USB, its toolchains)
 #

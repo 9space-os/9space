@@ -8,7 +8,8 @@ run one after another in QEMU guests, each with a log of its own.
 ```sh
 cd ~/Devel/9space
 dist/bin/check                    # static build guest boot
-dist/bin/check -native            # and kencc gccmk: 9front's mkfiles with kencc and with gccmk
+dist/bin/check -native            # and kencc ccmk gccmk: 9front's mkfiles with kencc and gccmk, ccmk's short test
+dist/bin/check clangmk            # all of them with clangmk too (hours; before a release, after changes to clang)
 dist/bin/check -iso cache/cli/9space-ui.amd64.iso iso   # a CD: boots, desktop, USB, its toolchains
 dist/bin/check -instance instance   # the installed system on your instance (below), brought up to date first
 dist/bin/check -n -native         # prints the stages only
@@ -28,14 +29,17 @@ and the exit status is 1 when one failed. The output of each stage is in
 | `guest` | the unit tests in a 9front guest | `bash sys/src/build/host/tests/run.sh guest` |
 | `boot` | the built kernel boots to rc | `bash sys/src/build/host/tests/run.sh boot` |
 | `kencc` (`-native`) | 9front's own compilers (6c, 6a, 6l, mk) build the tree, kernel included | `bash sys/src/build/host/guest/build-kencc.sh` |
+| `ccmk` (`-native`) | `ccmk(1)` with gcc and clang over a few mkfiles (libbio, libc's assembly, hoc, expr) in a guest; gcc's objects must be the build's (minutes) | `bash sys/src/build/host/tests/run.sh ccmk` |
 | `gccmk` (`-native`) | 9front's mkfiles with `gccmk`, the native gcc (userland) | `bash sys/src/build/host/guest/build-kencc.sh gcc` |
+| `clangmk` (by name) | the same with `clangmk`, the native clang (userland; hours: before a release, after changes to clang) | `bash sys/src/build/host/guest/build-kencc.sh clang` |
 | `gpu` (`-gpu`) | the GPU stack on virtio-gpu (~1 h, needs a host GPU) | `bash sys/src/build/host/tests/gpu/run.sh` |
 | `iso` (`-iso ISO`) | the CD as CD and as disk, BIOS and UEFI, up to its desktop; mouse and keyboard, USB, and the gcc, Go, Rust, clang and MCP server it has (each skipped when the CD lacks it) | `ISO=... bash sys/src/build/host/tests/run.sh iso rio usb gcc go rust clang mcp` |
 | `instance` (`-instance`) | the same tests of the installed system on your instance: gcc, Go, Rust, clang, the MCP server, the desktop's mouse and keys, the reference workflow; and the tests that bring their own desktop (draw, SDL, GLFW, winit, ui, Wayland) | `INSTANCE=1 bash sys/src/build/host/tests/run.sh gcc go rust clang mcp rio workflow draw glfw winit uiserver sdl wayland` |
 
 `check` needs the tree's build first (`build-all`, `build-profile`). The
-`gccmk` stage also needs the native gcc's `plan9` step
-(`toolchain/gcc/out/amd64`, made by `build-toolchains`).
+`ccmk`, `gccmk` and `clangmk` stages also need the native compilers
+(`toolchain/gcc/out/amd64`, `toolchain/clang/out/amd64`, made by
+`build-toolchains`); `ccmk` skips one that is not built.
 
 `check`'s guest and boot stages test amd64. The other architectures run the
 same stages with `objtype` set, after their build:
@@ -128,14 +132,15 @@ and for the desktop tests; `dist/bin/instance put [-m] DIR [TO]` puts a
 directory of the host's into the running system (`-m`: merged into what is
 there). The instance is a guest too: one at a time.
 
-## Why kencc and gccmk
+## Why kencc, gccmk and clangmk
 
 9space builds with gcc on Linux (`build.exe`), but the tree stays
 buildable on 9front itself: with 9front's own compilers (`mk`, `6c`) and
-with `gccmk`, which runs the same mkfiles with the native gcc. gcc-only
+with `gccmk` and `clangmk` (`ccmk(1)`), which run the same mkfiles with
+the native gcc and clang. gcc-only
 code (`__atomic_*` builtins, `__attribute__((weak))`, gcc's predefined
 types) needs a branch for kencc beside it, and the gcc build cannot see
-when one is missing. The `kencc` and `gccmk` stages build all of
+when one is missing. The `kencc`, `gccmk` and `clangmk` stages build all of
 `/sys/src` in a guest as 9front does (`mk install` in each directory) and
 count every failed mk target. Run them after changes to libc, APE or the
 kernel, and before a release.
@@ -159,14 +164,14 @@ those. Without `-check` both build as before.
 - One guest at a time: the guests share `cache/cli` (`CLI_DIR`). `check`
   refuses to start while a guest of it runs, and takes the build lock
   (`build-all`'s), so that no build changes the tree under the tests.
-- `kencc` and `gccmk` build a copy of the tree's files as git knows them
+- `kencc`, `gccmk` and `clangmk` build a copy of the tree's files as git knows them
   (`git ls-files`): a new source file has to be added (`git add`) first,
   else the guest's mk finds no recipe for it.
-- The stages take long: `kencc` about 70 minutes (4 CPUs, KVM), `gccmk` some hours
+- The stages take long: `kencc` about 70 minutes (4 CPUs, KVM), `gccmk` and `clangmk` some hours
   (gcc in the guest is much slower than 6c; `SMP=8 MEM=4096` gives the
   guest more CPUs), the CD tests about an hour; the quick ones (`static`,
   `build`) take minutes. To try a fix in a few directories, `DIRS` limits
-  `kencc` and `gccmk` to them (`DIRS="cmd/audio/readtags cmd/aux/gpu/intel"
+  `kencc`, `gccmk` and `clangmk` to them (`DIRS="cmd/audio/readtags cmd/aux/gpu/intel"
   dist/bin/check gccmk`, a few minutes); without the libraries among them,
   `kencc`'s kernel fails to link.
 - The stages list each directory with a failure (`mkkencc: status DIR

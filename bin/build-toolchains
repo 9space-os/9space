@@ -10,7 +10,7 @@
 #   tree-base      of the tree only what the toolchains are built against (gcc's
 #                  sysroot, APE): prep, libc, the libraries, APE's libraries
 #                  (dist/lib/tree-build.sh), for each ARCH
-#   gcc-A          toolchain/gcc: build.sh cross hostlibs native plan9 (objtype=A)
+#   gcc-A          toolchain/gcc: build.sh cross hostlibs native (objtype=A)
 #   rust-stage1    toolchain/rust: ./x build --stage 1 library (Linux + the ARCHes' targets)
 #   llvm-A         scripts/build-llvm.sh: LLVM for 9front
 #   rustc-A        ./x build --stage 2: rustc, rustdoc, rustfmt, clippy for 9front
@@ -145,7 +145,7 @@ if want rust && ! want gcc; then
 fi
 { want gcc || want clang || { want rust && [ ${#rarches[@]} -gt 0 ]; }; } && step tree-base treebase
 want gcc && for a in "${arches[@]}"; do
-	step gcc-$a env objtype=$a bash -c "cd '$GCC_DIR' && ./build.sh cross hostlibs native plan9"
+	step gcc-$a env objtype=$a bash -c "cd '$GCC_DIR' && ./build.sh cross hostlibs native"
 done
 if want rust && [ ${#rarches[@]} -gt 0 ]; then
 step rust-stage1 bash -c "cd '$RUST_DIR/rust' && ./x build --stage 1 library --target $all"

@@ -80,8 +80,8 @@ the attic into git: a copy of 9space must carry no GPL material.
   `-u` makes the list anew from the host's linux-firmware first); the CDs and
   update archives carry the firmware too, unless FIRMWARE=0 (stage-dist.sh).
 - `check [-n] [-native] [-gpu] [-iso ISO] [STAGE...]`: tests the built system
-  (static, build, guest, boot; -native: kencc and gccmk over 9front's mkfiles in a
-  guest; -gpu; -iso: the CD), a log per stage in `dist/logs/check-*.log`; the
+  (static, build, guest, boot; -native: kencc, ccmk and gccmk over 9front's mkfiles in a
+  guest, clangmk by name; -gpu; -iso: the CD), a log per stage in `dist/logs/check-*.log`; the
   wiki's Testing page. Run it before a CD is made or handed on, and after changes
   to libc, APE or the kernel (gcc-only code needs a kencc branch).
 

@@ -85,7 +85,7 @@ the first failure, showing the end of its log:
 | Step | Runs | Time here |
 |---|---|---|
 | `tree-base` | of the tree, for each arch: `prep`, `libc`, `libs` and APE's libraries (`sys/src/ape/lib/*`): gcc's sysroot, what the toolchains link against | a few min |
-| `gcc-A` | `toolchain/gcc`: `objtype=A ./build.sh cross hostlibs native plan9` | 10 min per arch |
+| `gcc-A` | `toolchain/gcc`: `objtype=A ./build.sh cross hostlibs native` | 10 min per arch |
 | `rust-stage1` | `toolchain/rust/rust`: `./x build --stage 1 library --target <Linux and the arches>` (downloads Rust's stage-0 compiler and its LLVM) | 10 min |
 | `llvm-A` | `objtype=A scripts/build-llvm.sh`: LLVM for 9space | 15 min per arch |
 | `rustc-A` | `./x build --stage 2 --host T --target T compiler/rustc src/tools/rustdoc src/tools/rustfmt src/tools/clippy` | 10–25 min per arch |
@@ -336,7 +336,7 @@ profile's CD instead: `ISO=~/Devel/9space/cache/cli/9space-ui.amd64.iso bash sys
 
 Only one guest at a time: they share `~/Devel/9space/cache/cli` (`CLI_DIR`).
 
-All of it in one go, and the build with 9front's own compilers (kencc, gccmk) too: `dist/bin/check`, see [[Testing]].
+All of it in one go, and the build with 9front's own compilers and mkfiles (kencc, gccmk, clangmk) too: `dist/bin/check`, see [[Testing]].
 
 ## Later: updating
 
