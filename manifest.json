@@ -3,7 +3,7 @@
 	"parts": {
 		"browser": {
 			"branch": "main",
-			"commit": "4ed393e22454b81b7f825b98672e8d26337ab890",
+			"commit": "53e2933af5ea6315ac019c4d9522b232e8f71733",
 			"path": "BROWSER_DIR"
 		},
 		"browser/mozjs": {
