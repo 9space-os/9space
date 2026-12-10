@@ -280,22 +280,6 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   fails (L1139), a confirming run of the drmirqw fix (L1140). A driver
   restart passed on 2026-11-27 (killdrv: aux/i915 killed under vkcube,
   restarted by gpustart i915, vkcube drew again).
-- tests/gpu's killdrv "the memory back" (QEMU, virtio-gpu under vkcube)
-  failed once, on main 0061cee47 (2026-11-29 suite): user pages of
-  /dev/swap (4 KB each) before 1187, drawing 5668, after 5596 (the check
-  allows before + 512); everything else of killdrv passed (the driver's
-  procs and #g segments gone, the reset finished, a new driver drew). The
-  repeat on the same build passed (1188, 5669, 1520), as did the day
-  before (maincheck3). killdrv.rc measures "after" 2 s after the kill
-  note to vkcube and waits only for the driver's procs, not vkcube's: if
-  it fails again, look whether vkcube (or a leftover proc of it, cf. Go's
-  note delivery, toolchain/go NOTES 2026-11-29) still holds its pages,
-  then at the page pool's return.
-  Again on 2026-12-10, twice in a row on main 1c4b66f47 (+ the plan9win.c
-  move fix, which killdrv does not reach: no wsys there): before 1188,
-  drawing 5710, after 5637-5638; last passed 2026-12-02 (check-gpu.log).
-  No longer a one-off: something between 12-02 and 12-09 (the mount
-  cache's cinvalidate, tree 2026-12-09?) keeps the pages; to bisect.
 - No GPU limits per user (VRAM, contexts; L1115); no shared venus
   semaphores (L1201); "MESA-LOADER: failed to retrieve device information"
   with `DRIVER_OVERRIDE` (L1117); no ROM BAR in `#G` (L1073).
