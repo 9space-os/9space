@@ -421,7 +421,10 @@ libraries) is removed: each update leaves the list of its paths in
 `/sys/lib/dist/update.files`, and `apply.rc` compares the machine's list
 with the new one; `rc apply.rc -n` names those paths and changes nothing.
 A machine installed from a CD has no list yet, so its first update
-removes nothing. The toolchains (`/amd64/rust`, `go`, `gnu`) are replaced
+removes nothing. The list and `/sys/lib/dist/update` (the update's
+fingerprint) are written last, after the copy and the kernel: an update that
+breaks off (a full disk) leaves the machine's old fingerprint, so it is not
+taken for current, and the next update puts it on again. The toolchains (`/amd64/rust`, `go`, `gnu`) are replaced
 whole. `mkfirmware`'s archive only adds. pull(1) (mkcd's replica) is the
 update over HTTP. `mkfirmware` stops when the host's linux-firmware is not the one
 `tree/sys/src/build/host/guest/firmware.list` was made from (e.g. after a package

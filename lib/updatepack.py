@@ -6,19 +6,22 @@
 # apply.rc, which copies root/ over a running system (the toolchains' trees,
 # /$objtype/rust, go, clang and gnu, it replaces) and a kernel in it into 9fat;
 # MANIFEST. DRY 1: count only, no archive.
-# STAMP 1 (a whole system): root/sys/lib/dist/update.files, the paths the update
+# STAMP 1 (a whole system): stamp/update.files, the paths the update
 # puts on (sorted, one per line, without the leading /); apply.rc removes
 # what the machine's list from the last whole update names and this one's
 # does not (sources, programs and libraries the system no longer has), the
 # machine's own files (skip) never; apply.rc -n names them and stops. The first
 # update of a machine (installed from a CD: no list yet) removes nothing.
-# The fingerprint (printed, and with MANIFEST in root/sys/lib/dist/update, so that
+# The fingerprint (printed, and with MANIFEST in stamp/update, so that
 # the updated system names what it has: dist/bin/instance compares the two;
 # STAMP 1, mkupdate's: a whole system, not mkfirmware's firmware alone) is a
 # sha256 over each entry's path, mode, owners and size, and for a file of the
 # build (a link in the stage) its time, for one the stage made itself its
 # contents, and apply.rc's text: the same build gives the same fingerprint, a
 # rebuilt file or another way of putting it on another.
+# stamp/ goes to /sys/lib/dist (update, update.files) last, after the copy and the
+# kernel: a machine whose update broke off (a full disk) keeps its old fingerprint,
+# and dist/bin/instance puts the update on again instead of taking it as current.
 import hashlib, io, os, sys, tarfile, time
 stage, lst, out, arch, manifest, dry = sys.argv[1:7]
 stamp = sys.argv[7:8] == ['1']
@@ -32,7 +35,7 @@ kern = {'amd64': '9pc64', '386': '9pc'}[arch]
 # directories that are empty then, deepest first
 gone = r'''# the files the last update put on that this one no longer has
 old=/sys/lib/dist/update.files
-new=$here/root/sys/lib/dist/update.files
+new=$here/stamp/update.files
 gone=()
 if(test -r $old && test -r $new){
 	oifs=$ifs
@@ -64,6 +67,10 @@ remove = '''if(! ~ $#gone 0){
 	for(d in $rev)
 		rm $root/$d >[2]/dev/null && echo apply: removing /$d
 }
+'''
+# the update's fingerprint and list, once all of it is on
+stampcp = '''# the fingerprint last (stamp/): an update that broke off above leaves the old one
+cp $here/stamp/update $here/stamp/update.files $root/sys/lib/dist/ || { echo apply: fingerprint not written >[1=2]; exit stamp }
 '''
 apply = '''#!/bin/rc
 # apply.rc [-n]: this update over the running system (mkupdate in 9space's dist/bin);
@@ -121,11 +128,17 @@ here=/n/apply
 %(remove)sif(test -e $here/root/%(a)s/%(k)s && 9fs 9fat >[2]/dev/null){
 	if(test -e /n/9fat/%(k)s)
 		cp /n/9fat/%(k)s /n/9fat/%(k)s.orig
-	cp /%(a)s/%(k)s /n/9fat/%(k)s && echo apply: kernel /%(a)s/%(k)s into 9fat, the old one as %(k)s.orig
+	if(! cp /%(a)s/%(k)s /n/9fat/%(k)s){
+		echo apply: kernel into 9fat failed >[1=2]
+		unmount /n/9fat
+		exit kernel
+	}
+	echo apply: kernel /%(a)s/%(k)s into 9fat, the old one as %(k)s.orig
 	unmount /n/9fat
 }
-echo 'apply: done: reboot (fshalt -r) into the updated system'
-''' % {'a': arch, 'k': kern, 'gone': gone if stamp else '', 'remove': remove if stamp else ''}
+%(stampcp)secho 'apply: done: reboot (fshalt -r) into the updated system'
+''' % {'a': arch, 'k': kern, 'gone': gone if stamp else '', 'remove': remove if stamp else '',
+	'stampcp': stampcp if stamp else ''}
 n = 0; size = 0
 fph = hashlib.sha256()
 files = []
@@ -185,9 +198,9 @@ if tf is not None:
 	add('apply.rc', apply.encode(), 0o775)
 	add('MANIFEST', man)
 	if stamp:
-		add('root/sys/lib/dist/update', b'fingerprint ' + fingerprint.encode() + b'\n' + man)
+		add('stamp/update', b'fingerprint ' + fingerprint.encode() + b'\n' + man)
 		names = set(files) | {'sys/lib/dist/update', 'sys/lib/dist/update.files'}
-		add('root/sys/lib/dist/update.files', ''.join(f + '\n' for f in sorted(names)).encode())
+		add('stamp/update.files', ''.join(f + '\n' for f in sorted(names)).encode())
 	tf.close()
 	os.rename(out + '.new', out)
 print('mkupdate: %d entries, %d MB of files%s' % (n, size >> 20, '' if tf is None else ' in ' + out))

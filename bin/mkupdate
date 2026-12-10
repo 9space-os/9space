@@ -14,8 +14,8 @@
 # Left out (the machine's own after the installation): /adm (users, timezone
 # setting), /cfg, /usr, /mail, /lib/ndb/local, /lib/ndb/auth, plan9.ini (in 9fat).
 # The archive holds root/ (the files, with the CD's modes and owners), apply.rc and
-# MANIFEST (the profile, the options and the parts' commits); root/sys/lib/dist/update
-# is MANIFEST with the update's fingerprint (printed at the end, -n too: the same
+# MANIFEST (the profile, the options and the parts' commits); stamp/update (to
+# /sys/lib/dist/update, written last) is MANIFEST with the update's fingerprint (printed at the end, -n too: the same
 # build, the same fingerprint; dist/bin/instance tells by it whether a machine has
 # this build). On the machine:
 #
@@ -25,7 +25,7 @@
 # hjfs or cwfs "allow"), puts the kernel into 9fat (the old one as 9pc64.orig, 386:
 # 9pc.orig) and says what to reboot into. The toolchains' trees (/$objtype/rust,
 # go, gnu) are replaced whole; elsewhere it removes what the last update put on
-# and this one no longer has (root/sys/lib/dist/update.files, the list of the
+# and this one no longer has (stamp/update.files, the list of the
 # update's paths, against the machine's from the last update; never the
 # machine's own files above; `rc apply.rc -n` names them and stops). A machine
 # installed from a CD has no list yet: its first update removes nothing.
