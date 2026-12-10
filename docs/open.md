@@ -291,6 +291,11 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   it fails again, look whether vkcube (or a leftover proc of it, cf. Go's
   note delivery, toolchain/go NOTES 2026-11-29) still holds its pages,
   then at the page pool's return.
+  Again on 2026-12-10, twice in a row on main 1c4b66f47 (+ the plan9win.c
+  move fix, which killdrv does not reach: no wsys there): before 1188,
+  drawing 5710, after 5637-5638; last passed 2026-12-02 (check-gpu.log).
+  No longer a one-off: something between 12-02 and 12-09 (the mount
+  cache's cinvalidate, tree 2026-12-09?) keeps the pages; to bisect.
 - No GPU limits per user (VRAM, contexts; L1115); no shared venus
   semaphores (L1201); "MESA-LOADER: failed to retrieve device information"
   with `DRIVER_OVERRIDE` (L1117); no ROM BAR in `#G` (L1073).
@@ -393,6 +398,15 @@ end for ui under drawterm/rcpu (ui on the GPU sends 4.8 MB in 20 s at
 the X1 with the user: the HiDPI cursor on a real monitor (L1392) (the
 tearing check and wsys -g's return to the GPU are done: item 4; X1
 drvswap 2026-11-20, attic hw/x1-wsys-drvswap-20261120).
+
+A moved window showed its content wrong until resized (the browser on the
+X1): fixed 2026-12-10 in Mesa's plan9win.c (a window wsys moved keeps its
+image's name; the image is looked up again by its ctl), tests/gpu
+wsysmove.rc; by eye on the X1 still to do. Found on the way: under
+`wsys -S 2` without -g, screenpeek (tests/gpu) reads white from a window
+whose frames come as GPU buffers, while /dev/screen shows them right (at
+scale 1 it reads them): a draw(3) reader of such a window's image sees
+something else than the screen; cause not looked for.
 
 Smaller: ui's scene not clipped to the damage before vello encodes it
 (measured: no encode hotspot in QEMU or on the X1, no block for it);
