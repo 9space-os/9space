@@ -22,7 +22,8 @@
 #              /rc/bin/browser, browser(1), its licences and the MPL's source offer in
 #              /sys/lib/browser, the CA roots); profile full (wsys, the fonts, a GPU
 #              driver), amd64; it takes
-#              browser/out/amd64 as browser/build.sh left it
+#              browser/out/amd64 as browser/build.sh left it, servoshell from
+#              browser/out/amd64-production (PROFILE=production browser/build.sh servoshell)
 #   -ini       lines name=value for the CD's plan9.ini (mkiso.sh's PLAN9INI),
 #              e.g. -ini 'monitor=virtiogpu'
 #   -o ISO     default $CLI_DIR/9space-PROFILE[-dev-LIST][-mcp][-browser].ARCH.iso (no -dev part
