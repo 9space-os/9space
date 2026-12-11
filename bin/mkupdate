@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# mkupdate [-n] [-dev gcc,rust,go,clang|all|none] [-mcp] [-browser] [-o FILE] PROFILE [ARCH]:
+# mkupdate [-n] [-dev gcc,rust,go,clang|all|none] [-mcp] [-keen] [-browser] [-o FILE] PROFILE [ARCH]:
 # an update archive for machines installed from a CD of that profile: the files the
 # CD of the same options carries (sys/src/build/host/guest/stage-dist.sh, as mkcd stages them),
 # from the main branch's build, without what an installed machine makes its own.
 #
-#   PROFILE, -dev, -mcp, -browser   as for dist/bin/mkcd (default -dev: all for full,
+#   PROFILE, -dev, -mcp, -keen, -browser   as for dist/bin/mkcd (default -dev: all for full,
 #                                   none for the others)
 #   ARCH       amd64 (default) or 386
-#   -o FILE    default $CLI_DIR/9space-update-PROFILE[-dev-LIST][-mcp][-browser].ARCH.tgz
+#   -o FILE    default $CLI_DIR/9space-update-PROFILE[-dev-LIST][-mcp][-keen][-browser].ARCH.tgz
 #   -n         stage and list what would go in, write no archive
 #
 # With the firmware, as the CD (FIRMWARE=0: without; dist/bin/mkfirmware: the firmware alone).
@@ -35,13 +35,14 @@
 # is made from the tree's build.
 set -e
 HERE=$(cd -P "$(dirname "$0")/.." && pwd -P)
-usage(){ echo "usage: mkupdate [-n] [-dev gcc,rust,go,clang|all|none] [-mcp] [-browser] [-o file] minimal|gpu|ui|full [amd64|386]" >&2; exit 2; }
-dev=- out= mcp= browser= dry=0
+usage(){ echo "usage: mkupdate [-n] [-dev gcc,rust,go,clang|all|none] [-mcp] [-keen] [-browser] [-o file] minimal|gpu|ui|full [amd64|386]" >&2; exit 2; }
+dev=- out= mcp= keen= browser= dry=0
 while [ $# -gt 0 ]; do
 	case $1 in
 	-n)	dry=1; shift ;;
 	-dev)	[ $# -ge 2 ] || usage; dev=$2; shift 2 ;;
 	-mcp)	mcp=1; shift ;;
+	-keen)	keen=1; shift ;;
 	-browser) browser=1; shift ;;
 	-o)	[ $# -ge 2 ] || usage; out=$2; shift 2 ;;
 	-*)	usage ;;
@@ -69,6 +70,7 @@ done
 name=9space-update-$profile
 [ -n "$dev" ] && [ $profile != full -o "$dev" != gcc,rust,go,clang ] && name=$name-dev-${dev//,/-}
 [ -n "$mcp" ] && name=$name-mcp
+[ -n "$keen" ] && name=$name-keen
 [ -n "$browser" ] && name=$name-browser
 out=${out:-$CLI_DIR/$name.$arch.tgz}
 stage=$CLI_DIR/update.$profile.$arch
@@ -83,13 +85,13 @@ rm -rf "$stage" "$stage.list"
 case ",$dev," in *,rust,*) export RUST_OUT=$RUST_DIR/out/$arch ;; esac
 case ",$dev," in *,go,*) export GO_OUT=$GO_DIR/out/$arch ;; esac
 case ",$dev," in *,clang,*) export CLANG_OUT=$CLANG_DIR/out/$arch ;; esac
-PROFILE=$profile DEV=$dev MCP=$mcp BROWSER=$browser objtype=$arch \
+PROFILE=$profile DEV=$dev MCP=$mcp KEEN=$keen BROWSER=$browser objtype=$arch \
 	bash "$TREE_SCRIPTS/guest/stage-dist.sh" "$stage" >&2
 
 manifest=$(mktemp)
 trap 'rm -f "$manifest"' EXIT
 {
-	echo "9space update: profile $profile, arch $arch, dev ${dev:-none}${mcp:+, mcp}${browser:+, browser}"
+	echo "9space update: profile $profile, arch $arch, dev ${dev:-none}${mcp:+, mcp}${keen:+, keen}${browser:+, browser}"
 	echo "made $(date -u +%Y-%m-%dT%H:%MZ)"
 	python3 -c 'import json, sys
 for k, v in sorted(json.load(open(sys.argv[1]))["parts"].items()):

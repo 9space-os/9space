@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# mkcd [-dev LIST] [-mcp] [-browser] [-ini 'name=value...'] [-o ISO] [-noreplica] PROFILE [ARCH]: the install CD of
+# mkcd [-dev LIST] [-mcp] [-keen] [-browser] [-ini 'name=value...'] [-o ISO] [-noreplica] PROFILE [ARCH]: the install CD of
 # one installation profile, from the main branch's build (dist/bin/build-profile
 # PROFILE, or build-all: everything); the system installed from the CD has what the CD has.
 #
@@ -12,12 +12,15 @@
 #     nix      the tree's branch nix (TREE_NIX, its build): 9front built with gcc and
 #              NIX's kernel (application and kernel cores, plan9.ini(8) *nixac); no
 #              GPU stack, no desktop, no pull(1); amd64 only. Its languages with -dev
-#              (default none); -mcp and -ini only for the main branch's profiles
+#              (default none); -mcp, -keen and -ini only for the main branch's profiles
 #   -dev LIST  the languages on the CD, any profile: gcc, rust, go, clang,
 #              comma-separated, or all, or none. Default: all for full, none for
 #              the others. Rust and clang link with gcc's files: they take gcc along
 #   -mcp       the MCP server too (tools/mcp: /$objtype/bin/9front-mcp, its deny list
 #              /sys/lib/mcp/deny), any profile
+#   -keen      keen, the coding agent, too (tools/keen: keenfs and Keen, its acme
+#              client, in /$objtype/bin, /sys/lib/keen: an example configuration and
+#              the licences; the CA roots), any profile; built here with 9space's Go
 #   -browser   the browser too (browser/: servoshell and webfs-rs in /$objtype/bin,
 #              /rc/bin/browser, browser(1), its licences and the MPL's source offer in
 #              /sys/lib/browser, the CA roots); profile full (wsys, the fonts, a GPU
@@ -26,7 +29,7 @@
 #              browser/out/amd64-production (PROFILE=production browser/build.sh servoshell)
 #   -ini       lines name=value for the CD's plan9.ini (mkiso.sh's PLAN9INI),
 #              e.g. -ini 'monitor=virtiogpu'
-#   -o ISO     default $CLI_DIR/9space-PROFILE[-dev-LIST][-mcp][-browser].ARCH.iso (no -dev part
+#   -o ISO     default $CLI_DIR/9space-PROFILE[-dev-LIST][-mcp][-keen][-browser].ARCH.iso (no -dev part
 #              for full with all three)
 #   -noreplica not published for pull(1) (below)
 #   ARCH       amd64 (default) or 386
@@ -43,13 +46,14 @@
 # and build-all's lock (the CD is made from the tree's build).
 set -e
 HERE=$(cd -P "$(dirname "$0")/.." && pwd -P)
-usage(){ echo "usage: mkcd [-dev gcc,rust,go,clang|all|none] [-mcp] [-browser] [-ini 'name=value'] [-o iso] [-noreplica] minimal|gpu|ui|full|nix [amd64|386]" >&2; exit 2; }
-dev=- ini= out= mcp= browser= replica=1
+usage(){ echo "usage: mkcd [-dev gcc,rust,go,clang|all|none] [-mcp] [-keen] [-browser] [-ini 'name=value'] [-o iso] [-noreplica] minimal|gpu|ui|full|nix [amd64|386]" >&2; exit 2; }
+dev=- ini= out= mcp= keen= browser= replica=1
 while [ $# -gt 0 ]; do
 	case $1 in
 	-dev)	[ $# -ge 2 ] || usage; dev=$2; shift 2 ;;
 	-ini)	[ $# -ge 2 ] || usage; ini=$2; shift 2 ;;
 	-mcp)	mcp=1; shift ;;
+	-keen)	keen=1; shift ;;
 	-browser) browser=1; shift ;;
 	-noreplica) replica=; shift ;;
 	-o)	[ $# -ge 2 ] || usage; out=$2; shift 2 ;;
@@ -62,7 +66,7 @@ profile=$1 arch=${2:-amd64}
 case $profile in minimal|gpu|ui|full|nix) ;; *) usage ;; esac
 if [ $profile = nix ]; then
 	[ $arch = amd64 ] || { echo "mkcd: nix is amd64 only" >&2; exit 2; }
-	[ -z "$mcp$ini" ] || { echo "mkcd: -mcp and -ini are for the main branch's profiles, not nix" >&2; exit 2; }
+	[ -z "$mcp$keen$ini" ] || { echo "mkcd: -mcp, -keen and -ini are for the main branch's profiles, not nix" >&2; exit 2; }
 	replica=	# the branch nix has no pull(1) client
 fi
 case $arch in amd64|386) ;; *) echo "mkcd: the CD is for amd64 or 386, not $arch" >&2; exit 2 ;; esac
@@ -96,6 +100,7 @@ fi
 name=9space-$profile
 [ -n "$dev" ] && [ $profile != full -o "$dev" != gcc,rust,go,clang ] && name=$name-dev-${dev//,/-}
 [ -n "$mcp" ] && name=$name-mcp
+[ -n "$keen" ] && name=$name-keen
 [ -n "$browser" ] && name=$name-browser
 out=${out:-$CLI_DIR/$name.$arch.iso}
 # -o relative to where mkcd was called: it works in the tree below
@@ -105,7 +110,7 @@ case $out in /*) ;; *) out=$PWD/$out ;; esac
 exec 9>"$HERE/.build-all.lock"
 flock -n 9 || { echo "mkcd: build-all runs" >&2; exit 1; }
 
-echo "mkcd: $profile, languages: ${dev:-none}${mcp:+, MCP server}${browser:+, the browser}, $arch -> $out"
+echo "mkcd: $profile, languages: ${dev:-none}${mcp:+, MCP server}${keen:+, keen}${browser:+, the browser}, $arch -> $out"
 cd "$TREE"
 if [ -n "$replica" ]; then
 	# placeholder: no update server yet (GitHub, likely); the URL the CDs' pull(1) asks
@@ -123,6 +128,6 @@ fi
 if [ $profile = nix ]; then
 	DEV=$dev objtype=$arch sys/src/build/host/guest/mkiso.sh "$out"
 else
-	PROFILE=$profile DEV=$dev MCP=$mcp BROWSER=$browser PLAN9INI=$ini objtype=$arch sys/src/build/host/guest/mkiso.sh "$out"
+	PROFILE=$profile DEV=$dev MCP=$mcp KEEN=$keen BROWSER=$browser PLAN9INI=$ini objtype=$arch sys/src/build/host/guest/mkiso.sh "$out"
 fi
 ls -l "$out"

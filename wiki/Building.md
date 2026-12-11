@@ -220,6 +220,14 @@ can fetch crates and modules over https.
 `/sys/lib/mcp/deny`. It lets an agent on another machine work on the installed
 system; how to start it and what guards it: `tools/mcp/README.md`.
 
+`-keen` puts keen, the coding agent, on the CD, with any profile of `main`: `keenfs`
+and its acme client `Keen` in `/$objtype/bin`, and in `/sys/lib/keen` an example
+configuration (`configs.example.json`, for a llama.cpp server), keen's licence
+(MIT) and the licences of the Go modules it links (`LICENSES`); the CA roots too,
+for the providers' APIs. `tools/keen`'s `scripts/cd-files.sh` builds it with
+9space's Go (the modules come from Go's proxy, checked by `go.sum`). How to use
+it: [[Developing]].
+
 `-browser` puts the browser on the CD, with `full` (it runs in wsys, with the desktop's
 fonts, and draws on a GPU driver of the `gpu` group), amd64 only: Servo for 9space's `servoshell` and `webfs-rs` in
 `/$objtype/bin`, the script `browser` (`browser [url]`, browser(1)) in `/rc/bin`, the
@@ -248,6 +256,7 @@ dist/bin/mkcd -dev all minimal                # minimal with gcc, Rust, Go and c
 dist/bin/mkcd -dev rust gpu                   # 9space-gpu-dev-rust.amd64.iso
 dist/bin/mkcd -ini 'desktop=rio' ui           # rio instead of wsys, the ui CD's default
 dist/bin/mkcd -mcp minimal                    # with the MCP server: 9space-minimal-mcp.amd64.iso
+dist/bin/mkcd -keen minimal                   # with keen: 9space-minimal-keen.amd64.iso
 dist/bin/mkcd -mcp -browser full              # 9space-full-mcp-browser.amd64.iso
 dist/bin/mkcd -o /tmp/x.iso full 386          # 386 (no GPU stack there)
 FIRMWARE=0 dist/bin/mkcd minimal              # without the WLAN and GPU firmware
@@ -374,7 +383,7 @@ that the patches lack.
 
 A machine installed from a CD is brought up to the tree's build with an
 update archive of the same profile and options as its CD (`mkupdate`
-takes mkcd's `-dev`, `-mcp`, `-browser`). The CDs and update archives
+takes mkcd's `-dev`, `-mcp`, `-keen`, `-browser`). The CDs and update archives
 carry the WLAN and GPU firmware; `FIRMWARE=0` in front of `mkcd` or
 `mkupdate` leaves it out. `mkfirmware` packs the firmware alone, for a
 machine installed without it or after a new linux-firmware.

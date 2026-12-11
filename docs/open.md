@@ -882,20 +882,23 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
 
 Since 2026-12-11: keen (`tools/keen`, wiki Developing), gopls with acme-lsp.
 
-- Not on the CD: keenfs, Keen, gopls, acme-lsp and L are copied by hand.
-  Where they belong (a profile option like `-mcp`, `/amd64/bin`), and
-  whether loopback (for acme-lsp's TCP proxy) is configured at boot or
-  acme-lsp gets a `/srv` pipe instead.
-- keenfs is 57 MB: every provider's SDK is linked in.
-- keenfs: MCP servers (keen's `mcp` config), `ask_user` (the tool is off),
-  resuming a saved session, more than one client per session (each reads
-  the whole log).
+- gopls, acme-lsp and L are not on the CD (keen is: `mkcd -keen`, since
+  2026-12-11): where they belong, and whether loopback (for acme-lsp's TCP
+  proxy) is configured at boot or acme-lsp gets a `/srv` pipe instead.
+- keenfs is 50 MB: every provider's SDK is linked in.
+- keenfs: resuming a saved session, more than one client per session
+  (each reads the whole log). Done 2026-12-11: MCP servers, ask_user.
 - Keen: one session per window; no `Get` of an older session (`Keen -n N`
   attaches to a running one).
-- Tried in QEMU against llama.cpp (Qwen, tool calls), not on the X1 yet.
+- Tried in QEMU against llama.cpp (Qwen, tool calls), not on the X1 yet;
+  the `-keen` CD was built (minimal) and its files checked, not booted.
 - 9fans.net/go from v0.0.5 on does not build for plan9 (draw/drawfcall:
   Cursor's Clr/Set, Mouse.Msec), and its acme dials plan9port's name space
   on Plan 9: keen uses github.com/fhs/9fans-go. A fix upstream is the
+  user's call.
+- keen links 45 Apache-2.0 modules (the providers' SDKs, genkit, grpc);
+  their licences and NOTICE files are in /sys/lib/keen/LICENSES on the CD.
+  Apache-2.0 is permissive but not among the licences CLAUDE.md names: the
   user's call.
 
 ## The roadmap's later phases

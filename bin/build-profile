@@ -22,7 +22,7 @@
 # it leaves out is not missing (CACHE/build/PROFILE.ARCH.omitted). The output goes to
 # the terminal; -n prints the steps only. -cd then makes the CD of each ARCH (amd64,
 # 386) with dist/bin/mkcd, the options before PROFILE handed on (-dev, -mcp,
-# -browser, -ini, -o, -noreplica).
+# -keen, -browser, -ini, -o, -noreplica).
 #
 # -check: then dist/bin/check static guest boot kencc gccmk (the static tests, the
 # guest's, 9front's mkfiles with kencc and gccmk; check-install above stands for
@@ -32,7 +32,7 @@
 # One run at a time, and not with build-all or mkcd (build-all's lock).
 set -e
 HERE=$(cd -P "$(dirname "$0")/.." && pwd -P)
-usage(){ echo "usage: build-profile [-n] [-check] [-cd [-dev LIST] [-mcp] [-browser] [-ini 'name=value'] [-o iso] [-noreplica]] minimal|gpu|ui|full [amd64|386|arm64|riscv64...]" >&2; exit 2; }
+usage(){ echo "usage: build-profile [-n] [-check] [-cd [-dev LIST] [-mcp] [-keen] [-browser] [-ini 'name=value'] [-o iso] [-noreplica]] minimal|gpu|ui|full [amd64|386|arm64|riscv64...]" >&2; exit 2; }
 dry=0 cd=0 check=0 mkcd=()
 while [ $# -gt 0 ]; do
 	case $1 in
@@ -40,7 +40,7 @@ while [ $# -gt 0 ]; do
 	-check)	check=1; shift ;;
 	-cd)	cd=1; shift ;;
 	-dev|-ini|-o)	[ $# -ge 2 ] || usage; mkcd+=("$1" "$2"); shift 2 ;;
-	-mcp|-browser|-noreplica)	mkcd+=("$1"); shift ;;
+	-mcp|-keen|-browser|-noreplica)	mkcd+=("$1"); shift ;;
 	-*)	usage ;;
 	*)	break ;;
 	esac

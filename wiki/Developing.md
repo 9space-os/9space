@@ -4,8 +4,8 @@ This page sets up 9space for writing software on 9space itself. acme is the
 editor. gopls answers Go questions in it through acme-lsp, and keen is a
 coding agent that works in an acme window. keen talks to a language model
 over an OpenAI-compatible API, for example a llama.cpp server on another
-machine. None of these programs is on the CD yet: build them on Linux and
-copy them over.
+machine. keen comes on the CD with `dist/bin/mkcd -keen` ([[Building]]).
+gopls and acme-lsp are not on the CD: build them on Linux and copy them over.
 
 What you need on 9space: Go (`/amd64/go`, on the `full` CD or with `-dev go`,
 see [[Toolchains]]) and a network.
@@ -30,14 +30,17 @@ for(p in keenfs Keen){hget http://LINUXHOST:18310/$p >$home/bin/amd64/$p; chmod 
 keen (`tools/keen`, see its `PLAN9.md`) is the agent as a file server,
 `keenfs`, on `/mnt/keen`, with the acme client `Keen`.
 
-Build it on Linux:
+On a system installed from a CD made with `-keen`, keenfs and Keen are in
+`/$objtype/bin`. Otherwise build them on Linux:
 
 ```sh
 cd ~/Devel/9space/tools/keen && scripts/9space-build.sh    # out/amd64/keenfs, Keen
 ```
 
-Copy both programs to 9space as described above. Then tell keen where the
-model is, in `$home/.keen/configs.json`. For a llama.cpp server
+and copy both programs to 9space as described above. Then tell keen where the
+model is, in `$home/.keen/configs.json` (the CD has an example:
+`mkdir -p $home/.keen; cp /sys/lib/keen/configs.example.json $home/.keen/configs.json`,
+then put in the server's address). For a llama.cpp server
 (`llama-server --host 0.0.0.0 --port 8080 ...` with a model that does tool
 calls) it looks like this:
 
@@ -69,6 +72,9 @@ when it is not already running.
   `Send` sends text that has newlines of its own, such as pasted text.
 - The conversation appears above the prompt. `>` marks your prompts, an
   indented line marks a tool call, and `?` marks a question.
+- When the agent asks you something, the window shows `?`, the question and
+  numbered options (the first is its recommendation). Type a number, or an
+  answer of your own, or `cancel`, and press Enter.
 - Before the agent writes or edits a file, or runs an rc command it does not
   know to be safe, it asks. The question shows the diff. Click `Allow`,
   `Session` (allow this tool for the rest of the session) or `Deny` in the
@@ -84,6 +90,20 @@ space of its own and a timeout. A command that binds or mounts changes only
 its own name space. A program it starts with `&` keeps running, as in any
 rc.
 
+### MCP servers
+
+keen takes MCP servers' tools as in keen's `README.md`: the servers are in
+`$home/.keen/mcp/configs.json` (or `keenfs -mcp-config FILE`). A server that
+runs as a program on 9space is started by keenfs. For example, 9front-mcp
+(on CDs made with `-mcp`) gives the agent its tools for another directory:
+
+```json
+{"servers": {"nine": {"command": "/amd64/bin/9front-mcp", "args": ["-stdio", "-dir", "/usr/glenda/src/other"]}}}
+```
+
+`cat /mnt/keen/ctl` lists the servers (`mcp nine connected tools 7`). The
+agent asks before each call of a server's tool, as before a file is written.
+
 ### From rc
 
 keenfs works without acme:
@@ -93,7 +113,8 @@ keenfs -d $home/src/proj &
 n=`{cat /mnt/keen/new}
 echo 'explain main.go in two sentences' >/mnt/keen/$n/prompt
 cat /mnt/keen/$n/log                   # ends when the turn is done
-echo allow >/mnt/keen/$n/ask           # when the log ends with a ? question
+echo allow >/mnt/keen/$n/ask           # a tool's request (? ... wants ...)
+echo 2 >/mnt/keen/$n/ask               # the agent's question: an option's number, words, or cancel
 cat /mnt/keen/$n/ctl
 echo close >/mnt/keen/$n/ctl
 ```
