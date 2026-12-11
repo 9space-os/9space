@@ -3,12 +3,12 @@
 	"parts": {
 		"browser": {
 			"branch": "main",
-			"commit": "b7b1c595ecfde3e7c5e7dcfd3b924a65502044df",
+			"commit": "2fc90804a8d6200c70c2e092eb90861c4e0bff8d",
 			"path": "BROWSER_DIR"
 		},
 		"browser/mozjs": {
 			"branch": "plan9",
-			"commit": "2d1ac6c7c85473fc2e18057ff3e4cb50ba71db91",
+			"commit": "68b0a5e9904fb453212bbe1c43227df0b4657326",
 			"path": "BROWSER_DIR/mozjs"
 		},
 		"browser/servo": {
@@ -48,7 +48,7 @@
 		},
 		"rust": {
 			"branch": "main",
-			"commit": "4c0bf36ce488b5e27d2f4ac1043039d9910be6d0",
+			"commit": "75cc0906b2ca89b2a165aca09b28b84d5b4401df",
 			"path": "RUST_DIR"
 		},
 		"rust/libc": {
@@ -63,7 +63,7 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "a6c32aa4974b3c731c57cf22f7c0d83417b0c30e",
+			"commit": "b1133e4601454dd76de6316e2f82dfad5720d23d",
 			"path": "TREE"
 		},
 		"tree-gcc": {
