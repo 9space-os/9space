@@ -74,7 +74,7 @@ knows it.
 ## 3. Toolchains
 
 ```sh
-dist/bin/build-toolchains            # amd64 386 arm64; or name the architectures (riscv64 too)
+dist/bin/build-toolchains            # amd64 386 arm64 riscv64; or name the architectures
 ```
 
 It builds gcc, Rust, Go and clang for 9space, and of the tree only what they are built
@@ -97,8 +97,10 @@ the first failure, showing the end of its log:
 | `clang-A` | `objtype=A ./build.sh sysroot runtimes native`: the tree of A as the sysroot (tree-base's APE, libz for lld), libc++ and compiler-rt, then clang and lld for 9space in `out/A` (`/A/clang` there) | 45–65 min per arch (with a warm ccache 15–20) |
 
 The times are those of the development machine; a smaller one (a laptop) takes
-several times as long. A is amd64, 386, arm64; T is the Rust target (`x86_64-unknown-plan9`,
-`i686-unknown-plan9`, `aarch64-unknown-plan9`). `dist/bin/build-toolchains -n`
+several times as long. A is amd64, 386, arm64, riscv64; T is the Rust target (`x86_64-unknown-plan9`,
+`i686-unknown-plan9`, `aarch64-unknown-plan9`). riscv64 has gcc, Go and clang, and of Rust only the
+stage-1 std (`riscv64gc-unknown-plan9`, in `rust-stage1`): no LLVM and no rustc for it yet, its
+`llvm`, `rustc`, `stage1-again`, `cargo` and `install` steps are left out. `dist/bin/build-toolchains -n`
 prints the steps with their full commands. The steps one by one, by hand:
 [[Building by hand|Building-by-hand]].
 
@@ -117,7 +119,7 @@ Rust or clang is among them). Rust is built with gcc's cross compilers: `-only
 rust` without `gcc` refuses to start unless gcc was built before for each arch.
 
 ```sh
-dist/bin/build-toolchains -only go              # Go for amd64 386 arm64, nothing else
+dist/bin/build-toolchains -only go              # Go for amd64 386 arm64 riscv64, nothing else
 dist/bin/build-toolchains -only gcc,rust amd64  # gcc and Rust for amd64
 ```
 

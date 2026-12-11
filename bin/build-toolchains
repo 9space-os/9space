@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # build-toolchains [-n] [-only LIST] [-from STEP] [ARCH...]: gcc, Rust, Go and clang for
 # 9front, from scratch, in the one order that works (wiki: Building). ARCH: amd64 386
-# arm64 riscv64 (default amd64 386 arm64; riscv64 needs riscv64-linux-gnu-gcc, and has
-# no Rust yet: no LLVM and no rustc for it, its steps are left out with a note). -only: some of them, comma-separated (gcc,rust,go,clang);
+# arm64 riscv64 (default all four; riscv64 needs riscv64-linux-gnu-gcc, and of Rust it has
+# only the stage-1 std: no LLVM and no rustc for it, its other steps are left out with a note). -only: some of them, comma-separated (gcc,rust,go,clang);
 # tree-base runs when gcc, Rust or clang is among them; Rust needs gcc's cross
 # compilers, so -only rust without gcc wants a gcc already built for each ARCH. Needs the sources: dist/bin/repos --sources. Only the
 # toolchains: the tree of an installation profile is dist/bin/build-profile's.
@@ -43,7 +43,7 @@ while [ $# -gt 0 ]; do
 	esac
 done
 arches=("$@")
-[ ${#arches[@]} -gt 0 ] || arches=(amd64 386 arm64)
+[ ${#arches[@]} -gt 0 ] || arches=(amd64 386 arm64 riscv64)
 # -only: the toolchains of this run
 for t in ${only//,/ }; do
 	case $t in gcc|rust|go|clang) ;; *) echo "build-toolchains: -only: no toolchain $t (gcc rust go clang)" >&2; exit 2 ;; esac
