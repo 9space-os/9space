@@ -231,6 +231,7 @@ programs as `browser/build.sh` left them: `servoshell` from `browser/out/amd64-p
 ```sh
 browser/fetch.sh && browser/build.sh          # once fetched; ~50 min from scratch
 PROFILE=production browser/build.sh servoshell   # the CD's servoshell, ~20 min more
+objtype=arm64 browser/build.sh   # SpiderMonkey alone (jsrun, its tests), also riscv64
 dist/bin/mkcd -browser full                   # 9space-full-browser.amd64.iso
 ```
 

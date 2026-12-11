@@ -62,12 +62,13 @@ rtarget(){ case $1 in amd64) echo x86_64-unknown-plan9;; 386) echo i686-unknown-
 	riscv64) echo riscv64gc-unknown-plan9;;
 	*) echo "build-toolchains: no architecture $1 (amd64 386 arm64 riscv64)" >&2; exit 2;; esac; }
 for a in "${arches[@]}"; do rtarget "$a" >/dev/null; done
-# Rust's arches: riscv64 has a stage-1 std, but no LLVM, rustc or install.sh case
-# for 9front yet (toolchain/rust NOTES): its Rust steps are left out
+# Rust's arches: riscv64 has a stage-1 std (in rust-stage1's targets below: SpiderMonkey
+# alone, browser/tests/jsrun, is built with it), but no LLVM, rustc or install.sh case
+# for 9front yet (toolchain/rust NOTES): its other Rust steps are left out
 rarches=()
 for a in "${arches[@]}"; do [ $a = riscv64 ] || rarches+=("$a"); done
 if want rust && [ ${#rarches[@]} -lt ${#arches[@]} ]; then
-	echo "build-toolchains: no Rust for riscv64 yet (no LLVM or rustc for it): its Rust steps are left out"
+	echo "build-toolchains: no rustc for riscv64 yet (no LLVM for it): only its stage-1 std is built"
 fi
 # -from: one of the steps of this run (an unknown name would skip them all)
 # the steps' old names: tree-first is tree-base now, tree is build-profile's
@@ -120,8 +121,9 @@ step(){
 	fi
 }
 
+# every arch's std at once: ./x with fewer targets drops the others from the stage-1 sysroot
 all=x86_64-unknown-linux-gnu
-for a in "${rarches[@]}"; do all=$all,$(rtarget "$a"); done
+for a in "${arches[@]}"; do all=$all,$(rtarget "$a"); done
 
 # of the tree what the toolchains need, with build-all's lock (the tree's objects):
 # a function, under step's if (no set -e): every command checked
