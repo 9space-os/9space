@@ -28,12 +28,12 @@
 		},
 		"go": {
 			"branch": "main",
-			"commit": "302719779b633c6a6dcf7e7d3049d04879978a60",
+			"commit": "e68e599f6dd1c2be8a03f17583c002f3f36ceabe",
 			"path": "GO_DIR"
 		},
 		"go/go": {
 			"branch": "plan9",
-			"commit": "963e0602cbc4478f503f0235e1336e8bdc0b75b5",
+			"commit": "4f9412ab7d5d93c60e67bbe0e724cd35122d216a",
 			"path": "GO_DIR/go"
 		},
 		"mcp": {
