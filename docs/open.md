@@ -878,9 +878,10 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   Written between the technical slots, without a guest; each page tried
   out by following it on a clean state. Source: attic dist-docs/documentation.md.
 
-## Developing on 9space (keen, gopls)
+## Developing on 9space (keen, gopls, rust-analyzer)
 
-Since 2026-12-11: keen (`tools/keen`, wiki Developing), gopls with acme-lsp.
+Since 2026-12-11: keen (`tools/keen`, wiki Developing), gopls and rust-analyzer
+with acme-lsp.
 
 - gopls, acme-lsp and L are not on the CD (keen is: `mkcd -keen`, since
   2026-12-11): where they belong, and whether loopback (for acme-lsp's TCP
@@ -890,8 +891,24 @@ Since 2026-12-11: keen (`tools/keen`, wiki Developing), gopls with acme-lsp.
   (each reads the whole log). Done 2026-12-11: MCP servers, ask_user.
 - Keen: one session per window; no `Get` of an older session (`Keen -n N`
   attaches to a running one).
-- Tried in QEMU against llama.cpp (Qwen, tool calls), not on the X1 yet;
-  the `-keen` CD was built (minimal) and its files checked, not booted.
+- Tried in QEMU against llama.cpp (Qwen, tool calls), and on the X1
+  (2026-12-11, its own binaries in `$home/bin`); the `-keen` CD was built
+  (minimal) and its files checked, not booted. No update archive with
+  `-keen` made yet.
+- Keen gives keenfs 5 s to mount `/mnt/keen`: on the X1 a cold start of the
+  50 MB keenfs seemed to take longer (several keenfs left behind, one per try;
+  not measured cold). Keen should wait for the mount or for keenfs to exit.
+- Keen and acme's open files: keen writes the files on disk; a window with
+  the file is not updated (Get by hand). Proposed: Keen reloads clean windows
+  after a diff, warns for dirty ones.
+- rust-analyzer (toolchain/rust NOTES "rust-analyzer"): amd64 only; 386 and
+  arm64 untried (build-toolchains leaves them out). Not in acme itself yet
+  (LSP over stdin and analysis-stats tried on the X1, tests/tools.sh 26/26).
+- X1 memory: 5.6 GB for programs, gefs 2 GB (cache) and i915 1.9 GB; with
+  gopls and ui, rust-analyzer with `cargo check` was killed ("Insufficient
+  physical memory"). Why i915 holds 1.9 GB is open.
+- Linking on 9space: ld warns "process exceeds 100 file descriptors"
+  (cargo run of a crate with a proc macro on the X1); not looked at.
 - 9fans.net/go from v0.0.5 on does not build for plan9 (draw/drawfcall:
   Cursor's Clr/Set, Mouse.Msec), and its acme dials plan9port's name space
   on Plan 9: keen uses github.com/fhs/9fans-go. A fix upstream is the

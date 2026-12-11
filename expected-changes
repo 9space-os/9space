@@ -13,4 +13,7 @@ plan9port	*	install-path
 # builds cargo for plan9; no locked version changes (toolchain/rust/NOTES.md,
 # "cargo on the nightly's own crates")
 rust/rust	src/tools/cargo/Cargo.lock
+# toolchain/rust/scripts/build-rust-analyzer.sh takes our inventory 0.3.25 (crates/) into
+# rust-analyzer's lock, beside the archive's vendor/ (NOTES.md, "rust-analyzer")
+rust/rust	src/tools/rust-analyzer/Cargo.lock
 browser/servo	Cargo.lock

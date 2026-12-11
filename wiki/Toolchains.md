@@ -11,7 +11,7 @@ The CD of the profile `full` (`dist/bin/mkcd full`, see [[Building]]) carries al
 | Toolchain | On 9space | Built in |
 |---|---|---|
 | gcc 16, binutils 2.47 | `/amd64/gnu` | `toolchain/gcc/out/amd64` |
-| Rust (rustc, cargo, rustdoc, rustfmt, clippy) | `/amd64/rust` | `toolchain/rust/out/amd64` |
+| Rust (rustc, cargo, rustdoc, rustfmt, clippy, rust-analyzer) | `/amd64/rust` | `toolchain/rust/out/amd64` |
 | Go | `/amd64/go` | `toolchain/go/out/amd64` |
 | clang 23, lld (C, C++ with libc++) | `/amd64/clang`; for `objtype=386` and `arm64`: `/386/clang`, `/arm64/clang` with their `lib.gcc` and `plan9.ld` | `toolchain/clang/out/amd64` (`out/386`, `out/arm64`: their runtimes) |
 
@@ -29,6 +29,7 @@ tar -C toolchain/clang/out/amd64 --exclude=libc++.modules.json -czf clang-amd64.
 # on 9space, with the archives in the current directory
 cd / && tar xzf $home/gnu-amd64.tgz
 cd / && tar xzf $home/rust-x86_64-unknown-plan9.tgz && tar xzf $home/rust-tools-x86_64-unknown-plan9.tgz
+cd / && tar xzf $home/rust-src-x86_64-unknown-plan9.tgz     # std's sources, for rust-analyzer (amd64)
 cd / && tar xzf $home/go-plan9-amd64.tgz
 cd / && tar xzf $home/clang-amd64.tgz
 ```
@@ -97,7 +98,8 @@ cargo new hello && cd hello && cargo run
 - Crates with C code build through gcc (APE). Crates that Plan 9 needs
   changes for come from 9space's patches (`toolchain/rust/crates`); in your own
   project, use them through `[patch.crates-io]` like `toolchain/rust/cargo-plan9.toml`.
-- The other tools: `rustdoc`, `rustfmt`, `cargo fmt`, `cargo clippy`.
+- The other tools: `rustdoc`, `rustfmt`, `cargo fmt`, `cargo clippy`, and on amd64
+  `rust-analyzer` with its proc-macro server and std's sources (in acme: [[Developing]]).
 
 From Linux (cross), with the stage-1 compiler and gcc's cross compiler:
 

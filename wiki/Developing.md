@@ -1,14 +1,15 @@
-# Developing on 9space: acme, gopls and the keen agent
+# Developing on 9space: acme, gopls, rust-analyzer and the keen agent
 
 This page sets up 9space for writing software on 9space itself. acme is the
-editor. gopls answers Go questions in it through acme-lsp, and keen is a
-coding agent that works in an acme window. keen talks to a language model
+editor. gopls and rust-analyzer answer Go and Rust questions in it through
+acme-lsp, and keen is a coding agent that works in an acme window. keen talks to a language model
 over an OpenAI-compatible API, for example a llama.cpp server on another
 machine. keen comes on the CD with `dist/bin/mkcd -keen` ([[Building]]).
 gopls and acme-lsp are not on the CD: build them on Linux and copy them over.
+rust-analyzer comes with Rust (`/amd64/rust`).
 
 What you need on 9space: Go (`/amd64/go`, on the `full` CD or with `-dev go`,
-see [[Toolchains]]) and a network.
+see [[Toolchains]]), for Rust also Rust (`-dev rust`, which takes gcc along), and a network.
 
 ## Copying programs to 9space
 
@@ -141,6 +142,13 @@ one:
 ip/ipconfig loopback /dev/null 127.1
 ```
 
+To have it at every boot, put this line in the `terminal` case of
+`$home/lib/profile`:
+
+```rc
+grep -s 127.0.0.1 /net/ipselftab || ip/ipconfig loopback /dev/null 127.1
+```
+
 `$home/lib/acme-lsp/config.toml`:
 
 ```toml
@@ -165,3 +173,52 @@ click it with the middle button. Then, in a Go file, middle-click `L def`
 (definition), `L hov` (hover), `L syms` (the file's symbols) or `L ws` (the
 workspace directories). `L -h` lists the rest (`refs`, `rn`, `fmt`, `comp`,
 ...). The diagnostics appear in the window `/LSP/Diagnostics`.
+
+## rust-analyzer in acme
+
+rust-analyzer is part of 9space's Rust (`/amd64/rust/bin/rust-analyzer`,
+in the archive `rust-tools-x86_64-unknown-plan9.tgz`), with its proc-macro
+server (`/amd64/rust/libexec`) and std's sources (`/amd64/rust/lib/rustlib/src`,
+the archive `rust-src-x86_64-unknown-plan9.tgz`), which it needs to know std.
+Derives and other proc macros are expanded: on 9space a proc macro is a
+program, and the proc-macro server runs it as rustc does. To build them on
+Linux, see `toolchain/rust/NOTES.md`, "rust-analyzer"
+(`scripts/build-rust-analyzer.sh`, then `scripts/install.sh`).
+
+rust-analyzer runs `cargo metadata` and `cargo check`, so cargo, rustc and gcc
+(the linker) must be in its name space. A small rc script does that,
+`$home/bin/rc/rust-analyzer-lsp`:
+
+```rc
+#!/bin/rc
+rfork e
+bind -b /amd64/gnu/bin /bin
+bind -b /amd64/rust/bin /bin
+exec /amd64/rust/bin/rust-analyzer $*
+```
+
+(`chmod +x` it.) In `$home/lib/acme-lsp/config.toml`, beside gopls, add the
+server, the file names it serves, and your crate's directory (the one with
+`Cargo.toml`) to `WorkspaceDirectories`:
+
+```toml
+[Servers.rust-analyzer]
+Command = ["/usr/glenda/bin/rc/rust-analyzer-lsp"]
+
+[[FilenameHandlers]]
+Pattern = '\.rs$'
+LanguageID = "rust"
+ServerKey = "rust-analyzer"
+```
+
+Start acme-lsp in acme as for gopls. In a Rust file, `L hov`, `L def`, `L refs`,
+`L comp` and `L fmt` work as in Go; the first answers come when rust-analyzer
+has read std (about 15 seconds on a laptop). rust-analyzer needs about 1 GB of
+memory, more while `cargo check` runs beside it: on a machine with little free memory
+(`cat /dev/swap`: the `user` line) the kernel kills it ("Insufficient physical
+memory"). To check it without acme:
+
+```rc
+bind -b /amd64/gnu/bin /bin; bind -b /amd64/rust/bin /bin
+cd $home/src/proj && rust-analyzer analysis-stats .
+```

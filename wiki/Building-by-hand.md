@@ -110,12 +110,14 @@ others out of the stage-1 sysroot.
 ```sh
 cd toolchain/rust/rust
 ./x build --stage 1 library --target x86_64-unknown-linux-gnu,x86_64-unknown-plan9,i686-unknown-plan9,aarch64-unknown-plan9,riscv64gc-unknown-plan9
+./x dist rust-src                                       # std's sources, for rust-analyzer
 cd ..
 objtype=amd64 scripts/build-llvm.sh                     # LLVM for 9space (rustc links it)
 (cd rust && ./x build --stage 2 --host x86_64-unknown-plan9 --target x86_64-unknown-plan9 \
-	compiler/rustc src/tools/rustdoc src/tools/rustfmt src/tools/clippy)
+	compiler/rustc src/tools/rustdoc src/tools/rustfmt src/tools/clippy rust-analyzer-proc-macro-srv)
 (cd rust && ./x build --stage 1 library --target x86_64-unknown-linux-gnu,x86_64-unknown-plan9,i686-unknown-plan9,aarch64-unknown-plan9,riscv64gc-unknown-plan9)
 objtype=amd64 scripts/build-cargo.sh                    # cargo for 9space
+objtype=amd64 scripts/build-rust-analyzer.sh            # rust-analyzer (amd64 only so far)
 objtype=amd64 scripts/install.sh                        # out/amd64: /amd64/rust on 9space
 cd ../..
 ```
@@ -124,7 +126,9 @@ The stage-1 library comes first: the downloaded stage-0 compiler builds std for
 Linux and the Plan 9 targets (`*-unknown-plan9`). Stage 2 (rustc for 9space) removes the other
 targets' std, so the stage-1 library is built again after it. For each further
 architecture, repeat from `build-llvm.sh` with its `objtype` and target
-(`i686-unknown-plan9`, `aarch64-unknown-plan9`). The tree's Rust programs need only
+(`i686-unknown-plan9`, `aarch64-unknown-plan9`), without rust-analyzer and its
+proc-macro server (`rust-analyzer-proc-macro-srv`, `build-rust-analyzer.sh`): they
+have only been tried on amd64. The tree's Rust programs need only
 the stage-1 rustc (`rust/build/host/stage1/bin/rustc`) with the cross gcc, not
 `out/A`, which is for 9space.
 

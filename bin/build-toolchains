@@ -13,9 +13,13 @@
 #   gcc-A          toolchain/gcc: build.sh cross hostlibs native (objtype=A)
 #   rust-stage1    toolchain/rust: ./x build --stage 1 library (Linux + the ARCHes' targets)
 #   llvm-A         scripts/build-llvm.sh: LLVM for 9front
-#   rustc-A        ./x build --stage 2: rustc, rustdoc, rustfmt, clippy for 9front
+#   rust-src       ./x dist rust-src: std's sources (for rust-analyzer; any target)
+#   rustc-A        ./x build --stage 2: rustc, rustdoc, rustfmt, clippy for 9front (amd64
+#                  also rust-analyzer's proc-macro server)
 #   stage1-again-A ./x build --stage 1 library (stage 2 removed the other targets' std)
 #   cargo-A        scripts/build-cargo.sh: cargo for 9front
+#   ra-amd64       scripts/build-rust-analyzer.sh: rust-analyzer (amd64 only: the others
+#                  untried)
 #   install-A      scripts/install.sh: out/A (/A/rust on 9front)
 #   go-A           toolchain/go: scripts/build.sh, scripts/install.sh (the host Go once)
 #   clang-host     toolchain/clang: build.sh host (clang and lld for Linux, every target;
@@ -155,12 +159,16 @@ want gcc && for a in "${arches[@]}"; do
 done
 if want rust && [ ${#rarches[@]} -gt 0 ]; then
 step rust-stage1 bash -c "cd '$RUST_DIR/rust' && ./x build --stage 1 library --target $all"
+step rust-src bash -c "cd '$RUST_DIR/rust' && ./x dist rust-src"
 for a in "${rarches[@]}"; do
 	t=$(rtarget "$a")
+	ra=
+	[ $a = amd64 ] && ra=rust-analyzer-proc-macro-srv
 	step llvm-$a env objtype=$a bash -c "cd '$RUST_DIR' && scripts/build-llvm.sh"
-	step rustc-$a bash -c "cd '$RUST_DIR/rust' && ./x build --stage 2 --host $t --target $t compiler/rustc src/tools/rustdoc src/tools/rustfmt src/tools/clippy"
+	step rustc-$a bash -c "cd '$RUST_DIR/rust' && ./x build --stage 2 --host $t --target $t compiler/rustc src/tools/rustdoc src/tools/rustfmt src/tools/clippy $ra"
 	step stage1-again-$a bash -c "cd '$RUST_DIR/rust' && ./x build --stage 1 library --target $all"
 	step cargo-$a env objtype=$a bash -c "cd '$RUST_DIR' && scripts/build-cargo.sh"
+	[ $a = amd64 ] && step ra-$a env objtype=$a bash -c "cd '$RUST_DIR' && scripts/build-rust-analyzer.sh"
 	step install-$a env objtype=$a bash -c "cd '$RUST_DIR' && scripts/install.sh"
 done
 fi

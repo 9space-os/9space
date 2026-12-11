@@ -87,10 +87,12 @@ the first failure, showing the end of its log:
 | `tree-base` | of the tree, for each arch: `prep`, `libc`, `libs` and APE's libraries (`sys/src/ape/lib/*`): gcc's sysroot, what the toolchains link against | a few min |
 | `gcc-A` | `toolchain/gcc`: `objtype=A ./build.sh cross hostlibs native` | 10 min per arch |
 | `rust-stage1` | `toolchain/rust/rust`: `./x build --stage 1 library --target <Linux and the arches>` (downloads Rust's stage-0 compiler and its LLVM) | 10 min |
+| `rust-src` | `./x dist rust-src`: std's sources, for rust-analyzer (`rust/build/dist`; target-independent) | 1 min |
 | `llvm-A` | `objtype=A scripts/build-llvm.sh`: LLVM for 9space | 15 min per arch |
-| `rustc-A` | `./x build --stage 2 --host T --target T compiler/rustc src/tools/rustdoc src/tools/rustfmt src/tools/clippy` | 10–25 min per arch |
+| `rustc-A` | `./x build --stage 2 --host T --target T compiler/rustc src/tools/rustdoc src/tools/rustfmt src/tools/clippy` (amd64 also `rust-analyzer-proc-macro-srv`) | 10–25 min per arch |
 | `stage1-again-A` | `./x build --stage 1 library …` (stage 2 removed the other targets' std) | 1 min |
 | `cargo-A` | `objtype=A scripts/build-cargo.sh`: cargo for 9space (its output starts anew when the stage-1 std changed: `tests/out/cargo-port.std`) | 5 min |
+| `ra-amd64` | `objtype=amd64 scripts/build-rust-analyzer.sh`: rust-analyzer for 9space (amd64 only so far; `tests/out/ra-port`) | 4 min |
 | `install-A` | `objtype=A scripts/install.sh`: `out/A`, which is `/A/rust` on 9space | 1 min |
 | `go-A` | `toolchain/go`: `objtype=A scripts/build.sh && scripts/install.sh` (the host Go only for the first arch) | 1–3 min |
 | `clang-host` | `toolchain/clang`: `./build.sh host`: clang and lld for Linux with every 9space target (from `toolchain/rust`'s llvm-project, which need not be built) | 30–45 min |
