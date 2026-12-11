@@ -3,17 +3,17 @@
 	"parts": {
 		"browser": {
 			"branch": "main",
-			"commit": "53e2933af5ea6315ac019c4d9522b232e8f71733",
+			"commit": "523dded969ad81fff4c7bde010d3019ce8b6f198",
 			"path": "BROWSER_DIR"
 		},
 		"browser/mozjs": {
 			"branch": "plan9",
-			"commit": "f5e730fb238104d61f01b1ef7c9f8af827cf5f3d",
+			"commit": "19dd14ef0a437dda635adc2d916b532cb46084f5",
 			"path": "BROWSER_DIR/mozjs"
 		},
 		"browser/servo": {
 			"branch": "plan9",
-			"commit": "1229954d5f979a4cb830c5bb49bd64048bafd2c3",
+			"commit": "5685a4003d4ceb88fffb1dabb748fe365bce6aff",
 			"path": "BROWSER_DIR/servo"
 		},
 		"clang": {
@@ -48,12 +48,12 @@
 		},
 		"rust": {
 			"branch": "main",
-			"commit": "0d0bef3d1a220f31171c2e9303130e91cc6cc04f",
+			"commit": "4c0bf36ce488b5e27d2f4ac1043039d9910be6d0",
 			"path": "RUST_DIR"
 		},
 		"rust/libc": {
 			"branch": "plan9",
-			"commit": "dabf7c0da918a0d63a96d24533e0c2502e0bc150",
+			"commit": "56d97ff1b6fe851011261e57f53b53916e1abcb8",
 			"path": "RUST_DIR/libc"
 		},
 		"rust/rust": {
@@ -63,7 +63,7 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "1c4b66f47baacd880ef7657bab17e4e78fc81afb",
+			"commit": "986cb69089e2de187a9979e5cf7aed6370b87363",
 			"path": "TREE"
 		},
 		"tree-gcc": {
