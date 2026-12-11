@@ -121,9 +121,13 @@ step(){
 	fi
 }
 
-# every arch's std at once: ./x with fewer targets drops the others from the stage-1 sysroot
+# every arch's std at once: ./x with fewer targets drops the others from the stage-1 sysroot;
+# riscv64's (browser/tests/jsrun) also when this run is not for riscv64 but its cross gcc is there
 all=x86_64-unknown-linux-gnu
 for a in "${arches[@]}"; do all=$all,$(rtarget "$a"); done
+case " ${arches[*]} " in *" riscv64 "*) ;; *)
+	[ -x "$GCC_DIR/build/riscv64/cross/bin/riscv64-unknown-plan9-gcc" ] && all=$all,$(rtarget riscv64) ;;
+esac
 
 # of the tree what the toolchains need, with build-all's lock (the tree's objects):
 # a function, under step's if (no set -e): every command checked
