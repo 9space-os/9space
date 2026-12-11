@@ -28,17 +28,22 @@
 		},
 		"go": {
 			"branch": "main",
-			"commit": "e68e599f6dd1c2be8a03f17583c002f3f36ceabe",
+			"commit": "a58a5d86eef19a600a796a9493b5afd1d34c8960",
 			"path": "GO_DIR"
 		},
 		"go/go": {
 			"branch": "plan9",
-			"commit": "4f9412ab7d5d93c60e67bbe0e724cd35122d216a",
+			"commit": "a7b37642b382011a3e4f254ed1c752faecc1b751",
 			"path": "GO_DIR/go"
+		},
+		"keen": {
+			"branch": "plan9",
+			"commit": "eeaa9e63fe14acbb0aa81d00c3a6c64080d34cfd",
+			"path": "KEEN_DIR"
 		},
 		"mcp": {
 			"branch": "main",
-			"commit": "5f34e05a963e1d7199308cb612d40102df4782bf",
+			"commit": "af835555271bc924ede11d399d1833745cbb9aab",
 			"path": "MCP_DIR"
 		},
 		"plan9port": {
