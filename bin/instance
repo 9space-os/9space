@@ -84,6 +84,8 @@ mcp(){ python3 "$MCPPY" "$@"; }
 pid(){ [ -s "$D/qemu.pid" ] && kill -0 "$(cat "$D/qemu.pid")" 2>/dev/null && cat "$D/qemu.pid"; }
 running(){ pid >/dev/null; }
 answers(){ mcp rc 'echo up' 20 >/dev/null 2>&1; }
+# seconds since the system booted (/dev/time: seconds, nanoseconds, ticks, ticks a second)
+uptime_s(){ mcp read /dev/time 2>/dev/null | sed -n 's/^ *[0-9]*\t//p' | awk 'NR == 1 && $4 > 0 {printf "%d\n", $3 / $4; exit}'; }
 # what another QEMU of this host takes from this instance: its disk, or one of its
 # ports (another instance with the same ports, a test's guest on 18091); the other
 # instances (other directories, other ports in their instance.env) run beside it
@@ -262,9 +264,17 @@ update(){
 	job update "rm -rf /tmp/up && mkdir /tmp/up && cd /tmp/up && hget http://10.0.2.2:$SERVE_PORT/$(basename "$ARCHIVE") | gunzip | tar xT && rc apply.rc && cd / && rm -rf /tmp/up"
 	unserve
 	echo "instance: rebooting into the update" >&2
-	mcp rc 'fshalt -r' 20 >/dev/null 2>&1 || true
+	local before
+	before=$(uptime_s)
+	# detached: the MCP call's time limit kills its command, and fshalt syncing the
+	# file server after a large update takes longer (the system then kept running
+	# the old kernel, its MCP server gone)
+	mcp rc '{rfork sF; fshalt -r} </dev/null >/dev/null >[2=1] &' 20 >/dev/null 2>&1 || true
 	sleep 20
 	mcp wait 300 >/dev/null || { echo "instance: no MCP server after the reboot" >&2; exit 1; }
+	# the fingerprint is on before the reboot: a system that did not reboot runs
+	# the old kernel with it; its uptime tells (it went on counting)
+	[ "$(uptime_s)" -lt "${before:-0}" ] || { echo "instance: the system did not reboot (up $(uptime_s) s)" >&2; exit 1; }
 	current || { echo "instance: still not current after the update" >&2; exit 1; }
 	echo "instance: updated ($(cut -c1-12 "$ARCHIVE.fingerprint"))" >&2
 }
