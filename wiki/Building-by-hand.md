@@ -7,7 +7,7 @@ Each script prints its own steps: `dist/bin/build-toolchains -n`,
 `dist/bin/build-profile -n PROFILE`.
 
 Every command starts in `~/Devel/9space` unless it says otherwise. A is the
-architecture (`amd64`, `386`, `arm64`); the commands use amd64. The sources and
+architecture (`amd64`, `386`, `arm64`, `riscv64`: of Rust only the stage-1 std); the commands use amd64. The sources and
 plan9port come first ([[Building]], section 2).
 
 ## The build tool
@@ -146,7 +146,7 @@ built), against the tree of section 1 (APE's libraries, libz for lld):
 cd toolchain/clang
 ./build.sh host                                       # clang and lld for Linux, every target -> build/host
 objtype=amd64 ./build.sh sysroot runtimes native      # libc++, compiler-rt; clang for 9space -> out/amd64
-objtype=386 ./build.sh sysroot runtimes native        # likewise for 386, arm64
+objtype=386 ./build.sh sysroot runtimes native        # likewise for 386, arm64, riscv64
 cd ../..
 ```
 
