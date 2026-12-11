@@ -3,12 +3,12 @@
 	"parts": {
 		"browser": {
 			"branch": "main",
-			"commit": "523dded969ad81fff4c7bde010d3019ce8b6f198",
+			"commit": "b7b1c595ecfde3e7c5e7dcfd3b924a65502044df",
 			"path": "BROWSER_DIR"
 		},
 		"browser/mozjs": {
 			"branch": "plan9",
-			"commit": "19dd14ef0a437dda635adc2d916b532cb46084f5",
+			"commit": "2d1ac6c7c85473fc2e18057ff3e4cb50ba71db91",
 			"path": "BROWSER_DIR/mozjs"
 		},
 		"browser/servo": {
@@ -63,7 +63,7 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "986cb69089e2de187a9979e5cf7aed6370b87363",
+			"commit": "a6c32aa4974b3c731c57cf22f7c0d83417b0c30e",
 			"path": "TREE"
 		},
 		"tree-gcc": {
