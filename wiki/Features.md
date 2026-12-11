@@ -54,5 +54,6 @@ State of `main`, November 2026. "QEMU" means tested in `sys/src/build/host/tests
 | Feature | Example |
 |---|---|
 | MCP server: an agent on Linux works on 9space | on the CD: `dist/bin/mkcd -mcp PROFILE`; by hand: `GOOS=plan9 GOARCH=amd64 go build -o 9front-mcp .` in `tools/mcp` |
+| keen, a coding agent on 9space: in acme (`Keen`) or from rc (`/mnt/keen`), with a local model (llama.cpp) or a provider's API; gopls in acme through acme-lsp | `Keen` in acme's tag, `cat /mnt/keen/1/log` ([[Developing]]) |
 | Guest control for debugging | `sys/src/build/host/debug/qemu-ctl.py DIR shot` |
 | Test suites | `sys/src/build/host/tests/static`, `sys/src/build/host/tests/gpu`, `sys/src/build/host/tests/guest`, … (`sys/src/build/host/tests/README.md`) |

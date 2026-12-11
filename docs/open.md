@@ -582,8 +582,10 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
   such switch (its permissive mount `%main` is only for the adm group).
   Harmless so far; files owned by other users (adm, bootes) the update
   cannot write there.
-- MCP: `aux/pstate` started inside an rc call keeps the call open until its timeout
-  (the server waits on the call's stdout, which the background proc holds).
+- Done 2026-12-11 (mcp 369f9d4): MCP: `aux/pstate` started inside an rc call kept the call
+  open until its timeout, or past it: rc's `&` gives a background program a note
+  group of its own, and on Plan 9 closing the pipe does not end the read os/exec
+  waits for. rcexec now writes the output to a file; the call returns at rc's exit.
 
 - Mesa's work directory is one per machine, not per tree (2026-11-27):
   `cache/mesa/build-$objtype` holds gcc's sysroot view (a view of the tree
@@ -875,6 +877,28 @@ md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
     area, the licence rules, how a change gets in. (X1 session)
   Written between the technical slots, without a guest; each page tried
   out by following it on a clean state. Source: attic dist-docs/documentation.md.
+
+## Developing on 9space (keen, gopls)
+
+Since 2026-12-11: keen (`tools/keen`, wiki Developing), gopls with acme-lsp.
+
+- Not on the CD: keenfs, Keen, gopls, acme-lsp and L are copied by hand.
+  Where they belong (a profile option like `-mcp`, `/amd64/bin`), and
+  whether loopback (for acme-lsp's TCP proxy) is configured at boot or
+  acme-lsp gets a `/srv` pipe instead.
+- keenfs is 57 MB: every provider's SDK is linked in.
+- keenfs: MCP servers (keen's `mcp` config), `ask_user` (the tool is off),
+  resuming a saved session, more than one client per session (each reads
+  the whole log).
+- Keen: one session per window; no `Get` of an older session (`Keen -n N`
+  attaches to a running one).
+- Tried in QEMU against llama.cpp (Qwen, tool calls), not on the X1 yet.
+- 9fans.net/go from v0.0.5 on does not build for plan9 (draw/drawfcall:
+  Cursor's Clr/Set, Mouse.Msec), and its acme dials plan9port's name space
+  on Plan 9: keen uses github.com/fhs/9fans-go. A fix upstream is the
+  user's call.
+- The native Go on 9space (`toolchain/go/out`) predates patch 0018
+  (syscall.ELOOP): rebuild before building keen on 9space itself.
 
 ## The roadmap's later phases
 

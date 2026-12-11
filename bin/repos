@@ -16,7 +16,7 @@ bring them up to date, where dist/paths.env puts them.
                               only when every part came through
   -n                          only say what it would do
 
-parts: tree gcc rust go clang mcp browser plan9port (default: all).  GitHub: $NINESPACE_GITHUB, default
+parts: tree gcc rust go clang mcp keen browser plan9port (default: all).  GitHub: $NINESPACE_GITHUB, default
 https://github.com/9space-os (for private repositories: git@github.com:9space-os).
 Pushing is each developer's choice: with $NINESPACE_PUSH set (e.g.
 NINESPACE_PUSH=git@github.com:9space-os, pushes by SSH) the remotes of 9space-os
@@ -39,6 +39,7 @@ REPOS = {
 	'go': ('GO_DIR', GITHUB + '/go.git', 'main'),
 	'clang': ('CLANG_DIR', GITHUB + '/clang.git', 'main'),
 	'mcp': ('MCP_DIR', GITHUB + '/mcp.git', 'main'),
+	'keen': ('KEEN_DIR', GITHUB + '/keen.git', 'plan9'),
 	'browser': ('BROWSER_DIR', GITHUB + '/browser.git', 'main'),
 	'plan9port': ('PLAN9PORT', 'https://github.com/9fans/plan9port.git', 'master'),
 }

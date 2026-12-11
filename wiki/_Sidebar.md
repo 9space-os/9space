@@ -9,5 +9,6 @@
 - [[Testing]]
 - [[Releasing]]
 - [[Using gcc, Rust, Go and clang|Toolchains]]
+- [[Developing on 9space|Developing]]
 - [[Features]]
 - [[The desktop and its theme|Desktop]]

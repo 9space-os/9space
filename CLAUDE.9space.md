@@ -17,6 +17,7 @@ it is not a git repository itself, each part is one.
 | `toolchain/go/` | Go for 9front; `go/` is a repository of its own | yes |
 | `toolchain/clang/` | clang and lld for 9front, cross and native, with libc++ (sources: `toolchain/rust`'s llvm-project) | yes |
 | `tools/mcp/` | MCP server: an agent on Linux works on a 9front guest | yes |
+| `tools/keen/` | keen, the coding agent on 9space: keen-code (MIT) ported on branch `plan9`; keenfs (the agent as files, /mnt/keen) and Keen (acme client); `PLAN9.md` | yes |
 | `browser/` | Servo for 9space (servoshell, servoshot, webfs-rs); `servo/`, `mozjs/` are repositories of their own (from archives, the port on branch `plan9`); MPL-2.0, see Rules | yes |
 | `tools/plan9port/` | Plan 9 from User Space (`PLAN9PORT`: rc, yacc, the host build's generators); 9fans' repository, unchanged, built by its `./INSTALL` | yes (9fans') |
 | `distfiles/` | the releases' archives other projects' sources come from | no (data) |
