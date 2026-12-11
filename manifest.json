@@ -38,7 +38,7 @@
 		},
 		"keen": {
 			"branch": "plan9",
-			"commit": "eeaa9e63fe14acbb0aa81d00c3a6c64080d34cfd",
+			"commit": "b6b5ddf1aef052dd14b1a4215e1bb15963ce1f52",
 			"path": "KEEN_DIR"
 		},
 		"mcp": {
@@ -68,7 +68,7 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "b1133e4601454dd76de6316e2f82dfad5720d23d",
+			"commit": "5a80189c1e944025345f7c96a2dd721dc181073b",
 			"path": "TREE"
 		},
 		"tree-gcc": {
