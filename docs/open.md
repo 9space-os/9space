@@ -897,8 +897,6 @@ Since 2026-12-11: keen (`tools/keen`, wiki Developing), gopls with acme-lsp.
   Cursor's Clr/Set, Mouse.Msec), and its acme dials plan9port's name space
   on Plan 9: keen uses github.com/fhs/9fans-go. A fix upstream is the
   user's call.
-- The native Go on 9space (`toolchain/go/out`) predates patch 0018
-  (syscall.ELOOP): rebuild before building keen on 9space itself.
 
 ## The roadmap's later phases
 
