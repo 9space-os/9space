@@ -18,7 +18,8 @@ history is never rewritten and never force-pushed. The port's changes stay
 reviewable as `git diff front gcc` (the rule "minimal changes against `front`").
 Only `upstream` is rebased: its commits go to 9front as patches.
 
-Steps:
+Steps (how to build and test after the merges, command by command, with the traps:
+`merge-build.md`; `bin/build-all` and `bin/check` cover `main` only):
 
 1. Fast-forward `front` to 9front's: `git -C tree fetch origin front:front`.
 2. Merge `front` into `gcc` (`git merge front`); `sys/src/build/host/tests/static` (it fails if a

@@ -23,7 +23,7 @@ Go for it.  This repository holds what ties the parts together:
   (its `CLAUDE.md` is a symlink to it)
 - `wiki/`: the English documentation (GitHub wiki format: Home, Repositories,
   Branches, Building, Releasing, Features)
-- `docs/`: `roadmap.md`, `upstream.md` (bringing in 9front), `patches.md`
+- `docs/`: `roadmap.md`, `upstream.md` (bringing in 9front), `merge-build.md` (building and testing after it), `patches.md`
 
 The parts (in ~/Devel/9space, beside this repository, `dist/`):
 
