@@ -86,10 +86,8 @@ sys/src/build/host/guest/build-boot.sh
   `build-boot.sh`, then check without building:
   `objtype=arm64 python3 sys/src/build/step/check-install.py` says `ok`.
 - `build-boot.sh` comes **after** the last arm64 build, every time. A 9qemu.u older than
-  `arm64/9qemu` starts no guest, and the boot test hides the reason: it ends within
-  seconds with `PASS boot to the console` and 9 failures without output. The reason shows with
-  `objtype=arm64 sys/src/build/host/guest/boot-cli.sh 'echo hello'`
-  (`9qemu.u is older than arm64/9qemu`).
+  `arm64/9qemu` starts no guest: the boot test fails with
+  `9qemu.u is older than arm64/9qemu`.
 
 **Then the tests**:
 
@@ -137,8 +135,8 @@ is the user's decision: ask.
 | `missing tree /arm64/9qemu.u` | no `build-boot.sh` yet | `build-boot.sh` (section 1) |
 | lines `nocross ...` or `norust ...` | no cross gcc or no stage-1 rustc | a toolchain is missing: ask the user |
 | `another build-all runs`, `a guest ... runs` | something else is at work | wait for it; do not kill it |
-| arm64's boot test: 9 failures within seconds | `9qemu.u` older than the kernel | `build-boot.sh`, then the test again; no build in between |
-| the boot test fails with an empty console | seen now and then in the first guest after another | run it once more; if it fails again, it is an error |
+| `9qemu.u is older than arm64/9qemu` | arm64 was built again after `build-boot.sh` | `build-boot.sh`, then the test again; no build in between |
+| `boot-cli: no rc prompt after ... s` | the guest did not come up; the console is in the directory it names. Seen now and then in the first guest after another | run it once more; if it fails again, it is an error |
 
 The manifests, on the branch where static fails (`riscv64` only on `main` and `riscv`):
 
