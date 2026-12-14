@@ -68,27 +68,27 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "5a80189c1e944025345f7c96a2dd721dc181073b",
+			"commit": "02acab04c95e9be4e36969aa0608d3f5510a74e4",
 			"path": "TREE"
 		},
 		"tree-gcc": {
 			"branch": "gcc",
-			"commit": "903c0ee5ffdd1b0a3d3db3237061f2d25ffe0ba7",
+			"commit": "0ab5ebef00d5627fad9aa42444435a7bb1c32da8",
 			"path": "TREE_GCC"
 		},
 		"tree-nix": {
 			"branch": "nix",
-			"commit": "ff6227b9bd30b998795c09d596dc5d8d03321725",
+			"commit": "52e8e9ba2f87123ba61f81cedcc5d62b49c4e547",
 			"path": "TREE_NIX"
 		},
 		"tree-riscv": {
 			"branch": "riscv",
-			"commit": "85ca5f6389153d23cf18c2ba03ad468661d9f1ac",
+			"commit": "620a383ea9369a3f3279bf79e31f50191caf39e8",
 			"path": "TREE_RISCV"
 		},
 		"tree-upstream": {
 			"branch": "upstream",
-			"commit": "5ed0f1d59f2166ee26472e6bfa09e0e873cdf063",
+			"commit": "323fdb6372780d78debe6859577c92e3de7c5dc9",
 			"path": "TREE_UPSTREAM"
 		}
 	}
