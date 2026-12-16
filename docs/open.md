@@ -364,8 +364,13 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    look at gpu(4)'s /shr/gpu*. Also: a system font index (names and faces
    to files, made at install or on a change) that ui and fontconfig (the
    Servo study scans /lib/font/ttf each start) could both use. Open from
-   before: no native build with the `gpu` feature, a window node's x, y,
-   role set only at creation.
+   before: no native build with the `gpu` feature. Dialogs and window
+   nodes (2026-12-16): one Vulkan device, vello renderer and font set for
+   all of ui's windows (venus: a dialog's pixels 89 → 35 ms median, the
+   first ones 300-850 → 41 ms; VESA 25 → 14 ms; uilat -d); a window node's
+   x, y, role, modal now count after it is made; ^V paste, ^C/^X copy in
+   text boxes; disabled and focus for any node. Left in a dialog's ~30 ms:
+   ~13 ms the swapchain (Mesa's WSI), the first frame.
 10. GPU windows and draw(3) readers: documented (wsys(4) BUGS): under -g
     draw(3)'s screen image lacks the GPU windows, /dev/screen in a window
     has them. Low priority, until it shows on real hardware: the soft
