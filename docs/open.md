@@ -358,10 +358,10 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    caller's window namespace, fixed for term only (L1372).
 9. ui's start: done (tree 029c15f2e fonts late, f32415f7f pipeline cache;
    venus: first frame painted 392 → 96 ms warm, uilat 281 → 140 ms;
-   UITIME=file for the phases). Small follow-ups: the Vulkan instance and
-   device made while the fonts load (a thread; at most ~36 ms now); on a
-   machine without a GPU, skip the Vulkan try (~30-40 ms on VESA) after a
-   look at gpu(4)'s /shr/gpu*. Also: a system font index (names and faces
+   UITIME=file for the phases). The Vulkan instance and device made in a
+   thread while the widgets and fonts are, and no Vulkan try without a GPU
+   in /shr/gpu* (2026-12-17: VESA first frame 277 -> 227 ms, a dialog
+   16.6 -> 13.6 ms; venus warm 149 ms to the pixels; tree 28fe0753d). Also: a system font index (names and faces
    to files, made at install or on a change) that ui and fontconfig (the
    Servo study scans /lib/font/ttf each start) could both use. Open from
    before: no native build with the `gpu` feature. Dialogs and window
