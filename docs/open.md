@@ -146,7 +146,15 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   client the status says load 96-100 %, gfx up to 2944 MHz, hotspot 46 → 76 °C in
   3 min (the fan ran up audibly, then down); with wsys -g: 6 %, 902 MHz, 54 °C. Power
   management starts only with the first client; until fixed, do not leave the card
-  alone with no client (hardware.md).
+  alone with no client (hardware.md). Not seen over VFIO (2026-12-17, this
+  host, tree main 295d65ecd, the host's firmware, aux/amdgpu started as
+  gpustart does): 10 and 25 s without a client gfx 0 MHz, load 0 %, 15.6 W,
+  hotspot 40 C, status's `pm` line GFXOFF on, profile idle, all ring fences
+  signaled; a client raised the profile, its idle work dropped it again
+  (log `dist/logs/vfio-rx7600-pm.log`). So not the idle work's fences. Left
+  between the two: the native start from the CD (UEFI GOP had the screen,
+  the CD's firmware from firmware.list, tree 8b2c2b55e of 2026-11-27):
+  next native try with the `pm` line.
 - RX 7600 on the B550 natively (2026-11-27, hardware.md): the warnings "Failed to
   setup vendor infoframe ... -22" and an optc32_disable_crtc REG_WAIT timeout; the
   screen is black for a moment at the takeover. Not looked at.
