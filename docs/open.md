@@ -154,10 +154,31 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   (log `dist/logs/vfio-rx7600-pm.log`). So not the idle work's fences. Left
   between the two: the native start from the CD (UEFI GOP had the screen,
   the CD's firmware from firmware.list, tree 8b2c2b55e of 2026-11-27):
-  next native try with the `pm` line.
-- RX 7600 on the B550 natively (2026-11-27, hardware.md): the warnings "Failed to
-  setup vendor infoframe ... -22" and an optc32_disable_crtc REG_WAIT timeout; the
-  screen is black for a moment at the takeover. Not looked at.
+  native try with the `pm` line, below.
+  Natively again on 2026-12-17 (stick of main 295d65ecd, picture from aux/amdgpu
+  on HDMI-A-1, read over MCP from the X1): gpustart's status at the start says
+  187 W, gfx 2334 MHz, load 100 %, `pm gfxoff off req 0, profile active, mask 0xb;
+  pending: init gfxoff idle`, no fence on any ring yet. With wsys and stats
+  drawing (one gfx fence a second) the card alternates between GFXOFF (0 MHz,
+  15.6 W) and 2500-2830 MHz at load 100 % (`profile active, mask 0x3`). With
+  stats, wbar and shortcuts killed (wsys idle, 2-4 gfx fences a minute): `pm
+  gfxoff on req 0, profile idle, mask 0x1, nothing pending`, i.e. everything the
+  driver controls says idle, yet gfx 2930-2945 MHz, load 100 %, fan ~1200 rpm,
+  hotspot 52 → 71 °C in 90 s; with stats started again it went back to 56 °C.
+  GFXOFF never engages unless a submission comes in. Yet the engine is idle by
+  its registers in that state (`info mmr`, GC base 0x1260): GRBM_STATUS 0x302c
+  (GUI_ACTIVE 0), CP_STAT 0, `waves` 0 waves, the same values as with stats
+  running. So it is not work on the GPU but power management (SMU/RLC): the
+  SMU reports load 100 % and holds the top clock for an idle engine. Over VFIO
+  (same tree) it does not happen. The power readings (up to 430 W on a 165 W
+  card) are not believable either: the SMU metrics are read wrongly or mean
+  something else (the log: smu driver if version 0x35, fw if version 0x40).
+- RX 7600 on the B550 natively (2026-11-27, again 2026-12-17, hardware.md): the
+  warnings "Failed to setup vendor infoframe on connector HDMI-A-1: -22" and an
+  optc32_disable_crtc REG_WAIT timeout (at the init and at the takeover; 12-17
+  also "*ERROR* KMS: Failed to initialize writeback connector"); the screen is
+  black for a moment at the takeover. Not looked at.
+- The B550 stick (`9space-full-b550`) has no `/tests/amdctxtest`.
 
 - Write-combining for system RAM pages (2026-11-26, the user: later, on the
   list). There is WC on BARs (PAT entry 7, PTEWC, SG_WC; devgpu's gpuNbarMw,
