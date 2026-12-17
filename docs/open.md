@@ -369,9 +369,10 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    16.6 -> 13.6 ms; venus warm 149 ms to the pixels; tree 28fe0753d).
    libui's uinew looked for ui's /srv entry every 100 ms: from 2 ms on
    now (tree 58657ae20), VESA warm 115 -> 39 ms to the first pixels; a
-   cold start (the first after booting) is ui's pages read in. Also: a system font index (names and faces
-   to files, made at install or on a change) that ui and fontconfig (the
-   Servo study scans /lib/font/ttf each start) could both use. Open from
+   cold start (the first after booting) is ui's pages read in. A system
+   font index: not worth it for 16 files (ui reads the names in ~1 ms, the
+   families come from them); nodes choose fonts by family now (font,
+   fontsize, weight, italic: tree b9969ffa2). Open from
    before: no native build with the `gpu` feature. Dialogs and window
    nodes (2026-12-16): one Vulkan device, vello renderer and font set for
    all of ui's windows (venus: a dialog's pixels 89 → 35 ms median, the
@@ -385,7 +386,8 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    window is on the screen, layers lists window nodes' too (ui(4) BUGS on
    coordinates gone), keys: a node's key presses come as key events
    (shortcuts for clients), mouse 1: a node's presses as mouse events with
-   place and double clicks (tree 6dd36625c, efe47bd77, 9905671a1, fc922cb04).
+   place and double clicks (tree 6dd36625c, efe47bd77, 9905671a1, fc922cb04),
+   text styles per node (b9969ffa2).
 10. GPU windows and draw(3) readers: documented (wsys(4) BUGS): under -g
     draw(3)'s screen image lacks the GPU windows, /dev/screen in a window
     has them. Low priority, until it shows on real hardware: the soft
