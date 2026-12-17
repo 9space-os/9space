@@ -381,7 +381,10 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    ~13 ms the swapchain (Mesa's WSI), the first frame. 2026-12-17 (tree
    a880cc8be): a moved node keeps its widgets' state (focus, cursor,
    scroll place, split, fold, list anchor); a deleted ui window tells the
-   clients close (hangup caught).
+   clients close (hangup caught). Then: a window node's rect is where its
+   window is on the screen, layers lists window nodes' too (ui(4) BUGS on
+   coordinates gone), keys: a node's key presses come as key events
+   (shortcuts for clients; tree 6dd36625c, efe47bd77, 9905671a1).
 10. GPU windows and draw(3) readers: documented (wsys(4) BUGS): under -g
     draw(3)'s screen image lacks the GPU windows, /dev/screen in a window
     has them. Low priority, until it shows on real hardware: the soft
