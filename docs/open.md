@@ -370,7 +370,10 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    first ones 300-850 → 41 ms; VESA 25 → 14 ms; uilat -d); a window node's
    x, y, role, modal now count after it is made; ^V paste, ^C/^X copy in
    text boxes; disabled and focus for any node. Left in a dialog's ~30 ms:
-   ~13 ms the swapchain (Mesa's WSI), the first frame.
+   ~13 ms the swapchain (Mesa's WSI), the first frame. 2026-12-17 (tree
+   a880cc8be): a moved node keeps its widgets' state (focus, cursor,
+   scroll place, split, fold, list anchor); a deleted ui window tells the
+   clients close (hangup caught).
 10. GPU windows and draw(3) readers: documented (wsys(4) BUGS): under -g
     draw(3)'s screen image lacks the GPU windows, /dev/screen in a window
     has them. Low priority, until it shows on real hardware: the soft
