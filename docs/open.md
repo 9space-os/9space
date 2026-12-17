@@ -189,8 +189,13 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   not be ruled out. Linux 7.3.8 on the same card, firmware and monitor
   (the host, sddm's login screen, 40 s at 2 s): pp_dpm_sclk 0 MHz throughout,
   2 W, hotspot 49-50 C, no burst. So the bursts and the long stretches are
-  ours. That screen submits next to nothing, though; a fair comparison
-  still needs Linux with a gfx job a second (a clock on the screen).
+  ours. With a job a second (headless EGL, radeonsi: a 1920x1080 clear and
+  glFinish, 40 jobs, read every 0.5 s): a sawtooth per job, up to 1700-2460
+  MHz and ~21 W for one sample, within 0.5-1 s down to 400-800 MHz / 6-7 W,
+  after ~1 s 70-450 MHz / 2 W; mean 7.8 W, never seconds at a high clock
+  (never 0 MHz either: at a job a second Linux does not reach GFXOFF). So
+  the 6-18 s at 2900 MHz / ~100 W after a job are ours: Linux comes down
+  within about a second.
 - RX 7600 on the B550 natively (2026-11-27, again 2026-12-17, hardware.md): the
   warnings "Failed to setup vendor infoframe on connector HDMI-A-1: -22" and an
   optc32_disable_crtc REG_WAIT timeout (at the init and at the takeover; 12-17
