@@ -371,7 +371,10 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    UITIME=file for the phases). The Vulkan instance and device made in a
    thread while the widgets and fonts are, and no Vulkan try without a GPU
    in /shr/gpu* (2026-12-17: VESA first frame 277 -> 227 ms, a dialog
-   16.6 -> 13.6 ms; venus warm 149 ms to the pixels; tree 28fe0753d). Also: a system font index (names and faces
+   16.6 -> 13.6 ms; venus warm 149 ms to the pixels; tree 28fe0753d).
+   libui's uinew looked for ui's /srv entry every 100 ms: from 2 ms on
+   now (tree 58657ae20), VESA warm 115 -> 39 ms to the first pixels; a
+   cold start (the first after booting) is ui's pages read in. Also: a system font index (names and faces
    to files, made at install or on a change) that ui and fontconfig (the
    Servo study scans /lib/font/ttf each start) could both use. Open from
    before: no native build with the `gpu` feature. Dialogs and window
