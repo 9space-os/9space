@@ -170,9 +170,18 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   (GUI_ACTIVE 0), CP_STAT 0, `waves` 0 waves, the same values as with stats
   running. So it is not work on the GPU but power management (SMU/RLC): the
   SMU reports load 100 % and holds the top clock for an idle engine. Over VFIO
-  (same tree) it does not happen. The power readings (up to 430 W on a 165 W
-  card) are not believable either: the SMU metrics are read wrongly or mean
-  something else (the log: smu driver if version 0x35, fw if version 0x40).
+  (same tree) it does not happen. The power was status's mistake (milliwatts
+  read as 8.8 fixed point, 3.9 times too much; tree a223c0d84): `info sensor 5`
+  says 99 W at 2945 MHz. A timeline at 2 s (wsys alone, a commit and one gfx
+  fence every few seconds): after each gfx job the engine either enters GFXOFF
+  (0 MHz) or stays on at 2945 MHz, load 100 %, with `gfxoff on req 0` (the SMU
+  was told to allow it), until the next job, after which it goes off; once
+  18 s on with nothing submitted. Forcing a stable pstate (`pstate CTX 2`,
+  MIN_SCLK) holds 305 MHz but still load 100 %; back to `pstate CTX 0` the
+  engine stays on at the top clock. So the RLC/SMU do not see the idle engine
+  as idle, now and then, after a job. Next (needs a build): the clock gating
+  state (CGCG/CGLS, RLC safe mode) and the RLC's status in aux/amdgpu's
+  status, and whether it follows the gfx job or the flip.
 - RX 7600 on the B550 natively (2026-11-27, again 2026-12-17, hardware.md): the
   warnings "Failed to setup vendor infoframe on connector HDMI-A-1: -22" and an
   optc32_disable_crtc REG_WAIT timeout (at the init and at the takeover; 12-17
