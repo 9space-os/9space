@@ -179,9 +179,16 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   18 s on with nothing submitted. Forcing a stable pstate (`pstate CTX 2`,
   MIN_SCLK) holds 305 MHz but still load 100 %; back to `pstate CTX 0` the
   engine stays on at the top clock. So the RLC/SMU do not see the idle engine
-  as idle, now and then, after a job. Next (needs a build): the clock gating
-  state (CGCG/CGLS, RLC safe mode) and the RLC's status in aux/amdgpu's
-  status, and whether it follows the gfx job or the flip.
+  as idle, now and then, after a job. Not the clock gating: with aux/amdgpu's
+  new ctl `cg` (tree 7d18d5fd5) in the hot state CGCG and CGLS are on, as
+  soc21 sets them for GC 11.0.2, the RLC is not in safe mode. With the
+  driver restarted and only the console drawing (a gfx fence a second) the
+  engine was off most of the time, with bursts of 6 s at 2830 MHz, 95 W.
+  Turning the only output off (`mode off`) is refused, so the display could
+  not be ruled out. Next: the same desktop on the host's Linux
+  (gpu_busy_percent, pp_dpm_sclk) to see which part of this is RDNA3's
+  race to idle and which is ours; the long stretches (18 s, minutes) and
+  the start (gfxoff off, `pending: init`) are not normal.
 - RX 7600 on the B550 natively (2026-11-27, again 2026-12-17, hardware.md): the
   warnings "Failed to setup vendor infoframe on connector HDMI-A-1: -22" and an
   optc32_disable_crtc REG_WAIT timeout (at the init and at the takeover; 12-17
