@@ -341,7 +341,15 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    design) behind mainmem's one lock, Rust's System allocator going
    through malloc. Fewer allocations a frame first; a size-class cache
    per thread in Rust's std for plan9 (toolchain/rust) only if that
-   shows nothing.
+   shows nothing. 2026-12-17: counted (UITIME, allocs.rs): Masonry ~20 a
+   click's frame; vello_cpu made its render context anew at each part
+   size (~750): now ~40 a frame on the processor (grow(), a renderer for
+   the parts; tree 5ddc02177). On the GPU vello's render_to_texture makes 700-900 a frame
+   itself: with the Masonry/vello update. The X1's profile again after
+   this. A flake seen once in four uiserver runs (2026-12-17,
+   cache/uitest/suite7.log): widgets.rc's cleanup wrote delete to a
+   'widgets:' window that had just gone, and the script then ended
+   without its result line (as if a note killed it); cause not found.
 7. wsys' menus in the scale and font of the monitor they open on: done
    (tree 3924c581b); by eye on the X1 with a second monitor at another
    scale. The overlay plane with damage (bac452371): glage on the RX
