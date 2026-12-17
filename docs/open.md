@@ -148,7 +148,8 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   management starts only with the first client; until fixed, do not leave the card
   alone with no client (hardware.md). Not seen over VFIO (2026-12-17, this
   host, tree main 295d65ecd, the host's firmware, aux/amdgpu started as
-  gpustart does): 10 and 25 s without a client gfx 0 MHz, load 0 %, 15.6 W,
+  gpustart does): 10 and 25 s without a client gfx 0 MHz, load 0 %, 15.6 W
+  (read before a223c0d84: really ~4 W),
   hotspot 40 C, status's `pm` line GFXOFF on, profile idle, all ring fences
   signaled; a client raised the profile, its idle work dropped it again
   (log `dist/logs/vfio-rx7600-pm.log`). So not the idle work's fences. Left
@@ -160,7 +161,7 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   187 W, gfx 2334 MHz, load 100 %, `pm gfxoff off req 0, profile active, mask 0xb;
   pending: init gfxoff idle`, no fence on any ring yet. With wsys and stats
   drawing (one gfx fence a second) the card alternates between GFXOFF (0 MHz,
-  15.6 W) and 2500-2830 MHz at load 100 % (`profile active, mask 0x3`). With
+  ~4 W) and 2500-2830 MHz at load 100 % (`profile active, mask 0x3`). With
   stats, wbar and shortcuts killed (wsys idle, 2-4 gfx fences a minute): `pm
   gfxoff on req 0, profile idle, mask 0x1, nothing pending`, i.e. everything the
   driver controls says idle, yet gfx 2930-2945 MHz, load 100 %, fan ~1200 rpm,
@@ -185,10 +186,11 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   driver restarted and only the console drawing (a gfx fence a second) the
   engine was off most of the time, with bursts of 6 s at 2830 MHz, 95 W.
   Turning the only output off (`mode off`) is refused, so the display could
-  not be ruled out. Next: the same desktop on the host's Linux
-  (gpu_busy_percent, pp_dpm_sclk) to see which part of this is RDNA3's
-  race to idle and which is ours; the long stretches (18 s, minutes) and
-  the start (gfxoff off, `pending: init`) are not normal.
+  not be ruled out. Linux 7.3.8 on the same card, firmware and monitor
+  (the host, sddm's login screen, 40 s at 2 s): pp_dpm_sclk 0 MHz throughout,
+  2 W, hotspot 49-50 C, no burst. So the bursts and the long stretches are
+  ours. That screen submits next to nothing, though; a fair comparison
+  still needs Linux with a gfx job a second (a clock on the screen).
 - RX 7600 on the B550 natively (2026-11-27, again 2026-12-17, hardware.md): the
   warnings "Failed to setup vendor infoframe on connector HDMI-A-1: -22" and an
   optc32_disable_crtc REG_WAIT timeout (at the init and at the takeover; 12-17
