@@ -282,6 +282,17 @@ of `/$objtype/gnu` or clang's of `/$objtype/clang`. By hand, as above, with
 Rust programs link with gcc's g++ by default (the Rust target's linker); with
 clang the build's `cargo.rc` names clang++. For your own crates, see
 `/$objtype/rust/README` (`cargo run --config 'target.<triple>.linker="clang++"'`).
+The tree's crates build from `/sys/src` on an installed system, ui with its
+GPU feature too (against `/$objtype/lib.gcc/ape/libvulkan.a`):
+
+```rc
+cd /; PLAN9=/ CARGO_BUILD_JOBS=2 rc /sys/src/build/step/rc/cargo.rc sys/src/cmd/ui ui
+```
+
+It needs memory: the release profile (opt-level 3, LTO, full debug
+information) takes a single rustc past 2.3 GB on the large crates (ash), so a
+machine with 4 GB kills it (`Insufficient physical memory`); with 12 GB and two
+jobs ui took 6.4 minutes in QEMU (2026-12-17).
 
 Last run: 2026-11-27, amd64, on `main`: the whole tree (857 files) built in the
 guest by the native clang; 9769 objects byte-identical to the Linux build, 100

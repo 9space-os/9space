@@ -372,8 +372,10 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    cold start (the first after booting) is ui's pages read in. A system
    font index: not worth it for 16 files (ui reads the names in ~1 ms, the
    families come from them); nodes choose fonts by family now (font,
-   fontsize, weight, italic: tree b9969ffa2). Open from
-   before: no native build with the `gpu` feature. Dialogs and window
+   fontsize, weight, italic: tree b9969ffa2). The native build with the
+   `gpu` feature: done on the instance (2026-12-17, 12 GB; with 4 GB the
+   pager kills rustc; the CDs lacked the Rust sources: distproto, tree
+   f8a7a143b). Dialogs and window
    nodes (2026-12-16): one Vulkan device, vello renderer and font set for
    all of ui's windows (venus: a dialog's pixels 89 → 35 ms median, the
    first ones 300-850 → 41 ms; VESA 25 → 14 ms; uilat -d); a window node's
