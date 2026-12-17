@@ -59,6 +59,13 @@
 # STAGE=0: take the kept archive as the build, without staging (while changing
 # the tests themselves: a tree file newer than the archive stages anew).
 #
+# The instance keeps no gefs snapshots: update turns the automatic ones off
+# (retain - none) and deletes those there are, the backup's too, before it
+# puts the build on. gefs takes one each minute, hour and day by default, and
+# they keep what an update replaces: the old 3.5 GB beside the new and the
+# unpacked archive filled the 20 GB disk (2026-12-17: the file system full and
+# read-only, the MCP server unable to run a command after the reboot).
+#
 # One guest at a time: start refuses while another QEMU runs.
 set -e
 HERE=$(cd -P "$(dirname "$0")/.." && pwd -P)
@@ -259,6 +266,8 @@ update(){
 		resetdisk
 		start
 	fi
+	echo "instance: no gefs snapshots (retain - none, the automatic ones deleted)" >&2
+	mcp rc 'test -e /srv/gefs || exit; mkdir -p /n/gadm /n/gdump; mount /srv/gefs /n/gadm adm && mount /srv/gefs /n/gdump dump && { echo retain - none >/n/gadm/ctl; for(s in `{ls /n/gdump | sed ''s!.*/!!'' | grep @}) echo delsnap $s >/n/gadm/ctl }; unmount /n/gdump; unmount /n/gadm' 120 >/dev/null || { echo "instance: gefs snapshots not turned off" >&2; exit 1; }
 	echo "instance: putting the build on ($(basename "$ARCHIVE"))" >&2
 	serve "$CLI_DIR"
 	job update "rm -rf /tmp/up && mkdir /tmp/up && cd /tmp/up && hget http://10.0.2.2:$SERVE_PORT/$(basename "$ARCHIVE") | gunzip | tar xT && rc apply.rc && cd / && rm -rf /tmp/up"

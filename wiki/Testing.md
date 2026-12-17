@@ -60,7 +60,7 @@ names it, the environment's `INSTANCE_DIR` wins over it:
 cd ~/Devel/9space
 echo 'INSTANCE_DIR=~/9space' >> dist/local.env
 dist/bin/mkcd -mcp full                  # a CD with the MCP server, if there is none
-dist/bin/instance install                # a 20 GB disk from it: the installer, in a window
+dist/bin/instance install                # a 20 GB disk from it: the installer, in a window (update turns its gefs snapshots off)
 cp --sparse=always ~/9space/9space.raw ~/9space/9space.golden.raw   # the backup
 dist/bin/instance status
 ```

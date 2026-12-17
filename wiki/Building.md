@@ -439,7 +439,12 @@ removes nothing. The list and `/sys/lib/dist/update` (the update's
 fingerprint) are written last, after the copy and the kernel: an update that
 breaks off (a full disk) leaves the machine's old fingerprint, so it is not
 taken for current, and the next update puts it on again. The toolchains (`/amd64/rust`, `go`, `gnu`) are replaced
-whole. `mkfirmware`'s archive only adds. pull(1) (mkcd's replica) is the
+whole. Free space: the unpacked archive (3.5 GB for `full`) and, on gefs,
+what the update replaces as well: gefs takes snapshots each minute, hour
+and day by default, and they keep the old files beside the new ones, so a
+small disk fills (20 GB did for `dist/bin/instance`, which therefore turns
+them off: `retain - none`, gefs(8)); delete old snapshots first
+(`delsnap`) if the disk is tight. `mkfirmware`'s archive only adds. pull(1) (mkcd's replica) is the
 update over HTTP. `mkfirmware` stops when the host's linux-firmware is not the one
 `tree/sys/src/build/host/guest/firmware.list` was made from (e.g. after a package
 update): `dist/bin/mkfirmware -u` makes the list anew from it and then the
