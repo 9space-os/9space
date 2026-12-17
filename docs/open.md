@@ -389,7 +389,8 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    coordinates gone), keys: a node's key presses come as key events
    (shortcuts for clients), mouse 1: a node's presses as mouse events with
    place and double clicks (tree 6dd36625c, efe47bd77, 9905671a1, fc922cb04),
-   text styles per node (b9969ffa2).
+   text styles per node (b9969ffa2), button 3 plumbs the word under the
+   pointer or the selection (d4b104117).
 10. GPU windows and draw(3) readers: documented (wsys(4) BUGS): under -g
     draw(3)'s screen image lacks the GPU windows, /dev/screen in a window
     has them. Low priority, until it shows on real hardware: the soft
