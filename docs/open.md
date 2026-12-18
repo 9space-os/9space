@@ -512,9 +512,10 @@ Smaller: ui's scene not clipped to the damage before vello encodes it
 a rio
 inside a window goes Broken when the window closes (real rio too, an
 upstream candidate, L1175); AltGr in the Windows drawterm fork (L1575);
-wsys' build is not reproducible (one source built three times, three
-md5s: only LLVM's inlining in Wsys::answer differs, thin LTO; MEMORY
-2026-11-20 "cargostd auch für den Host-Teil", cause not yet looked for).
+wsys' build was not reproducible (2026-11-20, three md5s): checked
+2026-12-18, five builds (two from an empty target dir) give one md5; most
+likely the stale host part of the old stage-1 rustc then, which cargostd
+drops since that day (MEMORY).
 
 ## Kernel, APE, the gcc port
 
