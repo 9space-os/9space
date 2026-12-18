@@ -441,8 +441,8 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    alone, Alt+key a chord, which term sends as ESC+key (changes 9front's
    input for everyone: kbdfs(8), MEMORY); (2) Meta on another key
    (AltGr, right Alt); (3) Esc as the prefix only (works today).
-   Recommended: (1). Also open: APE's `_getpty` starts ptyfs in the
-   caller's window namespace, fixed for term only (L1372).
+   Recommended: (1). APE's `_getpty` started ptyfs in the caller's window
+   namespace: fixed 2026-12-18 as for term (tests/ui term.rc, ptywin).
 9. ui's start: done (tree 029c15f2e fonts late, f32415f7f pipeline cache;
    venus: first frame painted 392 → 96 ms warm, uilat 281 → 140 ms;
    UITIME=file for the phases). The Vulkan instance and device made in a
