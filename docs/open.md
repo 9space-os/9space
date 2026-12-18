@@ -502,10 +502,11 @@ A moved window showed its content wrong until resized (the browser on the
 X1): fixed 2026-12-10 in Mesa's plan9win.c (a window wsys moved keeps its
 image's name; the image is looked up again by its ctl), tests/gpu
 wsysmove.rc; by eye on the X1 still to do. Found on the way: under
-`wsys -S 2` without -g, screenpeek (tests/gpu) reads white from a window
-whose frames come as GPU buffers, while /dev/screen shows them right (at
-scale 1 it reads them): a draw(3) reader of such a window's image sees
-something else than the screen; cause not looked for.
+`wsys -S 2` without -g, screenpeek (tests/gpu) read white from a window
+whose frames come as GPU buffers, while /dev/screen showed them right.
+Cause (2026-12-18): the window is on the overlay plane, which devdraw's
+images never get (documented in wsys(4) BUGS); screenpeek also took rio's
+border for wsys' scaled one (fixed: the content from wsys' ctl).
 
 Smaller: ui's scene not clipped to the damage before vello encodes it
 (measured: no encode hotspot in QEMU or on the X1, no block for it);
