@@ -399,7 +399,9 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
 3. From the X1's ui profile (60 s, 0.45 ms of ui's first proc a frame, no
    encode hotspot): Mesa was built with its asserts; a release build since
    tree 2520c6386 (b_ndebug=true, MESA_ASSERTS=1 the developer's). Open: ms
-   per frame on the X1 before/after; uiprof.rc to cover all of ui's procs.
+   per frame on the X1 before/after (the X1 with the user). uiprof covers
+   all of ui's procs (tree, sys/src/build/host/debug/uiprof, 2026-12-18:
+   the profile counts in the shared text, the times now summed).
    The printf a frame is gpu(4)'s text and the WSI's present (cheap, stays).
 4. Tearing on the processor path: done (tree 31be0d5ed two screen
    objects, a1058f9b5 swap only when on the display; X1 and ThinkBook
