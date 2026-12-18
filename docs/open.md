@@ -211,6 +211,14 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   7.3.9 imported 2026-12-18 (tree, see MEMORY.md); next: a native boot to see
   `cg` with MGCG/FGCG and the power in the stuck state. Data and the script:
   cache/drafts/rx7600 (linux-root-test.sh, linux-root-trace.txt).
+  **By VFIO with 7.3.9 (tree 2f42a6a4f, 2026-12-18; logs vfio-rx7600-cg*.log):**
+  `cg supported 0x3fd00000d`, now with MGCG, FGCG and PERF_CLK; the SMU's
+  features as Linux's (high 0x0001a3bd low 0x71ffffff). The stuck state came
+  once, 10 s after the start before any job: 2985 MHz, load 100 %, profile
+  idle, mask 0x1, **25 W** (Linux 26 W; natively with 7.3.7 ~95-114 W). The
+  12 jobs after (amdctxtest, every 5 s) each went to GFXOFF (0 MHz, 2 W)
+  within ~0.5 s. `cg now` was not read (the clock was off by then). Left: a
+  native boot to see the same 25 W there.
 - RX 7600 on the B550 natively (2026-11-27, again 2026-12-17, hardware.md): the
   warnings "Failed to setup vendor infoframe on connector HDMI-A-1: -22" and an
   optc32_disable_crtc REG_WAIT timeout (at the init and at the takeover; 12-17
