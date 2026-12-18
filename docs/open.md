@@ -339,8 +339,9 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
 - A known limit (2026-11-20): the LinuxKPI drivers (i915; amdgpu since
   its views are always ORCLOSE, tree 969846bfc) hold one open ORCLOSE file
   per client view, so all clients together have at most MAXNFD (5000,
-  portdat.h) views of one driver, its own fds included. To measure in a
-  guest (venus): how many buffer objects ui (vello) and servoshell hold. Later,
+  portdat.h) views of one driver, its own fds included. Measured for ui
+  (2026-12-18, venus, tests/gpu uidamage.rc): 20 mapped host blobs, 32
+  fds, so ~250 ui windows per driver; servoshell not yet. Later,
   a design without a file per view (the kernel removing a dead driver's
   views by their maker).
 - The drivers' #g segments: one place since tree 969846bfc
@@ -507,6 +508,10 @@ whose frames come as GPU buffers, while /dev/screen showed them right.
 Cause (2026-12-18): the window is on the overlay plane, which devdraw's
 images never get (documented in wsys(4) BUGS); screenpeek also took rio's
 border for wsys' scaled one (fixed: the content from wsys' ctl).
+
+Once in three tests/gpu runs (2026-12-18): venus reported DEVICE_LOST in
+the wsysorder boot (glage under wsys -g, zink), the host's kernel log
+silent; not seen again yet (attic-free log: cache/uitest/keep/).
 
 Smaller: ui's scene not clipped to the damage before vello encodes it
 (measured: no encode hotspot in QEMU or on the X1, no block for it);
