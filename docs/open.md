@@ -477,7 +477,8 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    tooltips (a node's tooltip property), reveal (a node scrolled into view),
    mouse 2 (drag and release events), a node's cursor shape, secret text
    boxes (passwords), selectable lists (a picked row, arrow keys),
-   read-only text boxes and areas, focus and blur events.
+   read-only text boxes and areas, focus and blur events, an image's fit
+   and alt text.
 10. GPU windows and draw(3) readers: documented (wsys(4) BUGS): under -g
     draw(3)'s screen image lacks the GPU windows, /dev/screen in a window
     has them. Low priority, until it shows on real hardware: the soft
