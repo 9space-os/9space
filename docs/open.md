@@ -355,7 +355,9 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
 - venus: a lost ring notify (Mesa 0038), cause unknown; it logs and fails
   the tests now (L1302, L1699).
 - RX 7600 by VFIO (on hold, see above) or on the B550 natively (since 2026-11-27):
-  overlay planes and a second monitor never looked at (L1113, L1213).
+  a second monitor never looked at (L1213). Overlay planes work (2026-12-18,
+  by VFIO, tests/gpu amdoverlay with and without -v: 4 planes, a 640x480
+  object at 100,100 at the vblank, 17.5 ms a frame, the refusals and off).
 - i915 on the X1: syncobjs only within a process (L1312), `live_rps_power`
   fails (L1139), a confirming run of the drmirqw fix (L1140). A driver
   restart passed on 2026-11-27 (killdrv: aux/i915 killed under vkcube,
