@@ -196,11 +196,30 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   (never 0 MHz either: at a job a second Linux does not reach GFXOFF). So
   the 6-18 s at 2900 MHz / ~100 W after a job are ours: Linux comes down
   within about a second.
+  **Corrected 2026-12-18 (Linux with root, a quiet screen):** the stuck clock is
+  the PMFW's, Linux has it too. Text VT 3 (fbcon static, no GPU jobs, monitor lit), 12 s
+  quiet, then 12 jobs (clear + glFinish) every 5 s, read every 0.26 s with
+  amdgpu_pm_info: already in the quiet 12 s 2850-2971 MHz at load 100 %; then
+  strictly alternating, after every second job GFXOFF (0 MHz, 2-3 W) until the
+  next job, after the others ~2960 MHz at load 100 % for the whole 5 s, ended by
+  the next job (18-19 samples of 19 each way): the native pattern. The earlier
+  comparisons were not equal (sddm's greeter submits about once a second, so
+  the profile never dropped). What differs is the power in that state: Linux
+  26 W (mean of 139 samples), we ~95-114 W. Linux 7.3.8 enables MGCG, FGCG and
+  PERF_CLK for GC 11.0.2 (soc21.c, 6146cf4e496, upstream 491aa2b083e1); our
+  vendor/ was 7.3.7, where the gating stays off (ctl `cg`: "cgcg cgls"). Linux
+  7.3.9 imported 2026-12-18 (tree, see MEMORY.md); next: a native boot to see
+  `cg` with MGCG/FGCG and the power in the stuck state. Data and the script:
+  cache/drafts/rx7600 (linux-root-test.sh, linux-root-trace.txt).
 - RX 7600 on the B550 natively (2026-11-27, again 2026-12-17, hardware.md): the
   warnings "Failed to setup vendor infoframe on connector HDMI-A-1: -22" and an
   optc32_disable_crtc REG_WAIT timeout (at the init and at the takeover; 12-17
   also "*ERROR* KMS: Failed to initialize writeback connector"); the screen is
-  black for a moment at the takeover. Not looked at.
+  black for a moment at the takeover. The infoframe warning is harmless (the
+  monitor's HDMI VSDB lacks HDMI_Video_present, so the sink takes no vendor
+  infoframe); Linux 7.3.8 no longer warns (1ff7f07d75, upstream 2b784f5e7869),
+  in the tree since the 7.3.9 import (2026-12-18). The REG_WAIT timeout and the
+  writeback connector: not looked at.
 - The B550 stick (`9space-full-b550`) has no `/tests/amdctxtest`.
 
 - Write-combining for system RAM pages (2026-11-26, the user: later, on the

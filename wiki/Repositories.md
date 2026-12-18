@@ -44,7 +44,7 @@ Outside 9space, referenced by `dist/paths.env`:
 
 | Name | Path | Needed for |
 |---|---|---|
-| `LINUX`, `LINUX_OLD` | `../linux-7.3.7`, `../linux-6.6` | the LinuxKPI's tools and its GPL check |
+| `LINUX`, `LINUX_OLD` | `../linux-7.3.9`, `../linux-6.6` | the LinuxKPI's tools and its GPL check |
 | `OPENBSD_SRC`, `FREEBSD_SRC`, `DRMKMOD_SRC` | `../openbsd`, `../freebsd-src`, `../drm-kmod` | importing the LinuxKPI's BSD templates |
 | `NETBSD_SRC` | `../netbsd` | NetBSD's tree: its ATF and `tests/`, the model of a later test framework (`docs/open.md`) |
 
@@ -75,5 +75,5 @@ Paths: never written into scripts. The tree reads them with
 ```sh
 GCC_DIR=toolchain/gcc
 DISTFILES=distfiles
-LINUX=../linux-7.3.7
+LINUX=../linux-7.3.9
 ```
