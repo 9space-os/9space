@@ -474,7 +474,7 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
    text styles per node (b9969ffa2), button 3 plumbs the word under the
    pointer or the selection (d4b104117), menus (2026-12-18: menu and item
    nodes, context menus on button 3, a button's menu, submenus, keys),
-   tooltips (a node's tooltip property).
+   tooltips (a node's tooltip property), reveal (a node scrolled into view).
 10. GPU windows and draw(3) readers: documented (wsys(4) BUGS): under -g
     draw(3)'s screen image lacks the GPU windows, /dev/screen in a window
     has them. Low priority, until it shows on real hardware: the soft
