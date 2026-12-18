@@ -511,7 +511,7 @@ border for wsys' scaled one (fixed: the content from wsys' ctl).
 
 Once in three tests/gpu runs (2026-12-18): venus reported DEVICE_LOST in
 the wsysorder boot (glage under wsys -g, zink), the host's kernel log
-silent; not seen again yet (attic-free log: cache/uitest/keep/).
+silent; not seen again yet (log: cache/uitest/keep/).
 
 Smaller: ui's scene not clipped to the damage before vello encodes it
 (measured: no encode hotspot in QEMU or on the X1, no block for it);
