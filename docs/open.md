@@ -352,7 +352,7 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   user (or views per user) are a design question.
 - venus: a lost ring notify (Mesa 0038), cause unknown; it logs and fails
   the tests now (L1302, L1699).
-- RX 7600 by VFIO (on hold, see above) or on the B550 natively (since 2026-11-27): the IH ring re-arm and "IH ring overflow" (L1086, L1701),
+- RX 7600 by VFIO (on hold, see above) or on the B550 natively (since 2026-11-27):
   buddy blocks left after a failed init (L1074), overlay planes and a
   second monitor never looked at (L1113, L1213).
 - i915 on the X1: syncobjs only within a process (L1312), `live_rps_power`
