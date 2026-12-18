@@ -226,8 +226,10 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   black for a moment at the takeover. The infoframe warning is harmless (the
   monitor's HDMI VSDB lacks HDMI_Video_present, so the sink takes no vendor
   infoframe); Linux 7.3.8 no longer warns (1ff7f07d75, upstream 2b784f5e7869),
-  in the tree since the 7.3.9 import (2026-12-18). The REG_WAIT timeout and the
-  writeback connector: not looked at.
+  in the tree since the 7.3.9 import (2026-12-18). The writeback connector's
+  error comes by design, by VFIO too: Linux's drm_writeback.c is GPL, ours
+  (replace/) offers no writeback connector (-ENODEV) and amdgpu_dm logs that
+  and goes on without one (2026-12-18). The REG_WAIT timeout: not looked at.
 - The B550 stick (`9space-full-b550`) has no `/tests/amdctxtest`.
 
 - Write-combining for system RAM pages (2026-11-26, the user: later, on the
@@ -353,8 +355,7 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
 - venus: a lost ring notify (Mesa 0038), cause unknown; it logs and fails
   the tests now (L1302, L1699).
 - RX 7600 by VFIO (on hold, see above) or on the B550 natively (since 2026-11-27):
-  buddy blocks left after a failed init (L1074), overlay planes and a
-  second monitor never looked at (L1113, L1213).
+  overlay planes and a second monitor never looked at (L1113, L1213).
 - i915 on the X1: syncobjs only within a process (L1312), `live_rps_power`
   fails (L1139), a confirming run of the drmirqw fix (L1140). A driver
   restart passed on 2026-11-27 (killdrv: aux/i915 killed under vkcube,
