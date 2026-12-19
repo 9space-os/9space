@@ -910,7 +910,6 @@ drops since that day (MEMORY).
   silent guest from a lost pty), wayland "wlvk subsurface" (L1623), wlan
   "5 GHz preferred" (L1588; 0 of 10 on 2026-11-19),
   gldesk and vktri hangs on venus (L1195, L1211, L1362).
-- tests/gpu still has a fixed `sleep 8` (vkdraw; L1668).
 - tests/static parses every test's rc script since 2026-12-19 (tree, an
   open quote fails it). Left: redirection mistakes in `window ... 'cmd
   >file'` (window(1) takes the redirection as its own) are valid rc; a
