@@ -700,10 +700,11 @@ drops since that day (MEMORY).
   should finish the disk itself (plan9.ini, token, the start line).
 - An update run over MCP (2026-12-19, the X1, gefs): apply.rc, started detached
   by 9front-mcp, ran to its end (kernel in 9fat, the new fingerprint), but the
-  MCP server was gone during it (port 8090 refused; the user started it again)
-  and the job's output (/tmp/up.log, opened before apply.rc unmounts /tmp)
-  stayed empty. Not looked into: does the copy over a running
-  /amd64/bin/9front-mcp end it? dist/bin/instance's update over MCP lives through it.
+  MCP server was gone during it (port 8090 refused; the user started it again).
+  Not looked into: does the copy over a running /amd64/bin/9front-mcp end it?
+  The second update that night (same way) kept the server; dist/bin/instance's
+  update over MCP lives through it too. (The job's empty log was the caller's
+  `rfork F`: no files, the redirection gone; not apply.rc.)
 - Updates on gefs (2026-11-30, dist 8503c8a): apply.rc's files come out
   `sys glenda` (gefs lets glenda set the mode but not the group sys: the
   owner is no group leader of it); hjfs and cwfs get "allow", gefs has no
