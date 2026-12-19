@@ -341,7 +341,9 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   per client view, so all clients together have at most MAXNFD (5000,
   portdat.h) views of one driver, its own fds included. Measured for ui
   (2026-12-18, venus, tests/gpu uidamage.rc): 20 mapped host blobs, 32
-  fds, so ~250 ui windows per driver; servoshell not yet. Later,
+  fds, so ~250 ui windows per driver; servoshell (2026-12-19, venus,
+  wsys -g, one page, 60 s): 26 mapped host blobs, 31 fds, steady, so
+  ~190 browsers per driver. Later,
   a design without a file per view (the kernel removing a dead driver's
   views by their maker).
 - The drivers' #g segments: one place since tree 969846bfc
