@@ -911,12 +911,11 @@ drops since that day (MEMORY).
   "5 GHz preferred" (L1588; 0 of 10 on 2026-11-19),
   gldesk and vktri hangs on venus (L1195, L1211, L1362).
 - tests/gpu still has a fixed `sleep 8` (vkdraw; L1668).
-- tests/static's rc syntax check covers only some test directories:
-  tests/uiserver and others are not parsed, and quote and redirection
-  mistakes (an apostrophe in an echo, `window ... 'cmd >file'`, whose
-  redirection window(1) takes as its own) reached guests twice
-  (2026-11-21); a shared helper for a window running a command with
-  redirections is planned (ui session).
+- tests/static parses every test's rc script since 2026-12-19 (tree, an
+  open quote fails it). Left: redirection mistakes in `window ... 'cmd
+  >file'` (window(1) takes the redirection as its own) are valid rc; a
+  shared helper for a window running a command with redirections is
+  planned (ui session).
 - sys/src/build/mesa/patches.sh rewrites sys/src/mesa/patches from scratch (rm,
   then format-patch overlay..HEAD); the series has gaps (0017, 0040), so a
   rerun renumbers ~30 patches. Renumber once on purpose, or add only new
