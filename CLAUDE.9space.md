@@ -16,6 +16,7 @@ it is not a git repository itself, each part is one.
 | `toolchain/rust/` | Rust for 9front; `rust/`, `libc/`, `llvm-project/` are repositories of their own | yes |
 | `toolchain/go/` | Go for 9front; `go/` is a repository of its own | yes |
 | `toolchain/clang/` | clang and lld for 9front, cross and native, with libc++ (sources: `toolchain/rust`'s llvm-project) | yes |
+| `toolchain/ocaml/` | OCaml 5.5 for 9front (so far the cross compiler, amd64); `ocaml/` is a repository of its own (the release, the port on branch `plan9`) | yes |
 | `tools/mcp/` | MCP server: an agent on Linux works on a 9front guest | yes |
 | `tools/keen/` | keen, the coding agent on 9space: keen-code (MIT) ported on branch `plan9`; keenfs (the agent as files, /mnt/keen) and Keen (acme client); `PLAN9.md` | yes |
 | `browser/` | Servo for 9space (servoshell, servoshot, webfs-rs); `servo/`, `mozjs/` are repositories of their own (from archives, the port on branch `plan9`); MPL-2.0, see Rules | yes |

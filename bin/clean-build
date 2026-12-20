@@ -12,6 +12,7 @@
 #             Rust's stage-0 compiler), build/ (LLVM), out/, logs/, tests/out/
 #   go        toolchain/go: build/, out/, go/bin/, go/pkg/ (the host Go too)
 #   clang     toolchain/clang: build/ (the host clang, the sysroots, the runtimes), out/, logs/
+#   ocaml     toolchain/ocaml: build/ (the host OCaml, the cross compilers), logs/
 #   cache     CACHE/build, CACHE/mesa (APE's and the Rust crates' work directories)
 #   logs      dist/logs/
 #
@@ -26,7 +27,7 @@
 # of build-all, build-profile, mkcd and build-toolchains).
 set -e
 HERE=$(cd -P "$(dirname "$0")/.." && pwd -P)
-usage(){ echo "usage: clean-build [-n] [-y] [-downloads] [-cli] [tree gcc rust go clang cache logs]" >&2; exit 2; }
+usage(){ echo "usage: clean-build [-n] [-y] [-downloads] [-cli] [tree gcc rust go clang ocaml cache logs]" >&2; exit 2; }
 dry=0 yes=0 downloads=0 cli=0
 while [ $# -gt 0 ]; do
 	case $1 in
@@ -39,9 +40,9 @@ while [ $# -gt 0 ]; do
 	esac
 done
 parts=("$@")
-[ ${#parts[@]} -gt 0 ] || parts=(tree gcc rust go clang cache logs)
+[ ${#parts[@]} -gt 0 ] || parts=(tree gcc rust go clang ocaml cache logs)
 for p in "${parts[@]}"; do
-	case $p in tree|gcc|rust|go|clang|cache|logs) ;; *) echo "clean-build: no part $p" >&2; usage ;; esac
+	case $p in tree|gcc|rust|go|clang|ocaml|cache|logs) ;; *) echo "clean-build: no part $p" >&2; usage ;; esac
 done
 want(){ case " ${parts[*]} " in *" $1 "*) return 0 ;; esac; return 1; }
 
@@ -78,6 +79,9 @@ if want go; then
 fi
 if want clang; then
 	add "$CLANG_DIR/build" "$CLANG_DIR/out" "$CLANG_DIR/logs"
+fi
+if want ocaml; then
+	add "$OCAML_DIR/build" "$OCAML_DIR/logs"
 fi
 if want cache; then
 	add "$CACHE/build" "$CACHE/mesa"

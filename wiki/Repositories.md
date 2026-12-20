@@ -33,6 +33,8 @@ them (see [[Branches]]):
 | `toolchain/rust/rust`, `libc` | the release archives (`fetch.sh`: nightly source, libc's crate) as repositories of their own (Rust's git data in `rust.git` beside `rust/`: Rust's bootstrap treats `rust/` as a source archive only without `.git`); the port on branch `plan9` (from `patches/`) | rust-lang/rust, rust-lang/libc |
 | `toolchain/go` | `patches/go`, `scripts/build.sh`, `install.sh`, tests | go1.27.4 |
 | `toolchain/go/go` | Go's release archive (`fetch.sh`) as a repository; the port on branch `plan9` | go1.27.4 |
+| `toolchain/ocaml` | `patches/ocaml`, `scripts/build.sh` (host, cross), `tests/`, `NOTES.md` | OCaml 5.5.2 |
+| `toolchain/ocaml/ocaml` | OCaml's release archive (`fetch.sh`) as a repository; the port on branch `plan9` | OCaml 5.5.2 |
 | `toolchain/clang` | `build.sh` (host, sysroot, runtimes, native), `fetch.sh` (checks the sources), `scripts/`, `tests/`, `NOTES.md`; the port itself is in `toolchain/rust`'s `patches/llvm-project` | LLVM 23 (Rust's llvm-project) |
 | `tools/plan9port` | rc, yacc and the generators of the host build (`PLAN9PORT`); 9fans' repository, unchanged: its `INSTALL` writes the install path into ~75 files, `bin/repos` knows that | github.com/9fans/plan9port |
 | `tools/mcp` | `9front-mcp`: lets an agent on Linux work on a 9space system (read, write, edit, glob, grep, rc); on the CD with `dist/bin/mkcd -mcp`; its packages `rcexec` and `plan9guide` serve keen too | — |

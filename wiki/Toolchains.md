@@ -1,4 +1,4 @@
-# Using gcc, Rust, Go and clang
+# Using gcc, Rust, Go, clang and OCaml
 
 9space's toolchains run on 9space itself (native) and on Linux (cross). This
 page shows how to use them and how to rebuild the system with gcc.
@@ -177,6 +177,28 @@ build/host/bin/clang --target=x86_64-unknown-plan9 --sysroot=build/amd64/sysroot
 
 `toolchain/clang/README.md` has the details: the port, the build stages and
 its tests.
+
+## OCaml (cross, from Linux)
+
+OCaml 5.5 (`toolchain/ocaml`) is so far a cross compiler on Linux for amd64; it
+is not on the CDs, and there is no OCaml on 9space itself yet. Its programs are
+static ELF programs over APE, linked by the cross gcc:
+
+```sh
+cd ~/Devel/9space/toolchain/ocaml
+./fetch.sh && scripts/build.sh host && objtype=amd64 scripts/build.sh cross   # once
+PATH=$PWD/../gcc/build/amd64/cross/bin:$PATH
+build/amd64/cross/bin/ocamlopt -o hello hello.ml                              # native code
+build/amd64/cross/bin/ocamlopt -I +unix unix.cmxa -o prog prog.ml
+build/amd64/cross/bin/ocamlc -output-complete-exe -I +unix unix.cma -o prog.byte prog.ml
+```
+
+Bytecode without C libraries runs with the target's `ocamlrun`
+(`build/amd64/cross/bin/ocamlrun`, a 9space program); with them (unix, str,
+threads) `-output-complete-exe` puts the runtime and their stubs into one program,
+since 9space has no shared libraries. Domains, effects, threads and signals
+work; `Unix.sigwait` raises (APE keeps no pending signals). `objtype=amd64
+tests/run.sh` runs the test programs in a guest.
 
 ## Rebuilding the system with gcc
 

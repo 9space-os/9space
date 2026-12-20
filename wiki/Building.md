@@ -16,6 +16,7 @@ mostly gcc, Rust and clang. Later builds are incremental and take minutes.
 | Rust | `toolchain/rust` | rustc, cargo and std for 9space (from Rust's nightly source archive) |
 | Go | `toolchain/go` | Go for 9space (from Go's release archive) |
 | clang | `toolchain/clang` | clang and lld for 9space, cross and native, with libc++ (from Rust's llvm-project: `toolchain/rust` has its sources) |
+| OCaml | `toolchain/ocaml` | OCaml 5.5, so far the cross compiler for amd64 (from OCaml's release archive); not part of `build-toolchains`: [[Toolchains]] |
 
 All paths come from `dist/paths.env`. Every command below starts in
 `~/Devel/9space` unless it says otherwise.
@@ -60,6 +61,8 @@ and `dist/bin/fetch`:
   `cargo-plan9.toml`.
 - `toolchain/go/fetch.sh`: Go's release archive as `go/`, our patches on its
   branch `plan9`.
+- `toolchain/ocaml/fetch.sh`: OCaml's release archive as `ocaml/`, our patches on
+  its branch `plan9`.
 - `dist/bin/fetch`: the archives of `distfiles.list` (Mesa, Wayland, SDL3, …)
   into `distfiles/`, checked by sha256.
 
