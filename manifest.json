@@ -23,7 +23,7 @@
 		},
 		"gcc": {
 			"branch": "main",
-			"commit": "6cf60da8a61fde270fdc3ab833d5f4db55d5cd3d",
+			"commit": "7e5416d40c0a5b092b305c77d1c7d57686253ff9",
 			"path": "GCC_DIR"
 		},
 		"go": {
@@ -46,6 +46,16 @@
 			"commit": "af835555271bc924ede11d399d1833745cbb9aab",
 			"path": "MCP_DIR"
 		},
+		"ocaml": {
+			"branch": "main",
+			"commit": "1f9b85c77bdc7c6db3607c22c870ad6626793e77",
+			"path": "OCAML_DIR"
+		},
+		"ocaml/ocaml": {
+			"branch": "plan9",
+			"commit": "4e1b86cf98fb763356177ee0840bc978e92ffa6f",
+			"path": "OCAML_DIR/ocaml"
+		},
 		"plan9port": {
 			"branch": "master",
 			"commit": "1f1396913fb5372408f442ed26933f5ae4b399cd",
@@ -53,7 +63,7 @@
 		},
 		"rust": {
 			"branch": "main",
-			"commit": "9853ef866caec435e6855a16ec06bb1f19883f1e",
+			"commit": "eebfc46f63c0d9d3e13959dc28a9856a826c8a75",
 			"path": "RUST_DIR"
 		},
 		"rust/libc": {
@@ -63,12 +73,12 @@
 		},
 		"rust/rust": {
 			"branch": "plan9",
-			"commit": "ef8d6223a66d203d7bf4a15f8c93e82fa7b8f91e",
+			"commit": "68172ebfc2c0af719d1d187524d1ee70ad5ec53f",
 			"path": "RUST_DIR/rust"
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "4307393b15658ed6378ad42501a12314bda25ab1",
+			"commit": "f1024b95ae35e2e0a616ad1253ecae870335aa0c",
 			"path": "TREE"
 		},
 		"tree-gcc": {
