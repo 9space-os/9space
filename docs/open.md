@@ -523,6 +523,17 @@ wsys' build was not reproducible (2026-11-20, three md5s): checked
 likely the stale host part of the old stage-1 rustc then, which cargostd
 drops since that day (MEMORY).
 
+- The browser: text fields made with contenteditable cannot be typed into
+  (2026-12-20, llama.cpp's web UI, a CodeMirror 6 editor; found in a guest
+  with an event-logging userscript). Servo edits contenteditable only
+  through execCommand, behind the experimental pref
+  `dom_exec_command_enabled` (off; on with
+  `--enable-experimental-web-platform-features`); with it on, beforeinput
+  and input fire but CodeMirror shows nothing (Servo's editing hosts have
+  no selection support yet, its own TODO). Upstream main: unchanged since
+  our nightly (2026-12-08), the pref still off. Not 9space's; waits for
+  Servo, or for work on Servo's editing ourselves.
+
 ## Kernel, APE, the gcc port
 
 - Out of memory with only the host owner's noswap processes left, the
