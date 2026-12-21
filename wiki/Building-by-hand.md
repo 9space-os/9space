@@ -157,6 +157,28 @@ cd ../..
 `native` needs that machine's `runtimes` first. Its tests (in a guest):
 `tests/cross.sh`, `tests/native.sh` (`toolchain/clang/README.md`).
 
+## 4c. OCaml
+
+From OCaml's release archive (`toolchain/ocaml/fetch.sh` made it), against
+toolchain/gcc's cross compiler and the tree of section 1 (its sysroot):
+
+```sh
+cd toolchain/ocaml
+./fetch.sh
+./build.sh host                                      # the host OCaml (ocamlopt, ocamlc for Linux) -> build/host
+objtype=amd64 ./build.sh cross                       # the cross compiler for 9space -> build/amd64/cross
+objtype=amd64 ./build.sh native                      # ocamlopt and ocamlc on 9space -> build/amd64/native
+objtype=amd64 scripts/install.sh                     # out/amd64: /amd64/ocaml on 9space
+cd ../..
+```
+
+`cross` needs gcc's cross compiler for the arch (section 2); `native` links with
+it and bakes `standard_library_default=/$objtype/ocaml/lib/ocaml`, so the
+compiler finds its standard library on 9front with no `-I`. No 386 port
+(bytecode only); arm64 and riscv64 have their configure targets. Its tests (in a
+guest): `tests/run.sh`, `tests/native.sh`, `tests/bake.sh`
+(`toolchain/ocaml/NOTES.md`).
+
 ## 5. The tree of a profile
 
 `dist/bin/build-profile PROFILE` is these steps. Every profile:
@@ -219,7 +241,7 @@ PROFILE=minimal DEV= MCP= BROWSER= PLAN9INI= objtype=amd64 sys/src/build/host/gu
 cd ..
 ```
 
-`DEV` takes the languages (`gcc,rust,go,clang`); `MCP=1`; `BROWSER=1` (profile `full`,
+`DEV` takes the languages (`gcc,rust,go,clang,ocaml`); `MCP=1`; `BROWSER=1` (profile `full`,
 amd64); `PLAN9INI` lines `name=value`. `mkiso.sh` runs `sys/src/build/host/guest/stage-dist.sh`
 (the distribution's tree for the profile, checked with `check-install.py -d -x`)
 and makes the ISO in a guest. With pull(1), `mkcd` also sets `REPLICA_KEY`,

@@ -6,7 +6,7 @@ page shows how to use them and how to rebuild the system with gcc.
 
 ## Getting them onto 9space
 
-The CD of the profile `full` (`dist/bin/mkcd full`, see [[Building]]) carries all four, as does any profile with `-dev all`:
+The CD of the profile `full` (`dist/bin/mkcd full`, see [[Building]]) carries all five, as does any profile with `-dev all`:
 
 | Toolchain | On 9space | Built in |
 |---|---|---|
@@ -14,6 +14,7 @@ The CD of the profile `full` (`dist/bin/mkcd full`, see [[Building]]) carries al
 | Rust (rustc, cargo, rustdoc, rustfmt, clippy, rust-analyzer) | `/amd64/rust` | `toolchain/rust/out/amd64` |
 | Go | `/amd64/go` | `toolchain/go/out/amd64` |
 | clang 23, lld (C, C++ with libc++) | `/amd64/clang`; for `objtype=386` and `arm64`: `/386/clang`, `/arm64/clang` with their `lib.gcc` and `plan9.ld` | `toolchain/clang/out/amd64` (`out/386`, `out/arm64`: their runtimes) |
+| OCaml 5.5 (ocamlopt, ocamlc, ocamlrun) | `/amd64/ocaml` | `toolchain/ocaml/out/amd64` |
 
 On a system installed some other way, copy them over as archives, with paths
 from `/` (on 386 or arm64 replace amd64 and the Rust target):
@@ -178,11 +179,16 @@ build/host/bin/clang --target=x86_64-unknown-plan9 --sysroot=build/amd64/sysroot
 `toolchain/clang/README.md` has the details: the port, the build stages and
 its tests.
 
-## OCaml (cross, from Linux)
+## OCaml (cross, native, and on the CD)
 
-OCaml 5.5 (`toolchain/ocaml`) is so far a cross compiler on Linux for amd64; it
-is not on the CDs, and there is no OCaml on 9space itself yet. Its programs are
-static ELF programs over APE, linked by the cross gcc:
+OCaml 5.5 (`toolchain/ocaml`) is a cross compiler on Linux for 9space, and
+ocamlopt and ocamlc run on 9space itself (`scripts/build.sh native`). amd64 is
+built and verified; arm64 and riscv64 have their configure targets but are not
+built yet, and there is no 386 port (bytecode only). `scripts/install.sh` makes
+the tree that goes to `/$objtype/ocaml` (`out/$objtype/$objtype/ocaml`:
+bin/ocamlopt, ocamlc, ocamlrun, lib/ocaml), `build-toolchains -only ocaml`
+builds it, and `mkcd -dev ocaml` or `-dev all` puts it on the CD. Its programs are static ELF
+over APE, linked by toolchain/gcc's cross gcc:
 
 ```sh
 cd ~/Devel/9space/toolchain/ocaml
@@ -192,6 +198,14 @@ build/amd64/cross/bin/ocamlopt -o hello hello.ml                              # 
 build/amd64/cross/bin/ocamlopt -I +unix unix.cmxa -o prog prog.ml
 build/amd64/cross/bin/ocamlc -output-complete-exe -I +unix unix.cma -o prog.byte prog.ml
 ```
+
+ocamlopt and ocamlc on 9space (native): `objtype=amd64 scripts/build.sh native`
+builds `build/amd64/native/bin/ocamlopt` and `ocamlc`, 9space programs; with
+toolchain/gcc's native gcc on the PATH (`bind -a /amd64/gnu/bin /bin`) they
+compile, link and run on 9front — the standard-library path is baked in
+(`standard_library_default=/$objtype/ocaml/lib/ocaml`), so no `-I` is needed.
+`objtype=amd64 tests/bake.sh` runs that in a guest against the install tree;
+`tests/native.sh` runs the build tree with `-nostdlib -I`.
 
 Bytecode without C libraries runs with the target's `ocamlrun`
 (`build/amd64/cross/bin/ocamlrun`, a 9space program); with them (unix, str,

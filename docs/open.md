@@ -597,14 +597,17 @@ drops since that day (MEMORY).
   `x/sys/plan9` has the old `Await` but no part of cmd calls it (only x/term
   imports the package): a matter for x/sys upstream. `syscall.Exec` fixed
   2026-12-02 (go 963e0602: m0 execs, the other procs exit first).
-- OCaml (toolchain/ocaml, 2026-12-20): the cross compiler for amd64 works
-  (tests/run.sh 18/18). Open: arm64 and riscv64 (their configure targets are
-  there; the cross gccs for 386/arm64/riscv64 still lack plan9.h's `-u main`:
-  rebuild them), the native compiler on 9space (OCaml cross-compiled itself),
-  then dune and opam (sandbox off, a repository overlay for 9space's
-  patches), and OCaml on the CDs. `Unix.sigwait` raises: APE keeps no pending
-  signals (real signal masks: Kernel, APE above). Upstream candidate:
-  APE's `_getpty` started ptyfs without RFNOWAIT (tree af8ef8064).
+- OCaml (toolchain/ocaml, 2026-12-21): the cross compiler for amd64 works
+  (tests/run.sh 18/18); ocamlopt and ocamlc are native on 9space and baked to
+  /$objtype/ocaml/lib/ocaml (tests/bake.sh in a guest, against the install
+  tree), staged to /$objtype/ocaml (boot/ocamlproto), built by build-toolchains
+  -only ocaml and on the CDs (mkcd -dev ocaml, build-all -iso). Open: dune and
+  opam native (sandbox off, a repository overlay for 9space's patches); arm64
+  and riscv64 (steps there, not yet built; the cross gccs for
+  386/arm64/riscv64 still lack plan9.h's `-u main`: rebuild them).
+  `Unix.sigwait` raises: APE keeps no pending signals (real signal masks:
+  Kernel, APE above). Upstream candidate: APE's `_getpty` started ptyfs without
+  RFNOWAIT (tree af8ef8064).
 - riscv64: no ISO yet. Done 2026-11-30: the tree builds itself (QEMU
   virt, build-self.sh: all programs and the four kernels, 838 files; 6229
   objects as on Linux, 103 differ in the known classes); long double math

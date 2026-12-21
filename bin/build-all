@@ -11,8 +11,8 @@
 #      of each toolchain), and the tree's build skips what needs it
 #   2. the tree for each ARCH (amd64 386 arm64 riscv64; default amd64): build.exe -D (the build tool,
 #      sys/src/cmd/build/build.exe, built first with the host's go if missing or older than its sources)
-#   3. -iso: the install CD of amd64 with Rust, Go and clang on it
-#      (sys/src/build/host/guest/mkiso.sh; RUST_OUT, GO_OUT, CLANG_OUT), into $CLI_DIR; the CDs of the
+#   3. -iso: the install CD of amd64 with Rust, Go, clang and (if built) OCaml on it
+#      (sys/src/build/host/guest/mkiso.sh; RUST_OUT, GO_OUT, CLANG_OUT, OCAML_OUT), into $CLI_DIR; the CDs of the
 #      installation profiles (minimal, gpu, ui, full; -dev): dist/bin/mkcd
 #   -check: after 2, dist/bin/check -native (sys/src/build/host/tests/static, the build's tests,
 #      the guest's, kencc, ccmk and gccmk over 9front's mkfiles); a failure stops
@@ -76,7 +76,10 @@ fi
 
 if [ $iso = 1 ]; then
 	echo "build-all: the amd64 CD"
-	RUST_OUT=$RUST_DIR/out/amd64 GO_OUT=$GO_DIR/out/amd64 CLANG_OUT=$CLANG_DIR/out/amd64 objtype=amd64 sys/src/build/host/guest/mkiso.sh
+	# OCaml on the CD only if it is built (OCAML_DIR/out/amd64/amd64/ocaml, scripts/install.sh)
+	ocaml_out=
+	[ -d "$OCAML_DIR/out/amd64/amd64/ocaml" ] && ocaml_out=$OCAML_DIR/out/amd64
+	RUST_OUT=$RUST_DIR/out/amd64 GO_OUT=$GO_DIR/out/amd64 CLANG_OUT=$CLANG_DIR/out/amd64 OCAML_OUT=$ocaml_out objtype=amd64 sys/src/build/host/guest/mkiso.sh
 	if [ $check = 1 ]; then
 		echo "build-all: dist/bin/check -iso on the CD"
 		CHECK_LOCKED=1 "$HERE/bin/check" -iso "$CLI_DIR/9front.amd64.iso" iso || { echo "build-all: the CD failed its tests" >&2; exit 1; }

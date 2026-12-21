@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# build-toolchains [-n] [-only LIST] [-from STEP] [ARCH...]: gcc, Rust, Go and clang for
+# build-toolchains [-n] [-only LIST] [-from STEP] [ARCH...]: gcc, Rust, Go, clang and OCaml for
 # 9front, from scratch, in the one order that works (wiki: Building). ARCH: amd64 386
 # arm64 riscv64 (default all four; riscv64 needs riscv64-linux-gnu-gcc, and of Rust it has
-# only the stage-1 std: no LLVM and no rustc for it, its other steps are left out with a note). -only: some of them, comma-separated (gcc,rust,go,clang);
-# tree-base runs when gcc, Rust or clang is among them; Rust needs gcc's cross
-# compilers, so -only rust without gcc wants a gcc already built for each ARCH. Needs the sources: dist/bin/repos --sources. Only the
+# only the stage-1 std: no LLVM and no rustc for it, its other steps are left out with a note;
+# of OCaml it has no port for 386, its steps are left out with a note). -only: some of them, comma-separated (gcc,rust,go,clang,ocaml);
+# tree-base runs when gcc, Rust or clang is among them; Rust and OCaml need gcc's cross
+# compilers, so -only rust or ocaml without gcc wants a gcc already built for each ARCH. Needs the sources: dist/bin/repos --sources. Only the
 # toolchains: the tree of an installation profile is dist/bin/build-profile's.
 #
 #   tree-base      of the tree only what the toolchains are built against (gcc's
@@ -27,6 +28,12 @@
 #   clang-A        build.sh sysroot runtimes native (objtype=A): the tree of A as the
 #                  sysroot (tree-base's: APE's libraries, libz for lld), libc++ and
 #                  compiler-rt, then clang and lld for 9front (out/A, /A/clang there)
+#   ocaml-host     toolchain/ocaml: scripts/build.sh host (OCaml for the build machine,
+#                  from dl/'s release archive unchanged; the cross compiler needs one of
+#                  the same version)
+#   ocaml-A        scripts/build.sh cross native, scripts/install.sh (objtype=A): the cross
+#                  compiler Linux -> A (linked by gcc's cross gcc against the tree's APE),
+#                  then ocamlopt and ocamlc as 9space programs and out/A (/A/ocaml there)
 #
 # Then: dist/bin/build-profile PROFILE (the tree for one profile), dist/bin/mkcd.
 #
@@ -42,7 +49,7 @@ while [ $# -gt 0 ]; do
 	-n)	dry=1; shift ;;
 	-from)	from=$2; shift 2 ;;
 	-only)	only=$2; shift 2 ;;
-	-*)	echo "usage: build-toolchains [-n] [-only gcc,rust,go,clang] [-from STEP] [ARCH...]" >&2; exit 2 ;;
+	-*)	echo "usage: build-toolchains [-n] [-only gcc,rust,go,clang,ocaml] [-from STEP] [ARCH...]" >&2; exit 2 ;;
 	*)	break ;;
 	esac
 done
@@ -50,10 +57,10 @@ arches=("$@")
 [ ${#arches[@]} -gt 0 ] || arches=(amd64 386 arm64 riscv64)
 # -only: the toolchains of this run
 for t in ${only//,/ }; do
-	case $t in gcc|rust|go|clang) ;; *) echo "build-toolchains: -only: no toolchain $t (gcc rust go clang)" >&2; exit 2 ;; esac
+	case $t in gcc|rust|go|clang|ocaml) ;; *) echo "build-toolchains: -only: no toolchain $t (gcc rust go clang ocaml)" >&2; exit 2 ;; esac
 done
 want(){ case ,$only, in *,$1,*) return 0 ;; esac; return 1; }
-want gcc || want rust || want go || want clang || { echo "build-toolchains: -only names none" >&2; exit 2; }
+want gcc || want rust || want go || want clang || want ocaml || { echo "build-toolchains: -only names none" >&2; exit 2; }
 . "$HERE/lib/tree-build.sh"	# TREE, GCC_DIR, RUST_DIR, GO_DIR, CLANG_DIR; tb_groups, tb_projects
 LOGS=$HERE/logs
 mkdir -p "$LOGS"
@@ -66,6 +73,10 @@ rtarget(){ case $1 in amd64) echo x86_64-unknown-plan9;; 386) echo i686-unknown-
 	riscv64) echo riscv64gc-unknown-plan9;;
 	*) echo "build-toolchains: no architecture $1 (amd64 386 arm64 riscv64)" >&2; exit 2;; esac; }
 for a in "${arches[@]}"; do rtarget "$a" >/dev/null; done
+# the gcc cross compiler's target triple (toolchain/gcc, scripts/build.sh): $GCC_DIR/build/A/cross/bin/$T-gcc
+otriple(){ case $1 in amd64) echo x86_64-pc-plan9;; 386) echo i686-pc-plan9;; arm64) echo aarch64-pc-plan9;;
+	riscv64) echo riscv64-unknown-plan9;;
+	*) echo "build-toolchains: no architecture $1 (amd64 386 arm64 riscv64)" >&2; exit 2;; esac; }
 # Rust's arches: riscv64 has a stage-1 std (in rust-stage1's targets below: SpiderMonkey
 # alone, browser/tests/jsrun, is built with it), but no LLVM, rustc or install.sh case
 # for 9front yet (toolchain/rust NOTES): its other Rust steps are left out
@@ -73,6 +84,12 @@ rarches=()
 for a in "${arches[@]}"; do [ $a = riscv64 ] || rarches+=("$a"); done
 if want rust && [ ${#rarches[@]} -lt ${#arches[@]} ]; then
 	echo "build-toolchains: no rustc for riscv64 yet (no LLVM for it): only its stage-1 std is built"
+fi
+# OCaml's arches: 386 would be bytecode only (no port yet, scripts/build.sh): its steps are left out
+ocamlarches=()
+for a in "${arches[@]}"; do [ $a = 386 ] || ocamlarches+=("$a"); done
+if want ocaml && [ ${#ocamlarches[@]} -lt ${#arches[@]} ]; then
+	echo "build-toolchains: no OCaml port for 386 yet (bytecode only): its steps are left out"
 fi
 # -from: one of the steps of this run (an unknown name would skip them all)
 # the steps' old names: tree-first is tree-base now, tree is build-profile's
@@ -91,6 +108,8 @@ if [ -n "$from" ]; then
 	want go && for a in "${arches[@]}"; do steps="$steps go-$a"; done
 	want clang && steps="$steps clang-host"
 	want clang && for a in "${arches[@]}"; do steps="$steps clang-$a"; done
+	want ocaml && steps="$steps ocaml-host"
+	want ocaml && for a in "${ocamlarches[@]}"; do steps="$steps ocaml-$a"; done
 	case " $steps " in *" $from "*) ;; *)
 		echo "build-toolchains: no step $from in this run; the steps: $steps" >&2; exit 2 ;; esac
 fi
@@ -113,7 +132,7 @@ step(){
 		# steps that keep logs of their own (build-llvm.sh, build-cargo.sh, gcc's
 		# build.sh): those written during the step, the newest one's end
 		mapfile -t own < <(find "$GCC_DIR" -maxdepth 1 -name '*.log' -newer "$LOGS/.start"; \
-			find "$RUST_DIR/logs" "$GO_DIR" "$CLANG_DIR/logs" -maxdepth 1 -name '*.log' -newer "$LOGS/.start" 2>/dev/null)
+			find "$RUST_DIR/logs" "$GO_DIR" "$CLANG_DIR/logs" "$OCAML_DIR/logs" -maxdepth 1 -name '*.log' -newer "$LOGS/.start" 2>/dev/null)
 		if [ ${#own[@]} -gt 0 ]; then
 			echo "logs written by the step: ${own[*]}"
 			newest=$(ls -t "${own[@]}" | head -1)
@@ -153,6 +172,14 @@ if want rust && ! want gcc; then
 		[ -d "$GCC_DIR/out/$a" ] || { echo "build-toolchains: -only rust needs gcc for $a ($GCC_DIR/out/$a): add gcc" >&2; exit 2; }
 	done
 fi
+# OCaml without gcc in this run: gcc's cross compilers built before (GCC_DIR/build;
+# the cross gcc's sysroot is the tree's APE, so the tree must be built too)
+if want ocaml && ! want gcc; then
+	for a in "${ocamlarches[@]}"; do
+		[ -x "$GCC_DIR/build/$a/cross/bin/$(otriple "$a")-gcc" ] ||
+			{ echo "build-toolchains: -only ocaml needs gcc for $a ($GCC_DIR/build/$a/cross): add gcc" >&2; exit 2; }
+	done
+fi
 { want gcc || want clang || { want rust && [ ${#rarches[@]} -gt 0 ]; }; } && step tree-base treebase
 want gcc && for a in "${arches[@]}"; do
 	step gcc-$a env objtype=$a bash -c "cd '$GCC_DIR' && ./build.sh cross hostlibs native"
@@ -180,6 +207,10 @@ done
 want clang && step clang-host bash -c "cd '$CLANG_DIR' && ./build.sh host"
 want clang && for a in "${arches[@]}"; do
 	step clang-$a env objtype=$a bash -c "cd '$CLANG_DIR' && ./build.sh sysroot runtimes native"
+done
+want ocaml && step ocaml-host bash -c "cd '$OCAML_DIR' && scripts/build.sh host"
+want ocaml && for a in "${ocamlarches[@]}"; do
+	step ocaml-$a env objtype=$a bash -c "cd '$OCAML_DIR' && scripts/build.sh cross native && scripts/install.sh"
 done
 if [ $dry = 0 ]; then
 	echo "$(date +%H:%M) build-toolchains: done (${only//,/ }; ${arches[*]})"

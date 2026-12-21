@@ -3,7 +3,7 @@
 Everything is built on a Linux host (x86-64) from the repositories of
 [9space-os](https://github.com/9space-os) and the release archives they name.
 The result is 9space for amd64, 386 and arm64 (the 9front tree built with gcc),
-with gcc, Rust, Go and clang for 9space, and an install CD.
+with gcc, Rust, Go, clang and OCaml for 9space, and an install CD.
 
 From scratch it is a handful of commands (sections 2–5) and five to six hours,
 mostly gcc, Rust and clang. Later builds are incremental and take minutes.
@@ -16,7 +16,7 @@ mostly gcc, Rust and clang. Later builds are incremental and take minutes.
 | Rust | `toolchain/rust` | rustc, cargo and std for 9space (from Rust's nightly source archive) |
 | Go | `toolchain/go` | Go for 9space (from Go's release archive) |
 | clang | `toolchain/clang` | clang and lld for 9space, cross and native, with libc++ (from Rust's llvm-project: `toolchain/rust` has its sources) |
-| OCaml | `toolchain/ocaml` | OCaml 5.5, so far the cross compiler for amd64 (from OCaml's release archive); not part of `build-toolchains`: [[Toolchains]] |
+| OCaml | `toolchain/ocaml` | OCaml 5.5: the cross compiler for 9space and ocamlopt/ocamlc on 9space (from OCaml's release archive); `build-toolchains -only ocaml`, on the CD with `all` or `-dev ocaml`: [[Toolchains]] |
 
 All paths come from `dist/paths.env`. Every command below starts in
 `~/Devel/9space` unless it says otherwise.
@@ -100,14 +100,17 @@ the first failure, showing the end of its log:
 | `go-A` | `toolchain/go`: `objtype=A scripts/build.sh && scripts/install.sh` (the host Go only for the first arch) | 1–3 min |
 | `clang-host` | `toolchain/clang`: `./build.sh host`: clang and lld for Linux with every 9space target (from `toolchain/rust`'s llvm-project, which need not be built) | 30–45 min |
 | `clang-A` | `objtype=A ./build.sh sysroot runtimes native`: the tree of A as the sysroot (tree-base's APE, libz for lld), libc++ and compiler-rt, then clang and lld for 9space in `out/A` (`/A/clang` there) | 45–65 min per arch (with a warm ccache 15–20) |
+| `ocaml-host` | `toolchain/ocaml`: `./build.sh host`: the host OCaml (ocamlopt, ocamlc for Linux, to bootstrap the cross and native compilers) | 2–4 min |
+| `ocaml-A` | `objtype=A scripts/build.sh cross native && scripts/install.sh`: the cross compiler for A and ocamlopt/ocamlc on 9space, then `out/A` (`/A/ocaml` there); needs gcc's cross compiler for A | 3–6 min per arch |
 
 The times are those of the development machine; a smaller one (a laptop) takes
 several times as long. A is amd64, 386, arm64, riscv64; T is the Rust target (`x86_64-unknown-plan9`,
 `i686-unknown-plan9`, `aarch64-unknown-plan9`). riscv64 has gcc, Go and clang, and of Rust only the
 stage-1 std (`riscv64gc-unknown-plan9`, in `rust-stage1`): no LLVM and no rustc for it yet, its
-`llvm`, `rustc`, `stage1-again`, `cargo` and `install` steps are left out. `dist/bin/build-toolchains -n`
-prints the steps with their full commands. The steps one by one, by hand:
-[[Building by hand|Building-by-hand]].
+`llvm`, `rustc`, `stage1-again`, `cargo` and `install` steps are left out. OCaml
+has amd64, arm64 and riscv64 (no 386: bytecode only), built with gcc's cross
+compilers. `dist/bin/build-toolchains -n` prints the steps with their full
+commands. The steps one by one, by hand: [[Building by hand|Building-by-hand]].
 
 When a step fails, read its log and fix the cause. Then continue from that
 step; the steps before it are done:
@@ -119,13 +122,16 @@ dist/bin/build-toolchains -from rustc-386
 (`-from tree-first`, the step's old name, still works: it means `tree-base`.)
 
 Only some of the toolchains: `-only` with a comma-separated list of `gcc`,
-`rust`, `go`, `clang` (the others' steps are left out; `tree-base` runs when gcc,
-Rust or clang is among them). Rust is built with gcc's cross compilers: `-only
-rust` without `gcc` refuses to start unless gcc was built before for each arch.
+`rust`, `go`, `clang`, `ocaml` (the others' steps are left out; `tree-base` runs
+when gcc, Rust or clang is among them). Rust is built with gcc's cross
+compilers: `-only rust` without `gcc` refuses to start unless gcc was built
+before for each arch. OCaml likewise needs gcc: `-only ocaml` without `gcc`
+refuses unless gcc was built before for each arch.
 
 ```sh
 dist/bin/build-toolchains -only go              # Go for amd64 386 arm64 riscv64, nothing else
 dist/bin/build-toolchains -only gcc,rust amd64  # gcc and Rust for amd64
+dist/bin/build-toolchains -only gcc,ocaml amd64 # gcc and OCaml for amd64 (no 386 port)
 ```
 
 ## 4. The tree of a profile
@@ -189,7 +195,7 @@ the CD, and so onto the system installed from it.
 | `minimal` | the base system: rio, VESA | 330 MB |
 | `gpu` | + the GPU stack: gpu(4)'s drivers (i915, amdgpu, virtiogpu), Mesa's Vulkan, the Vulkan programs | 1.3 GB |
 | `ui` | + the desktop: wsys, the ui framework, term, foot, Wayland, the TrueType fonts and themes; wsys composes on the processor and is the desktop (`desktop=rio` in plan9.ini: rio) | 670 MB |
-| `full` | `gpu` and `ui`, with gcc, Rust, Go and clang | past 2 GB |
+| `full` | `gpu` and `ui`, with gcc, Rust, Go, clang and OCaml | past 2 GB |
 | `nix` | the branch `nix`: the base system with NIX's kernel; no GPU stack, no desktop | 340 MB |
 
 `nix` is the one profile not made from `main`: its CD comes from the tree's
@@ -210,9 +216,11 @@ dist/bin/mkcd -dev all nix                    # with gcc, Rust and Go (1.5 GB; n
 ```
 
 The languages are an option of every profile: `-dev` takes `gcc`, `rust`,
-`go`, `clang` (comma-separated), `all` or `none`. The default is `all` for `full` and
-`none` for the others. Rust links with gcc, and clang links with gcc's files (APE's
-libraries in `/$objtype/lib.gcc`), so `rust` and `clang` bring gcc along. With
+`go`, `clang`, `ocaml` (comma-separated), `all` or `none`. The default is `all` for
+`full` and `none` for the others. Rust, clang and OCaml link with gcc's files
+(APE's libraries in `/$objtype/lib.gcc`), so they bring gcc along. `all` includes
+OCaml, which `build-toolchains` builds only with `-only ocaml` (not in its
+default): build it before `mkcd full`. With
 clang the CD also carries what `objtype=386` and `objtype=arm64` builds need
 (their clang runtimes, `lib.gcc` without the GPU stack's archives, `plan9.ld`:
 about 50 MB each), for the machines whose runtimes `toolchain/clang` has built.
@@ -257,7 +265,7 @@ the Rust toolchain's) must be public: the MPL's source offer points at them.
 
 ```sh
 dist/bin/mkcd minimal                         # 9space-minimal.amd64.iso
-dist/bin/mkcd -dev all minimal                # minimal with gcc, Rust, Go and clang
+dist/bin/mkcd -dev all minimal                # minimal with gcc, Rust, Go, clang and OCaml
 dist/bin/mkcd -dev rust gpu                   # 9space-gpu-dev-rust.amd64.iso
 dist/bin/mkcd -ini 'desktop=rio' ui           # rio instead of wsys, the ui CD's default
 dist/bin/mkcd -mcp minimal                    # with the MCP server: 9space-minimal-mcp.amd64.iso
