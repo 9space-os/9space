@@ -48,7 +48,7 @@
 		},
 		"ocaml": {
 			"branch": "main",
-			"commit": "c7d3f8a63435f678a8f60d7bc6b13f0b268f1ff1",
+			"commit": "4cb27daf39ae43cf81ef634f2e53fee3404f35bf",
 			"path": "OCAML_DIR"
 		},
 		"ocaml/ocaml": {
