@@ -48,7 +48,7 @@
 		},
 		"ocaml": {
 			"branch": "main",
-			"commit": "6462c110624e914aa4f7427ff87f1e93561feaae",
+			"commit": "c7d3f8a63435f678a8f60d7bc6b13f0b268f1ff1",
 			"path": "OCAML_DIR"
 		},
 		"ocaml/ocaml": {
@@ -78,7 +78,7 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "8bfacd7e45ff366b4692364fc95ec916fa6cc1bc",
+			"commit": "53e6b411d5c034b7c65113a862992ef16e4d6e16",
 			"path": "TREE"
 		},
 		"tree-gcc": {
