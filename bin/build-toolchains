@@ -31,9 +31,9 @@
 #   ocaml-host     toolchain/ocaml: scripts/build.sh host (OCaml for the build machine,
 #                  from dl/'s release archive unchanged; the cross compiler needs one of
 #                  the same version)
-#   ocaml-A        scripts/build.sh cross native, scripts/install.sh (objtype=A): the cross
+#   ocaml-A        scripts/build.sh cross native dune, scripts/install.sh (objtype=A): the cross
 #                  compiler Linux -> A (linked by gcc's cross gcc against the tree's APE),
-#                  then ocamlopt and ocamlc as 9space programs and out/A (/A/ocaml there)
+#                  then ocamlopt, ocamlc and dune as 9space programs and out/A (/A/ocaml there)
 #
 # Then: dist/bin/build-profile PROFILE (the tree for one profile), dist/bin/mkcd.
 #
@@ -210,7 +210,7 @@ want clang && for a in "${arches[@]}"; do
 done
 want ocaml && step ocaml-host bash -c "cd '$OCAML_DIR' && scripts/build.sh host"
 want ocaml && for a in "${ocamlarches[@]}"; do
-	step ocaml-$a env objtype=$a bash -c "cd '$OCAML_DIR' && scripts/build.sh cross native && scripts/install.sh"
+	step ocaml-$a env objtype=$a bash -c "cd '$OCAML_DIR' && scripts/build.sh cross native dune && scripts/install.sh"
 done
 if [ $dry = 0 ]; then
 	echo "$(date +%H:%M) build-toolchains: done (${only//,/ }; ${arches[*]})"

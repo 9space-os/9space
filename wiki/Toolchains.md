@@ -186,8 +186,10 @@ ocamlopt and ocamlc run on 9space itself (`scripts/build.sh native`). amd64 is
 built and verified; arm64 and riscv64 have their configure targets but are not
 built yet, and there is no 386 port (bytecode only). `scripts/install.sh` makes
 the tree that goes to `/$objtype/ocaml` (`out/$objtype/$objtype/ocaml`:
-bin/ocamlopt, ocamlc, ocamlrun, lib/ocaml), `build-toolchains -only ocaml`
-builds it, and `mkcd -dev ocaml` or `-dev all` puts it on the CD. Its programs are static ELF
+bin/ocamlopt, ocamlc, ocamlrun, dune, the tools dune requires next to ocamlc
+(ocaml, ocamldep, ocamlmklib, ocamlobjinfo), lib/ocaml),
+`build-toolchains -only ocaml` builds it, and `mkcd -dev ocaml` or `-dev all`
+puts it on the CD, `mkupdate -dev ocaml` into an update archive. Its programs are static ELF
 over APE, linked by toolchain/gcc's cross gcc:
 
 ```sh
@@ -206,6 +208,20 @@ compile, link and run on 9front — the standard-library path is baked in
 (`standard_library_default=/$objtype/ocaml/lib/ocaml`), so no `-I` is needed.
 `objtype=amd64 tests/bake.sh` runs that in a guest against the install tree;
 `tests/native.sh` runs the build tree with `-nostdlib -I`.
+
+dune 3.25.0 runs on 9space too (`objtype=amd64 scripts/build.sh dune`): its
+bootstrap (`boot/bootstrap.ml`) runs under the host toplevel and compiles all
+of dune with the cross compiler; dune drives the tools as external programs
+from PATH, so a wrapper dir supplies them — the host's generators and toplevel,
+the cross compilers for the target's programs, gcc's cross gcc for dune's C
+stubs and asm. The result is `build/amd64/dune/bin/dune`, and
+`scripts/install.sh` puts it in the install tree next to the tools dune
+requires next to ocamlc (ocaml, the native REPL, ocamldep, ocamlmklib,
+ocamlobjinfo, all built by `build.sh native`). Verified in a guest:
+`dune build` on a hello project, then its executable runs. dune's plan9 port
+lives on the branch `plan9` of its source repository, exported as the eight
+patches in `toolchain/ocaml/patches/dune/` (platform detection, process
+completion without `sigwait`, which APE stubs to ENOSYS).
 
 Bytecode without C libraries runs with the target's `ocamlrun`
 (`build/amd64/cross/bin/ocamlrun`, a 9space program); with them (unix, str,

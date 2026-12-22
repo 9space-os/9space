@@ -167,14 +167,18 @@ cd toolchain/ocaml
 ./fetch.sh
 ./build.sh host                                      # the host OCaml (ocamlopt, ocamlc for Linux) -> build/host
 objtype=amd64 ./build.sh cross                       # the cross compiler for 9space -> build/amd64/cross
-objtype=amd64 ./build.sh native                      # ocamlopt and ocamlc on 9space -> build/amd64/native
+objtype=amd64 ./build.sh native                      # ocamlopt, ocamlc and the tools dune needs on 9space -> build/amd64/native
+objtype=amd64 ./build.sh dune                        # dune itself, bootstrapped under the host toplevel -> build/amd64/dune
 objtype=amd64 scripts/install.sh                     # out/amd64: /amd64/ocaml on 9space
 cd ../..
 ```
 
 `cross` needs gcc's cross compiler for the arch (section 2); `native` links with
 it and bakes `standard_library_default=/$objtype/ocaml/lib/ocaml`, so the
-compiler finds its standard library on 9front with no `-I`. No 386 port
+compiler finds its standard library on 9front with no `-I`; it also links the
+tools dune requires next to ocamlc (ocaml, the native REPL, ocamldep, ocamlmklib,
+ocamlobjinfo). `dune` runs dune's bootstrap under the host toplevel and compiles
+all of dune with the cross compiler. No 386 port
 (bytecode only); arm64 and riscv64 have their configure targets. Its tests (in a
 guest): `tests/run.sh`, `tests/native.sh`, `tests/bake.sh`
 (`toolchain/ocaml/NOTES.md`).

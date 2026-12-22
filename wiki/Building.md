@@ -16,7 +16,7 @@ mostly gcc, Rust and clang. Later builds are incremental and take minutes.
 | Rust | `toolchain/rust` | rustc, cargo and std for 9space (from Rust's nightly source archive) |
 | Go | `toolchain/go` | Go for 9space (from Go's release archive) |
 | clang | `toolchain/clang` | clang and lld for 9space, cross and native, with libc++ (from Rust's llvm-project: `toolchain/rust` has its sources) |
-| OCaml | `toolchain/ocaml` | OCaml 5.5: the cross compiler for 9space and ocamlopt/ocamlc on 9space (from OCaml's release archive); `build-toolchains -only ocaml`, on the CD with `all` or `-dev ocaml`: [[Toolchains]] |
+| OCaml | `toolchain/ocaml` | OCaml 5.5: the cross compiler for 9space, ocamlopt/ocamlc and dune on 9space (from OCaml's and dune's release archives); `build-toolchains -only ocaml`, on the CD with `all` or `-dev ocaml`: [[Toolchains]] |
 
 All paths come from `dist/paths.env`. Every command below starts in
 `~/Devel/9space` unless it says otherwise.
@@ -61,8 +61,8 @@ and `dist/bin/fetch`:
   `cargo-plan9.toml`.
 - `toolchain/go/fetch.sh`: Go's release archive as `go/`, our patches on its
   branch `plan9`.
-- `toolchain/ocaml/fetch.sh`: OCaml's release archive as `ocaml/`, our patches on
-  its branch `plan9`.
+- `toolchain/ocaml/fetch.sh`: OCaml's release archive as `ocaml/` and dune's as
+  `dune/`, our patches on their branch `plan9`.
 - `dist/bin/fetch`: the archives of `distfiles.list` (Mesa, Wayland, SDL3, …)
   into `distfiles/`, checked by sha256.
 
@@ -101,7 +101,7 @@ the first failure, showing the end of its log:
 | `clang-host` | `toolchain/clang`: `./build.sh host`: clang and lld for Linux with every 9space target (from `toolchain/rust`'s llvm-project, which need not be built) | 30–45 min |
 | `clang-A` | `objtype=A ./build.sh sysroot runtimes native`: the tree of A as the sysroot (tree-base's APE, libz for lld), libc++ and compiler-rt, then clang and lld for 9space in `out/A` (`/A/clang` there) | 45–65 min per arch (with a warm ccache 15–20) |
 | `ocaml-host` | `toolchain/ocaml`: `./build.sh host`: the host OCaml (ocamlopt, ocamlc for Linux, to bootstrap the cross and native compilers) | 2–4 min |
-| `ocaml-A` | `objtype=A scripts/build.sh cross native && scripts/install.sh`: the cross compiler for A and ocamlopt/ocamlc on 9space, then `out/A` (`/A/ocaml` there); needs gcc's cross compiler for A | 3–6 min per arch |
+| `ocaml-A` | `objtype=A scripts/build.sh cross native dune && scripts/install.sh`: the cross compiler for A, ocamlopt/ocamlc and dune on 9space (dune's bootstrap compiles all of dune with the cross compiler under the host toplevel), then `out/A` (`/A/ocaml` there); needs gcc's cross compiler for A | 3–7 min per arch |
 
 The times are those of the development machine; a smaller one (a laptop) takes
 several times as long. A is amd64, 386, arm64, riscv64; T is the Rust target (`x86_64-unknown-plan9`,
@@ -432,7 +432,7 @@ Through 9front-mcp (an agent's way, `tree/sys/src/build/host/guest/mcp.py` with
 `MCPURL` and `MCPTOKEN` of the machine) the same line runs detached, as the
 copy takes longer than an MCP call may: `{rfork sF; ... >/tmp/up.log >[2=1]}
 </dev/null >/dev/null >[2=1] &`, then read `/tmp/up.log` until it ends with
-`apply: done`. The update replaces `/amd64/{rust,go,gnu}` under the running
+`apply: done`. The update replaces `/amd64/{rust,go,clang,ocaml,gnu}` under the running
 MCP server: gcc and rustc are back in its namespace after the reboot. Stop
 the HTTP server afterwards.
 

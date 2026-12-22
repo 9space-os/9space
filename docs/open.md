@@ -598,10 +598,14 @@ drops since that day (MEMORY).
   imports the package): a matter for x/sys upstream. `syscall.Exec` fixed
   2026-12-02 (go 963e0602: m0 execs, the other procs exit first).
 - OCaml (toolchain/ocaml, 2026-12-21): the cross compiler for amd64 works
-  (tests/run.sh 18/18); ocamlopt and ocamlc are native on 9space and baked to
+  (tests/run.sh 20/20); ocamlopt and ocamlc are native on 9space and baked to
   /$objtype/ocaml/lib/ocaml (tests/bake.sh in a guest, against the install
   tree), staged to /$objtype/ocaml (boot/ocamlproto), built by build-toolchains
-  -only ocaml and on the CDs (mkcd -dev ocaml, build-all -iso). Open: dune and
+  -only ocaml, on the CDs and in the update archives (mkcd -dev ocaml,
+  build-all -iso, mkupdate -dev ocaml). dune 3.25.0 is native too
+  (2026-12-22): bootstrapped under the host toplevel with the cross compiler,
+  eight plan9 patches (platform detection, completion without sigwait),
+  `dune build` and its hello.exe verified in a guest. Open:
   opam native (sandbox off, a repository overlay for 9space's patches); arm64
   and riscv64 (steps there, not yet built; the cross gccs for
   386/arm64/riscv64 still lack plan9.h's `-u main`: rebuild them).
