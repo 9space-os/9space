@@ -177,10 +177,12 @@ cd ../..
 it and bakes `standard_library_default=/$objtype/ocaml/lib/ocaml`, so the
 compiler finds its standard library on 9front with no `-I`; it also links the
 tools dune requires next to ocamlc (ocaml, the native REPL, ocamldep, ocamlmklib,
-ocamlobjinfo). `dune` runs dune's bootstrap under the host toplevel and compiles
-all of dune with the cross compiler. No 386 port
+ocamlobjinfo, ocamllex). `cross` builds ocamlyacc too (yacc's C program, a
+9space ELF); `install.sh` puts both generators next to ocamlc, so dune builds
+`.mll` and `.mly` files. `dune` runs dune's bootstrap under the host toplevel
+and compiles all of dune with the cross compiler. No 386 port
 (bytecode only); arm64 and riscv64 have their configure targets. Its tests (in a
-guest): `tests/run.sh`, `tests/native.sh`, `tests/bake.sh`
+guest): `tests/run.sh`, `tests/native.sh`, `tests/bake.sh`, `tests/gens.sh`
 (`toolchain/ocaml/NOTES.md`).
 
 ## 5. The tree of a profile

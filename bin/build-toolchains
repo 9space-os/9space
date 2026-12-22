@@ -32,8 +32,9 @@
 #                  from dl/'s release archive unchanged; the cross compiler needs one of
 #                  the same version)
 #   ocaml-A        scripts/build.sh cross native dune, scripts/install.sh (objtype=A): the cross
-#                  compiler Linux -> A (linked by gcc's cross gcc against the tree's APE),
-#                  then ocamlopt, ocamlc and dune as 9space programs and out/A (/A/ocaml there)
+#                  compiler Linux -> A (linked by gcc's cross gcc against the tree's APE), then
+#                  ocamlopt, ocamlc, ocamllex and dune as 9space programs, ocamlyacc from the
+#                  cross stage, and out/A (/A/ocaml there)
 #
 # Then: dist/bin/build-profile PROFILE (the tree for one profile), dist/bin/mkcd.
 #

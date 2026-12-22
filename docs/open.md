@@ -605,7 +605,10 @@ drops since that day (MEMORY).
   build-all -iso, mkupdate -dev ocaml). dune 3.25.0 is native too
   (2026-12-22): bootstrapped under the host toplevel with the cross compiler,
   eight plan9 patches (platform detection, completion without sigwait),
-  `dune build` and its hello.exe verified in a guest. Open:
+  `dune build` and its hello.exe verified in a guest. ocamllex and ocamlyacc
+  are native too (2026-12-22): ocamllex built by build.sh native (lex's modules
+  against the standard library), ocamlyacc the cross stage's; dune finds them
+  on PATH and builds .mll/.mly files (tests/gens.sh in a guest). Open:
   opam native (sandbox off, a repository overlay for 9space's patches); arm64
   and riscv64 (steps there, not yet built; the cross gccs for
   386/arm64/riscv64 still lack plan9.h's `-u main`: rebuild them).

@@ -187,7 +187,7 @@ built and verified; arm64 and riscv64 have their configure targets but are not
 built yet, and there is no 386 port (bytecode only). `scripts/install.sh` makes
 the tree that goes to `/$objtype/ocaml` (`out/$objtype/$objtype/ocaml`:
 bin/ocamlopt, ocamlc, ocamlrun, dune, the tools dune requires next to ocamlc
-(ocaml, ocamldep, ocamlmklib, ocamlobjinfo), lib/ocaml),
+(ocaml, ocamldep, ocamlmklib, ocamlobjinfo, ocamllex, ocamlyacc), lib/ocaml),
 `build-toolchains -only ocaml` builds it, and `mkcd -dev ocaml` or `-dev all`
 puts it on the CD, `mkupdate -dev ocaml` into an update archive. Its programs are static ELF
 over APE, linked by toolchain/gcc's cross gcc:
@@ -222,6 +222,13 @@ ocamlobjinfo, all built by `build.sh native`). Verified in a guest:
 lives on the branch `plan9` of its source repository, exported as the eight
 patches in `toolchain/ocaml/patches/dune/` (platform detection, process
 completion without `sigwait`, which APE stubs to ENOSYS).
+
+ocamllex and ocamlyacc run on 9space too: ocamllex is built by
+`build.sh native` (lex's modules, linked against the standard library),
+ocamlyacc is the cross stage's C program, a 9space ELF. dune finds them on
+PATH, so it builds `.mll` and `.mly` files. `objtype=amd64 tests/gens.sh`
+verifies both in a guest: ocamllex turns a `.mll` into a lexer, ocamlyacc a
+`.mly` into a parser, and the chain compiles, links and runs.
 
 Bytecode without C libraries runs with the target's `ocamlrun`
 (`build/amd64/cross/bin/ocamlrun`, a 9space program); with them (unix, str,
