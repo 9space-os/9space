@@ -7,7 +7,7 @@ expat-2.11.0.tar.gz.asc	4af5fc1c08e7603b51d9d4a076f0dbfc53c13fdfc68eb9f000564ec0
 fcft-3.3.3.tar.gz	b0c0f4a599f43723736c8565b8b84337c4195077f07f1bb8bb3252bb13a2306a	https://codeberg.org/dnkl/fcft/archive/3.3.3.tar.gz
 fontconfig-2.18.4.tar.xz	95013637eff5f81d4871dd16cd098c273264c16d0f9f0b27cc43b81b2794bee3	https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.4/fontconfig-2.18.4.tar.xz
 fontconfig-2.18.4.tar.xz.sha256sum	0fa1dd5df5437031fc7d8cb9cc222c6567aaa4c393d4343a27159da93b384af1	https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.4/fontconfig-2.18.4.tar.xz.sha256sum
-foot-1.28.0.tar.gz	4296be402b5684d049534598e69db92b918f92beac9dab76b585207045f0b037	https://codeberg.org/dnkl/foot/archive/1.28.0.tar.gz
+foot-1.29.0.tar.gz	52020beae63a66e747d8712e07d5dbf36c2133b04b7153dc53e1366f085a4e38	https://codeberg.org/dnkl/foot/archive/1.29.0.tar.gz
 freetype-2.15.0.tar.xz	93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5	https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz
 freetype-2.15.0.tar.xz.sig	6664ef375e30abffaf16d124d878ae2d4903d7af260692da7e975442eeca3462	https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz.sig
 glfw-3.5.1.zip	ea79bc5feffc254c87291980c2d0bce9acebb68c4983b79f961dcd2cb8a611a0	https://github.com/glfw/glfw/releases/download/3.5.1/glfw-3.5.1.zip
