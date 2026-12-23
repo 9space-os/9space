@@ -236,6 +236,18 @@ PATH, so it builds `.mll` and `.mly` files. `objtype=amd64 tests/gens.sh`
 verifies both in a guest: ocamllex turns a `.mll` into a lexer, ocamlyacc a
 `.mly` into a parser, and the chain compiles, links and runs.
 
+opam 2.6.1 is built in a guest (`objtype=amd64 scripts/build.sh opam`, 13 min; not
+part of `build-toolchains`); `scripts/install.sh` then puts it next to dune. It
+fetches with hget(1), so webfs(4) must run:
+
+```sh
+PATH=/bin HOME=$home opam init --bare
+```
+
+Repositories over HTTP work; local ones need rsync, git ones git, which 9space does
+not have as opam wants them. Plan 9 has no file locks: do not run two opams at once.
+`objtype=amd64 tests/opam.sh` tests it from init to an installed package.
+
 Bytecode without C libraries runs with the target's `ocamlrun`
 (`build/amd64/cross/bin/ocamlrun`, a 9space program); with them (unix, str,
 threads) `-output-complete-exe` puts the runtime and their stubs into one program,

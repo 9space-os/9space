@@ -608,10 +608,13 @@ drops since that day (MEMORY).
   `dune build` and its hello.exe verified in a guest. ocamllex and ocamlyacc
   are native too (2026-12-22): ocamllex built by build.sh native (lex's modules
   against the standard library), ocamlyacc the cross stage's; dune finds them
-  on PATH and builds .mll/.mly files (tests/gens.sh in a guest). Open:
-  opam native (sandbox off, a repository overlay for 9space's patches); arm64
-  and riscv64 (steps there, not yet built; the cross gccs for
-  386/arm64/riscv64 still lack plan9.h's `-u main`: rebuild them).
+  on PATH and builds .mll/.mly files (tests/gens.sh in a guest). opam 2.6.1
+  is native (2026-12-23, build.sh opam in a guest; tests/opam.sh: init from an
+  HTTP repository to an installed package). Open:
+  opam with real packages (make, configure; a repository overlay for 9space's
+  patches, the installed compiler as a system switch); fcntl's and flock's locks
+  are granted without keeping anyone out (two opams at once); arm64 and riscv64
+  (steps there, not yet built).
   `Unix.sigwait` raises: APE keeps no pending signals (real signal masks:
   Kernel, APE above). Upstream candidate: APE's `_getpty` started ptyfs without
   RFNOWAIT (tree af8ef8064).
