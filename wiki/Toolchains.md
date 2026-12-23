@@ -216,12 +216,18 @@ from PATH, so a wrapper dir supplies them — the host's generators and toplevel
 the cross compilers for the target's programs, gcc's cross gcc for dune's C
 stubs and asm. The result is `build/amd64/dune/bin/dune`, and
 `scripts/install.sh` puts it in the install tree next to the tools dune
-requires next to ocamlc (ocaml, the native REPL, ocamldep, ocamlmklib,
+requires next to ocamlc (ocaml, the bytecode REPL, ocamldep, ocamlmklib,
 ocamlobjinfo, all built by `build.sh native`). Verified in a guest:
 `dune build` on a hello project, then its executable runs. dune's plan9 port
-lives on the branch `plan9` of its source repository, exported as the eight
+lives on the branch `plan9` of its source repository, exported as the
 patches in `toolchain/ocaml/patches/dune/` (platform detection, process
-completion without `sigwait`, which APE stubs to ENOSYS).
+completion without `sigwait`, which APE stubs to ENOSYS). Its `(system ...)`
+actions run in APE's POSIX shell, `/bin/ape/sh`.
+
+The REPL (`ocaml`) has the C stubs of unix and str: `ocaml -I +unix unix.cma
+script.ml` and `#load "str.cma"` work. 9space has no dynamic loading, so a
+library with other stubs (threads) is refused: "The external function
+caml_thread_self is not available".
 
 ocamllex and ocamlyacc run on 9space too: ocamllex is built by
 `build.sh native` (lex's modules, linked against the standard library),
