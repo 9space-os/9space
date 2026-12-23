@@ -182,9 +182,9 @@ its tests.
 ## OCaml (cross, native, and on the CD)
 
 OCaml 5.5 (`toolchain/ocaml`) is a cross compiler on Linux for 9space, and
-ocamlopt and ocamlc run on 9space itself (`scripts/build.sh native`). amd64 is
-built and verified; arm64 and riscv64 have their configure targets but are not
-built yet, and there is no 386 port (bytecode only). `scripts/install.sh` makes
+ocamlopt and ocamlc run on 9space itself (`scripts/build.sh native`). It
+is there for amd64, arm64 and riscv64; there is no 386 port (OCaml 5 has no native
+code for 32-bit processors). `scripts/install.sh` makes
 the tree that goes to `/$objtype/ocaml` (`out/$objtype/$objtype/ocaml`:
 bin/ocamlopt, ocamlc, ocamlrun, dune, the tools dune requires next to ocamlc
 (ocaml, ocamldep, ocamlmklib, ocamlobjinfo, ocamllex, ocamlyacc), lib/ocaml),
@@ -203,9 +203,11 @@ build/amd64/cross/bin/ocamlc -output-complete-exe -I +unix unix.cma -o prog.byte
 
 ocamlopt and ocamlc on 9space (native): `objtype=amd64 scripts/build.sh native`
 builds `build/amd64/native/bin/ocamlopt` and `ocamlc`, 9space programs; with
-toolchain/gcc's native gcc on the PATH (`bind -a /amd64/gnu/bin /bin`) they
+toolchain/gcc's native gcc on the PATH (`bind -b /amd64/gnu/bin /bin`) they
 compile, link and run on 9front — the standard-library path is baked in
 (`standard_library_default=/$objtype/ocaml/lib/ocaml`), so no `-I` is needed.
+Bind before `/bin` (`-b`): OCaml makes its libraries with `ar`, and 9front's own writes
+archives GNU ld cannot use.
 `objtype=amd64 tests/bake.sh` runs that in a guest against the install tree;
 `tests/native.sh` runs the build tree with `-nostdlib -I`.
 
@@ -236,8 +238,8 @@ PATH, so it builds `.mll` and `.mly` files. `objtype=amd64 tests/gens.sh`
 verifies both in a guest: ocamllex turns a `.mll` into a lexer, ocamlyacc a
 `.mly` into a parser, and the chain compiles, links and runs.
 
-opam 2.6.1 is built in a guest (`objtype=amd64 scripts/build.sh opam`, 13 min; not
-part of `build-toolchains`); `scripts/install.sh` then puts it next to dune. It
+opam 2.6.1 is cross-compiled with dune (`objtype=amd64 scripts/build.sh opam`);
+`scripts/install.sh` puts it next to dune. It
 fetches with hget(1), so webfs(4) must run:
 
 ```sh

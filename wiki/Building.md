@@ -101,7 +101,7 @@ the first failure, showing the end of its log:
 | `clang-host` | `toolchain/clang`: `./build.sh host`: clang and lld for Linux with every 9space target (from `toolchain/rust`'s llvm-project, which need not be built) | 30–45 min |
 | `clang-A` | `objtype=A ./build.sh sysroot runtimes native`: the tree of A as the sysroot (tree-base's APE, libz for lld), libc++ and compiler-rt, then clang and lld for 9space in `out/A` (`/A/clang` there) | 45–65 min per arch (with a warm ccache 15–20) |
 | `ocaml-host` | `toolchain/ocaml`: `./build.sh host`: the host OCaml (ocamlopt, ocamlc for Linux, to bootstrap the cross and native compilers) | 2–4 min |
-| `ocaml-A` | `objtype=A scripts/build.sh cross native dune && scripts/install.sh`: the cross compiler for A, ocamlopt/ocamlc and dune on 9space (dune's bootstrap compiles all of dune with the cross compiler under the host toplevel), then `out/A` (`/A/ocaml` there); needs gcc's cross compiler for A | 3–7 min per arch |
+| `ocaml-A` | `objtype=A scripts/build.sh cross native dune opam && scripts/install.sh`: the cross compiler for A, ocamlopt/ocamlc, dune (its bootstrap compiles all of dune with the cross compiler under the host toplevel) and opam (cross-compiled with a dune for Linux) on 9space, then `out/A` (`/A/ocaml` there); needs gcc's cross compiler for A | 3–7 min per arch |
 
 The times are those of the development machine; a smaller one (a laptop) takes
 several times as long. A is amd64, 386, arm64, riscv64; T is the Rust target (`x86_64-unknown-plan9`,

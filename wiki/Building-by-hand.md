@@ -169,7 +169,7 @@ scripts/build.sh host                                # the host OCaml (ocamlopt,
 objtype=amd64 scripts/build.sh cross                 # the cross compiler for 9space -> build/amd64/cross
 objtype=amd64 scripts/build.sh native                # ocamlopt, ocamlc and the tools dune needs on 9space -> build/amd64/native
 objtype=amd64 scripts/build.sh dune                  # dune itself, bootstrapped under the host toplevel -> build/amd64/dune
-objtype=amd64 scripts/build.sh opam                  # opam, built in a guest (13 min) -> build/amd64/opam; optional
+objtype=amd64 scripts/build.sh opam                  # opam, by a dune for Linux it builds first -> build/amd64/opam; optional
 objtype=amd64 scripts/install.sh                     # out/amd64: /amd64/ocaml on 9space
 cd ../..
 ```
@@ -181,10 +181,11 @@ tools dune requires next to ocamlc (ocaml, the bytecode REPL, ocamldep, ocamlmkl
 ocamlobjinfo, ocamllex). `cross` builds ocamlyacc too (yacc's C program, a
 9space ELF); `install.sh` puts both generators next to ocamlc, so dune builds
 `.mll` and `.mly` files. `dune` runs dune's bootstrap under the host toplevel
-and compiles all of dune with the cross compiler. No 386 port
-(bytecode only); arm64 and riscv64 have their configure targets. Its tests (in a
+and compiles all of dune with the cross compiler; `opam` cross-compiles opam with
+dune. `objtype` is amd64, arm64 or riscv64; there is no 386 port (OCaml 5 has no
+native code for 32 bits). Its tests (in a
 guest): `tests/run.sh`, `tests/native.sh`, `tests/bake.sh`, `tests/gens.sh`,
-`tests/opam.sh`
+`tests/opam.sh`, `tests/menhir.sh` (a dune build on 9space)
 (`toolchain/ocaml/NOTES.md`).
 
 ## 5. The tree of a profile

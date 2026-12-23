@@ -597,8 +597,8 @@ drops since that day (MEMORY).
   `x/sys/plan9` has the old `Await` but no part of cmd calls it (only x/term
   imports the package): a matter for x/sys upstream. `syscall.Exec` fixed
   2026-12-02 (go 963e0602: m0 execs, the other procs exit first).
-- OCaml (toolchain/ocaml, 2026-12-21): the cross compiler for amd64 works
-  (tests/run.sh 20/20); ocamlopt and ocamlc are native on 9space and baked to
+- OCaml (toolchain/ocaml, 2026-12-21; amd64, arm64 and riscv64
+  2026-12-23, no 386): the cross compiler works (tests/run.sh); ocamlopt and ocamlc are native on 9space and baked to
   /$objtype/ocaml/lib/ocaml (tests/bake.sh in a guest, against the install
   tree), staged to /$objtype/ocaml (boot/ocamlproto), built by build-toolchains
   -only ocaml, on the CDs and in the update archives (mkcd -dev ocaml,
@@ -609,12 +609,12 @@ drops since that day (MEMORY).
   are native too (2026-12-22): ocamllex built by build.sh native (lex's modules
   against the standard library), ocamlyacc the cross stage's; dune finds them
   on PATH and builds .mll/.mly files (tests/gens.sh in a guest). opam 2.6.1
-  is native (2026-12-23, build.sh opam in a guest; tests/opam.sh: init from an
+  is there too (2026-12-23, cross-compiled by build.sh opam; tests/opam.sh: init from an
   HTTP repository to an installed package). Open:
   opam with real packages (make, configure; a repository overlay for 9space's
   patches, the installed compiler as a system switch); fcntl's and flock's locks
-  are granted without keeping anyone out (two opams at once); arm64 and riscv64
-  (steps there, not yet built).
+  are granted without keeping anyone out (two opams at once). Upstream candidate:
+  riscv64's jump tables with compressed instructions (asmcomp/riscv/emit.mlp).
   `Unix.sigwait` raises: APE keeps no pending signals (real signal masks:
   Kernel, APE above). Upstream candidate: APE's `_getpty` started ptyfs without
   RFNOWAIT (tree af8ef8064).

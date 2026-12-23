@@ -31,9 +31,9 @@
 #   ocaml-host     toolchain/ocaml: scripts/build.sh host (OCaml for the build machine,
 #                  from dl/'s release archive unchanged; the cross compiler needs one of
 #                  the same version)
-#   ocaml-A        scripts/build.sh cross native dune, scripts/install.sh (objtype=A): the cross
+#   ocaml-A        scripts/build.sh cross native dune opam, scripts/install.sh (objtype=A): the cross
 #                  compiler Linux -> A (linked by gcc's cross gcc against the tree's APE), then
-#                  ocamlopt, ocamlc, ocamllex and dune as 9space programs, ocamlyacc from the
+#                  ocamlopt, ocamlc, ocamllex, dune and opam as 9space programs, ocamlyacc from the
 #                  cross stage, and out/A (/A/ocaml there)
 #
 # Then: dist/bin/build-profile PROFILE (the tree for one profile), dist/bin/mkcd.
@@ -86,11 +86,11 @@ for a in "${arches[@]}"; do [ $a = riscv64 ] || rarches+=("$a"); done
 if want rust && [ ${#rarches[@]} -lt ${#arches[@]} ]; then
 	echo "build-toolchains: no rustc for riscv64 yet (no LLVM for it): only its stage-1 std is built"
 fi
-# OCaml's arches: 386 would be bytecode only (no port yet, scripts/build.sh): its steps are left out
+# OCaml's arches: 386 would be bytecode only (no port, scripts/build.sh): its steps are left out
 ocamlarches=()
 for a in "${arches[@]}"; do [ $a = 386 ] || ocamlarches+=("$a"); done
 if want ocaml && [ ${#ocamlarches[@]} -lt ${#arches[@]} ]; then
-	echo "build-toolchains: no OCaml port for 386 yet (bytecode only): its steps are left out"
+	echo "build-toolchains: no OCaml port for 386 (it would be bytecode only): its steps are left out"
 fi
 # -from: one of the steps of this run (an unknown name would skip them all)
 # the steps' old names: tree-first is tree-base now, tree is build-profile's
@@ -211,7 +211,7 @@ want clang && for a in "${arches[@]}"; do
 done
 want ocaml && step ocaml-host bash -c "cd '$OCAML_DIR' && scripts/build.sh host"
 want ocaml && for a in "${ocamlarches[@]}"; do
-	step ocaml-$a env objtype=$a bash -c "cd '$OCAML_DIR' && scripts/build.sh cross native dune && scripts/install.sh"
+	step ocaml-$a env objtype=$a bash -c "cd '$OCAML_DIR' && scripts/build.sh cross native dune opam && scripts/install.sh"
 done
 if [ $dry = 0 ]; then
 	echo "$(date +%H:%M) build-toolchains: done (${only//,/ }; ${arches[*]})"
