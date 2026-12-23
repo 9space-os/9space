@@ -124,7 +124,7 @@ Goal: **1.0** with a frozen public API.
 
 ## Phase 3: platform
 
-arm64 GPU, riscv64 (Rust target, drivers), more drivers; programs beside
+arm64 GPU, riscv64 drivers, more drivers; programs beside
 it as packages (GPL allowed there, not in the tree).
 
 ## The five 1.0 criteria

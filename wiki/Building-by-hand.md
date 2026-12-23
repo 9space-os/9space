@@ -7,7 +7,7 @@ Each script prints its own steps: `dist/bin/build-toolchains -n`,
 `dist/bin/build-profile -n PROFILE`.
 
 Every command starts in `~/Devel/9space` unless it says otherwise. A is the
-architecture (`amd64`, `386`, `arm64`, `riscv64`: of Rust only the stage-1 std); the commands use amd64. The sources and
+architecture (`amd64`, `386`, `arm64`, `riscv64`); the commands use amd64. The sources and
 plan9port come first ([[Building]], section 2).
 
 ## The build tool
@@ -103,8 +103,7 @@ stage whose arguments have not changed since the last run is not configured agai
 
 ## 3. Rust
 
-The stage-1 std is built for every target at once (riscv64 has only that, no rustc yet:
-SpiderMonkey alone, `browser/tests/jsrun`, uses it): `./x` with fewer targets leaves the
+The stage-1 std is built for every target at once: `./x` with fewer targets leaves the
 others out of the stage-1 sysroot.
 
 ```sh
@@ -126,7 +125,7 @@ The stage-1 library comes first: the downloaded stage-0 compiler builds std for
 Linux and the Plan 9 targets (`*-unknown-plan9`). Stage 2 (rustc for 9space) removes the other
 targets' std, so the stage-1 library is built again after it. For each further
 architecture, repeat from `build-llvm.sh` with its `objtype` and target
-(`i686-unknown-plan9`, `aarch64-unknown-plan9`), without rust-analyzer and its
+(`i686-unknown-plan9`, `aarch64-unknown-plan9`, `riscv64gc-unknown-plan9`), without rust-analyzer and its
 proc-macro server (`rust-analyzer-proc-macro-srv`, `build-rust-analyzer.sh`): they
 have only been tried on amd64. The tree's Rust programs need only
 the stage-1 rustc (`rust/build/host/stage1/bin/rustc`) with the cross gcc, not

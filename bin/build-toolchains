@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # build-toolchains [-n] [-only LIST] [-from STEP] [ARCH...]: gcc, Rust, Go, clang and OCaml for
 # 9front, from scratch, in the one order that works (wiki: Building). ARCH: amd64 386
-# arm64 riscv64 (default all four; riscv64 needs riscv64-linux-gnu-gcc, and of Rust it has
-# only the stage-1 std: no LLVM and no rustc for it, its other steps are left out with a note;
-# of OCaml it has no port for 386, its steps are left out with a note). -only: some of them, comma-separated (gcc,rust,go,clang,ocaml);
+# arm64 riscv64 (default all four; riscv64 needs riscv64-linux-gnu-gcc;
+# OCaml has no port for 386, its steps are left out with a note). -only: some of them, comma-separated (gcc,rust,go,clang,ocaml);
 # tree-base runs when gcc, Rust or clang is among them; Rust and OCaml need gcc's cross
 # compilers, so -only rust or ocaml without gcc wants a gcc already built for each ARCH. Needs the sources: dist/bin/repos --sources. Only the
 # toolchains: the tree of an installation profile is dist/bin/build-profile's.
@@ -78,14 +77,6 @@ for a in "${arches[@]}"; do rtarget "$a" >/dev/null; done
 otriple(){ case $1 in amd64) echo x86_64-pc-plan9;; 386) echo i686-pc-plan9;; arm64) echo aarch64-pc-plan9;;
 	riscv64) echo riscv64-unknown-plan9;;
 	*) echo "build-toolchains: no architecture $1 (amd64 386 arm64 riscv64)" >&2; exit 2;; esac; }
-# Rust's arches: riscv64 has a stage-1 std (in rust-stage1's targets below: SpiderMonkey
-# alone, browser/tests/jsrun, is built with it), but no LLVM, rustc or install.sh case
-# for 9front yet (toolchain/rust NOTES): its other Rust steps are left out
-rarches=()
-for a in "${arches[@]}"; do [ $a = riscv64 ] || rarches+=("$a"); done
-if want rust && [ ${#rarches[@]} -lt ${#arches[@]} ]; then
-	echo "build-toolchains: no rustc for riscv64 yet (no LLVM for it): only its stage-1 std is built"
-fi
 # OCaml's arches: 386 would be bytecode only (no port, scripts/build.sh): its steps are left out
 ocamlarches=()
 for a in "${arches[@]}"; do [ $a = 386 ] || ocamlarches+=("$a"); done
@@ -100,11 +91,15 @@ tree) echo "build-toolchains: the tree is not built here any more: dist/bin/buil
 esac
 if [ -n "$from" ]; then
 	steps=
-	{ want gcc || want clang || { want rust && [ ${#rarches[@]} -gt 0 ]; }; } && steps="tree-base"
+	{ want gcc || want clang || want rust; } && steps="tree-base"
 	want gcc && for a in "${arches[@]}"; do steps="$steps gcc-$a"; done
 	if want rust; then
-		[ ${#rarches[@]} -gt 0 ] && steps="$steps rust-stage1"
-		for a in "${rarches[@]}"; do steps="$steps llvm-$a rustc-$a stage1-again-$a cargo-$a install-$a"; done
+		steps="$steps rust-stage1 rust-src"
+		for a in "${arches[@]}"; do
+			steps="$steps llvm-$a rustc-$a stage1-again-$a cargo-$a"
+			[ $a = amd64 ] && steps="$steps ra-$a"
+			steps="$steps install-$a"
+		done
 	fi
 	want go && for a in "${arches[@]}"; do steps="$steps go-$a"; done
 	want clang && steps="$steps clang-host"
@@ -169,7 +164,7 @@ treebase(){
 }
 # Rust without gcc in this run: gcc's cross compilers built before (GCC_DIR/build)
 if want rust && ! want gcc; then
-	for a in "${rarches[@]}"; do
+	for a in "${arches[@]}"; do
 		[ -d "$GCC_DIR/out/$a" ] || { echo "build-toolchains: -only rust needs gcc for $a ($GCC_DIR/out/$a): add gcc" >&2; exit 2; }
 	done
 fi
@@ -181,14 +176,14 @@ if want ocaml && ! want gcc; then
 			{ echo "build-toolchains: -only ocaml needs gcc for $a ($GCC_DIR/build/$a/cross): add gcc" >&2; exit 2; }
 	done
 fi
-{ want gcc || want clang || { want rust && [ ${#rarches[@]} -gt 0 ]; }; } && step tree-base treebase
+{ want gcc || want clang || want rust; } && step tree-base treebase
 want gcc && for a in "${arches[@]}"; do
 	step gcc-$a env objtype=$a bash -c "cd '$GCC_DIR' && ./build.sh cross hostlibs native"
 done
-if want rust && [ ${#rarches[@]} -gt 0 ]; then
+if want rust; then
 step rust-stage1 bash -c "cd '$RUST_DIR/rust' && ./x build --stage 1 library --target $all"
 step rust-src bash -c "cd '$RUST_DIR/rust' && ./x dist rust-src"
-for a in "${rarches[@]}"; do
+for a in "${arches[@]}"; do
 	t=$(rtarget "$a")
 	ra=
 	[ $a = amd64 ] && ra=rust-analyzer-proc-macro-srv

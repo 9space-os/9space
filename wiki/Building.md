@@ -105,9 +105,8 @@ the first failure, showing the end of its log:
 
 The times are those of the development machine; a smaller one (a laptop) takes
 several times as long. A is amd64, 386, arm64, riscv64; T is the Rust target (`x86_64-unknown-plan9`,
-`i686-unknown-plan9`, `aarch64-unknown-plan9`). riscv64 has gcc, Go and clang, and of Rust only the
-stage-1 std (`riscv64gc-unknown-plan9`, in `rust-stage1`): no LLVM and no rustc for it yet, its
-`llvm`, `rustc`, `stage1-again`, `cargo` and `install` steps are left out. OCaml
+`i686-unknown-plan9`, `aarch64-unknown-plan9`, `riscv64gc-unknown-plan9`). riscv64's gcc needs
+`riscv64-linux-gnu-gcc`, see [[Host-requirements]]. OCaml
 has amd64, arm64 and riscv64 (no 386: bytecode only), built with gcc's cross
 compilers. `dist/bin/build-toolchains -n` prints the steps with their full
 commands. The steps one by one, by hand: [[Building by hand|Building-by-hand]].
@@ -482,17 +481,6 @@ file not yet in git would be lost too. It does not start while a build runs.
 
 ## Not in `build-toolchains`
 
-- **Rust for riscv64**: `build-toolchains riscv64` makes its gcc, Go and
-  clang (tree-base, `gcc-riscv64`, `go-riscv64`, `clang-host`, `clang-riscv64`;
-  gcc needs `riscv64-linux-gnu-gcc`, see [[Host-requirements]]), but no Rust:
-  there is a stage-1 std for `riscv64gc-unknown-plan9`, but no LLVM, rustc or
-  `install.sh` case for 9space on riscv64 yet, so its Rust steps are left out
-  with a note. riscv64 is not among the default architectures: name it.
-
-  ```sh
-  dist/bin/build-toolchains riscv64      # gcc ~30 min, Go, clang
-  dist/bin/build-all riscv64
-  ```
 - **Self-hosting**: the tree built inside 9space with the native gcc,
   `tree/sys/src/build/host/guest/build-self.sh`.
 - **Real hardware** (VFIO GPU tests): `tree/sys/src/build/host/tests/README.md`.

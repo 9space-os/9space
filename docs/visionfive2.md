@@ -35,7 +35,7 @@ and the whole card (here 256 GB) becomes the root. On the host:
 
 1. Build riscv64 and its native toolchains from the tree (`TREE`, branch
    `main`, which carries the port): `dist/bin/build-toolchains riscv64` (the
-   tree's base, gcc, Go and clang for riscv64; Rust has no riscv64 yet), then
+   tree's base, gcc, Rust, Go and clang for riscv64), then
    the whole tree, `CC=gcc ARCH=riscv64 sys/src/cmd/build/build.exe -D` in
    `TREE`. After a change to APE (a newer `riscv64/lib.gcc/ape/libap.a`)
    the native toolchains are linked again: `objtype=riscv64 ./build.sh
@@ -45,7 +45,7 @@ and the whole card (here 256 GB) becomes the root. On the host:
    refuses a toolchain older than libap.a or APE's headers. The board's kernels (`9vf`, its plan9.ini kernels) come from
    `TREE` as well; branch `riscv` (`tree-riscv`) holds only what is not
    merged yet, so a kernel with such a fix is built there the same way.
-2. Stage the distribution: `objtype=riscv64 DEV=gcc,go,clang MCP=1
+2. Stage the distribution: `objtype=riscv64 DEV=gcc,rust,go,clang MCP=1
    sys/src/build/host/guest/stage-dist.sh $CACHE/hw/vf2dist` in `TREE`, and
    serve it: `$CLI_DIR/ufs -root=$CACHE/hw/vf2dist -addr=:5661`.
 3. The network root for the installer: `objtype=riscv64
