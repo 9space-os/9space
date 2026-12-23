@@ -63,7 +63,7 @@
 		},
 		"rust": {
 			"branch": "main",
-			"commit": "eebfc46f63c0d9d3e13959dc28a9856a826c8a75",
+			"commit": "b41f9d4b3fce7895ec25bbd752195bb5182429e8",
 			"path": "RUST_DIR"
 		},
 		"rust/libc": {
@@ -73,7 +73,7 @@
 		},
 		"rust/rust": {
 			"branch": "plan9",
-			"commit": "68172ebfc2c0af719d1d187524d1ee70ad5ec53f",
+			"commit": "55daf512f10bd864331ff0bd60297e8d9d81c098",
 			"path": "RUST_DIR/rust"
 		},
 		"tree": {
