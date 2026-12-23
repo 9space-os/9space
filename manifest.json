@@ -48,12 +48,12 @@
 		},
 		"ocaml": {
 			"branch": "main",
-			"commit": "4cb27daf39ae43cf81ef634f2e53fee3404f35bf",
+			"commit": "fd1b963df566dbe66cf39fe97db65d486c34f92c",
 			"path": "OCAML_DIR"
 		},
 		"ocaml/ocaml": {
 			"branch": "plan9",
-			"commit": "56e49b6b1eb83ea818eec180c32b14ce8de6a4b4",
+			"commit": "19d58a7a375107bb7ea68f7dbda4d409062d0939",
 			"path": "OCAML_DIR/ocaml"
 		},
 		"plan9port": {
@@ -78,7 +78,7 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "53e6b411d5c034b7c65113a862992ef16e4d6e16",
+			"commit": "af51f17cd0a18e29965f18f2f93b2e586d7715a4",
 			"path": "TREE"
 		},
 		"tree-gcc": {
