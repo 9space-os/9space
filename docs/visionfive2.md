@@ -42,7 +42,8 @@ and the whole card (here 256 GB) becomes the root. On the host:
    native` in toolchain/gcc (it relinks what is older than libap.a), and
    after a change to APE's headers clang as well: `objtype=riscv64
    ./build.sh sysroot runtimes native` in toolchain/clang. stage-dist
-   refuses a toolchain older than libap.a or APE's headers. The board's kernels (`9vf`, its plan9.ini kernels) come from
+   refuses a toolchain older than libap.a or compiled over other APE headers
+   (comments do not count; `sys/src/build/lib/apeheaders.py`). The board's kernels (`9vf`, its plan9.ini kernels) come from
    `TREE` as well; branch `riscv` (`tree-riscv`) holds only what is not
    merged yet, so a kernel with such a fix is built there the same way.
 2. Stage the distribution: `objtype=riscv64 DEV=gcc,rust,go,clang MCP=1
