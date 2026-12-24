@@ -530,9 +530,13 @@ drops since that day (MEMORY).
   `dom_exec_command_enabled` (off; on with
   `--enable-experimental-web-platform-features`); with it on, beforeinput
   and input fire but CodeMirror shows nothing (Servo's editing hosts have
-  no selection support yet, its own TODO). Upstream main: unchanged since
-  our nightly (2026-12-08), the pref still off. Not 9space's; waits for
+  no selection support yet, its own TODO). The pref is
+  still off in our nightly of 2026-12-23. Not 9space's; waits for
   Servo, or for work on Servo's editing ourselves.
+- The browser: one load of github.com in 180 waited 114 s for its first
+  answer (2026-12-24, the A/B of the nightly of 2026-12-23; browser/NOTES.md).
+  The network or webfs-rs, not known; webfs-rs sets no limit on the wait for
+  an answer. Watch for it in the next realweb runs.
 
 ## Kernel, APE, the gcc port
 
