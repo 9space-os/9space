@@ -249,7 +249,8 @@ PATH=/bin HOME=$home opam init --bare
 ```
 
 Repositories over HTTP work; local ones need rsync, git ones git, which 9space does
-not have as opam wants them. Plan 9 has no file locks: do not run two opams at once.
+not have as opam wants them. Two opams at once are fine: the second
+waits for the first one's lock.
 `objtype=amd64 tests/opam.sh` tests it from init to an installed package.
 
 Packages whose release needs 9space's patches (dune's, ppx_deriving) come from a

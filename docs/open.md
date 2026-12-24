@@ -617,8 +617,7 @@ drops since that day (MEMORY).
   HTTP repository to an installed package). Real packages from opam.ocaml.org work on
   amd64, arm64 and riscv64 with 9space's overlay (scripts/opam-overlay.sh; 2026-12-24, tests/opam-real.sh:
   ocamlfind, dune, lwt, yojson, ppx_deriving, menhir, cmdliner, ocamlbuild, a program
-  with them; GNU make from toolchain/gcc). Open: the overlay served somewhere public instead of made by hand; fcntl's and flock's locks
-  are granted without keeping anyone out (two opams at once). Upstream candidate:
+  with them; GNU make from toolchain/gcc). Open: the overlay served somewhere public instead of made by hand. Upstream candidate:
   riscv64's jump tables with compressed instructions (asmcomp/riscv/emit.mlp).
   `Unix.sigwait` raises: APE keeps no pending signals (real signal masks:
   Kernel, APE above). Upstream candidate: APE's `_getpty` started ptyfs without
@@ -1159,11 +1158,8 @@ build host); what is missing on more than one machine or blocks one:
   Bluetooth, the IR camera's emitter, tap-and-drag and horizontal
   scrolling.
 - Mesa's shader cache (tree 785c8a0a1, 2026-11-27): its database in
-  `$home/lib/mesa` is locked with flock, which is a stub twice (APE's
-  `ap/gnu/flock.c` grants every lock, Mesa's `plan9compat.c` does nothing):
-  ui programs starting at once (the desktop's) may write it together.
-  Clean: a real flock in APE (an exclusive-use lock file, DMEXCL, per
-  locked file), Mesa's stub gone. Measured on the X1 (2026-11-27, update
+  `$home/lib/mesa` is locked with flock, since 2026-12-24 a real one (the
+  kernel's file locks, dup(3); Mesa's stub is gone). Measured on the X1 (2026-11-27, update
   0dbd9bc, hasvk on Broadwell): Mesa's cache stays empty (its database
   parts 2 KB, no shader written), cxxwidgets takes 16 s the first time and
   10.5 s after; ui alone (UITIME) ~3.9 s, of which the first frame 2.9-3.2 s
