@@ -611,11 +611,9 @@ drops since that day (MEMORY).
   on PATH and builds .mll/.mly files (tests/gens.sh in a guest). opam 2.6.1
   is there too (2026-12-23, cross-compiled by build.sh opam; tests/opam.sh: init from an
   HTTP repository to an installed package). Real packages from opam.ocaml.org work on
-  amd64 and riscv64 with 9space's overlay (scripts/opam-overlay.sh; 2026-12-24, tests/opam-real.sh:
+  amd64, arm64 and riscv64 with 9space's overlay (scripts/opam-overlay.sh; 2026-12-24, tests/opam-real.sh:
   ocamlfind, dune, lwt, yojson, ppx_deriving, menhir, cmdliner, ocamlbuild, a program
-  with them; GNU make from toolchain/gcc). Open: on arm64 dune's
-  bootstrap fails, gcc and ocamlopt fault with wrong values (6 processors; likely the
-  kernel's spllo, a fix is being tested; toolchain/ocaml/NOTES.md Part 9); the overlay served somewhere public instead of made by hand; fcntl's and flock's locks
+  with them; GNU make from toolchain/gcc). Open: the overlay served somewhere public instead of made by hand; fcntl's and flock's locks
   are granted without keeping anyone out (two opams at once). Upstream candidate:
   riscv64's jump tables with compressed instructions (asmcomp/riscv/emit.mlp).
   `Unix.sigwait` raises: APE keeps no pending signals (real signal masks:
