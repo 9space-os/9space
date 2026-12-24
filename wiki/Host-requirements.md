@@ -40,7 +40,7 @@ fontconfig freetype2` on Arch); the build of 9space uses none of those.
 
 | Tool | For | Tested |
 |---|---|---|
-| (as "Always") | gcc and binutils for 9space (`toolchain/gcc`); GMP, MPFR, MPC come with `fetch.sh` | |
+| (as "Always") | gcc, binutils and GNU make for 9space (`toolchain/gcc`); GMP, MPFR, MPC come with `fetch.sh` | |
 | cargo (rustup or the distribution's) | the tree's Rust programs with the stage-1 rustc (`sys/src/build/step/cargo.sh`), cargo for 9space | 1.99 |
 | cmake, ninja | LLVM for 9space (`toolchain/rust/scripts/build-llvm.sh`) | |
 | network | Rust's bootstrap downloads its stage-0 compiler and LLVM; cargo the crates | |

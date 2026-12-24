@@ -610,14 +610,20 @@ drops since that day (MEMORY).
   against the standard library), ocamlyacc the cross stage's; dune finds them
   on PATH and builds .mll/.mly files (tests/gens.sh in a guest). opam 2.6.1
   is there too (2026-12-23, cross-compiled by build.sh opam; tests/opam.sh: init from an
-  HTTP repository to an installed package). Open:
-  opam with real packages (make, configure; a repository overlay for 9space's
-  patches, the installed compiler as a system switch); fcntl's and flock's locks
+  HTTP repository to an installed package). Real packages from opam.ocaml.org work on
+  amd64 and riscv64 with 9space's overlay (scripts/opam-overlay.sh; 2026-12-24, tests/opam-real.sh:
+  ocamlfind, dune, lwt, yojson, ppx_deriving, menhir, cmdliner, ocamlbuild, a program
+  with them; GNU make from toolchain/gcc). Open: on arm64 dune's
+  bootstrap fails, gcc and ocamlopt fault with wrong values (6 processors; likely the
+  kernel's spllo, a fix is being tested; toolchain/ocaml/NOTES.md Part 9); the overlay served somewhere public instead of made by hand; fcntl's and flock's locks
   are granted without keeping anyone out (two opams at once). Upstream candidate:
   riscv64's jump tables with compressed instructions (asmcomp/riscv/emit.mlp).
   `Unix.sigwait` raises: APE keeps no pending signals (real signal masks:
   Kernel, APE above). Upstream candidate: APE's `_getpty` started ptyfs without
   RFNOWAIT (tree af8ef8064).
+- riscv64: the kernel faults at boot with 6 GB (qemu virt, 2026-12-24): l.S maps 4 GB from
+  PHYSDRAM, the firmware puts the device tree at the end of memory, bootargsinit reads
+  it before meminit maps the rest. 2 to 4 GB boot.
 - riscv64: no ISO yet. Done 2026-11-30: the tree builds itself (QEMU
   virt, build-self.sh: all programs and the four kernels, 838 files; 6229
   objects as on Linux, 103 differ in the known classes); long double math

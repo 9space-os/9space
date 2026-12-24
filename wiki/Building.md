@@ -12,7 +12,7 @@ mostly gcc, Rust and clang. Later builds are incremental and take minutes.
 |---|---|---|
 | plan9port | `tools/plan9port` | rc, yacc and the generators the tree's build runs on Linux |
 | tree | `tree` | 9space's tree (9front's, with the GPU stack and the desktop); `sys/src/cmd/build` (build.exe) builds it |
-| gcc | `toolchain/gcc` | gcc 16 and binutils for 9space: the cross compiler (Linux → 9space) and gcc on 9space |
+| gcc | `toolchain/gcc` | gcc 16, binutils and GNU make for 9space: the cross compiler (Linux → 9space) and gcc on 9space |
 | Rust | `toolchain/rust` | rustc, cargo and std for 9space (from Rust's nightly source archive) |
 | Go | `toolchain/go` | Go for 9space (from Go's release archive) |
 | clang | `toolchain/clang` | clang and lld for 9space, cross and native, with libc++ (from Rust's llvm-project: `toolchain/rust` has its sources) |
@@ -51,7 +51,7 @@ of 9space-os (`dist`'s too) that push URL and leaves fetching as it is (a push U
 already set stays). `--sources` then runs each toolchain's `./fetch.sh`
 and `dist/bin/fetch`:
 
-- `toolchain/gcc/fetch.sh`: gcc, binutils, gmp, mpfr, mpc (GNU's signatures,
+- `toolchain/gcc/fetch.sh`: gcc, binutils, GNU make, gmp, mpfr, mpc (GNU's signatures,
   `sha256.txt`) into `src/`, our patches applied.
 - `toolchain/rust/fetch.sh`: Rust's nightly source archive and libc's crate
   (signatures, `sha256.txt`) as the repositories `rust/` (its git data in

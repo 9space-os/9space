@@ -92,7 +92,7 @@ with a warning. The tree of the profile builds `prep` again later, with gcc's.
 cd toolchain/gcc
 objtype=amd64 ./build.sh cross       # binutils, gcc (C, C++) on Linux for 9space, libgcc, libstdc++ -> build/amd64/cross
 objtype=amd64 ./build.sh hostlibs    # gmp, mpfr, mpc for 9space                                   -> build/amd64/hostlibs
-objtype=amd64 ./build.sh native      # binutils and gcc that run on 9space                         -> out/amd64
+objtype=amd64 ./build.sh native      # binutils, gcc and GNU make that run on 9space              -> out/amd64
 cd ../..
 ```
 

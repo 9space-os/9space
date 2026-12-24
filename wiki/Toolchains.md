@@ -10,7 +10,7 @@ The CD of the profile `full` (`dist/bin/mkcd full`, see [[Building]]) carries al
 
 | Toolchain | On 9space | Built in |
 |---|---|---|
-| gcc 16, binutils 2.47 | `/amd64/gnu` | `toolchain/gcc/out/amd64` |
+| gcc 16, binutils 2.47, GNU make 4.4.1 | `/amd64/gnu` | `toolchain/gcc/out/amd64` |
 | Rust (rustc, cargo, rustdoc, rustfmt, clippy, rust-analyzer) | `/amd64/rust` | `toolchain/rust/out/amd64` |
 | Go | `/amd64/go` | `toolchain/go/out/amd64` |
 | clang 23, lld (C, C++ with libc++) | `/amd64/clang`; for `objtype=386` and `arm64`: `/386/clang`, `/arm64/clang` with their `lib.gcc` and `plan9.ld` | `toolchain/clang/out/amd64` (`out/386`, `out/arm64`: their runtimes) |
@@ -243,12 +243,34 @@ opam 2.6.1 is cross-compiled with dune (`objtype=amd64 scripts/build.sh opam`);
 fetches with hget(1), so webfs(4) must run:
 
 ```sh
+bind -b /$objtype/gnu/bin /bin
+bind -b /$objtype/ocaml/bin /bin
 PATH=/bin HOME=$home opam init --bare
 ```
 
 Repositories over HTTP work; local ones need rsync, git ones git, which 9space does
 not have as opam wants them. Plan 9 has no file locks: do not run two opams at once.
 `objtype=amd64 tests/opam.sh` tests it from init to an installed package.
+
+Packages whose release needs 9space's patches (dune's, ppx_deriving) come from a
+repository of ours that goes before opam.ocaml.org's. On the build machine
+`toolchain/ocaml/scripts/opam-overlay.sh DIR` makes it; serve DIR over HTTP
+(`python3 -m http.server -d DIR 8000`), then on 9space, with the installed compiler as
+the switch's:
+
+```sh
+PATH=/bin
+HOME=$home
+opam repo add 9space http://HOST:8000 --all-switches --set-default --rank 1
+opam switch create main ocaml-system
+opam install ocamlfind lwt
+```
+
+opam runs the packages' commands in APE's name space (`ape.rc` in `~/.opam/opam-init/hooks`,
+as ape/psh makes it), so that they find `/bin/sh` and POSIX's sed. `make` is GNU make
+from `/$objtype/gnu/bin`, bound above with gcc; many packages need it (cmdliner). A package
+does not build when it needs native dynamic loading or a shared library. dune is the first dependency of most and
+takes a quarter of an hour. `objtype=amd64 tests/opam-real.sh` repeats all this in a guest.
 
 Bytecode without C libraries runs with the target's `ocamlrun`
 (`build/amd64/cross/bin/ocamlrun`, a 9space program); with them (unix, str,
