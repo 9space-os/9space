@@ -18,22 +18,22 @@
 		},
 		"clang": {
 			"branch": "main",
-			"commit": "847bf423db53ed25e4e9ef2884840cc39de73390",
+			"commit": "9767142f06295da266eca912937df594b29730bd",
 			"path": "CLANG_DIR"
 		},
 		"gcc": {
 			"branch": "main",
-			"commit": "7e5416d40c0a5b092b305c77d1c7d57686253ff9",
+			"commit": "71b148532b12bec7b59381be7bb3abb99761449e",
 			"path": "GCC_DIR"
 		},
 		"go": {
 			"branch": "main",
-			"commit": "a58a5d86eef19a600a796a9493b5afd1d34c8960",
+			"commit": "90e4f4537951547f680a4b72b5132fb2693c2a39",
 			"path": "GO_DIR"
 		},
 		"go/go": {
 			"branch": "plan9",
-			"commit": "a7b37642b382011a3e4f254ed1c752faecc1b751",
+			"commit": "bd22fd4e3719b342e3177db8cfdaaeda882f9703",
 			"path": "GO_DIR/go"
 		},
 		"keen": {
@@ -48,12 +48,12 @@
 		},
 		"ocaml": {
 			"branch": "main",
-			"commit": "fd1b963df566dbe66cf39fe97db65d486c34f92c",
+			"commit": "bb89a561274fc8f16929f658c444390bea6e7d9e",
 			"path": "OCAML_DIR"
 		},
 		"ocaml/ocaml": {
 			"branch": "plan9",
-			"commit": "19d58a7a375107bb7ea68f7dbda4d409062d0939",
+			"commit": "bbe661dc7dc9df4ea31f87c4aed6c632355dcf8f",
 			"path": "OCAML_DIR/ocaml"
 		},
 		"plan9port": {
@@ -78,7 +78,7 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "af51f17cd0a18e29965f18f2f93b2e586d7715a4",
+			"commit": "8e5ff2a0bcd23cc59df4801bc4622a9d5452edcf",
 			"path": "TREE"
 		},
 		"tree-gcc": {
@@ -98,7 +98,7 @@
 		},
 		"tree-upstream": {
 			"branch": "upstream",
-			"commit": "5d5065740b884f7e0684a779d2c71ce4069df0e3",
+			"commit": "148bd8e314b990849c6743d577d7ad02b097fca6",
 			"path": "TREE_UPSTREAM"
 		}
 	}
