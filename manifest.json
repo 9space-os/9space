@@ -48,7 +48,7 @@
 		},
 		"ocaml": {
 			"branch": "main",
-			"commit": "bb89a561274fc8f16929f658c444390bea6e7d9e",
+			"commit": "34f4ea8b1ec20ea28e72d6fa09e468ae8f00c472",
 			"path": "OCAML_DIR"
 		},
 		"ocaml/ocaml": {
@@ -63,7 +63,7 @@
 		},
 		"rust": {
 			"branch": "main",
-			"commit": "b41f9d4b3fce7895ec25bbd752195bb5182429e8",
+			"commit": "c24175bd675c3a9881607cfe8c4db773cc27f64d",
 			"path": "RUST_DIR"
 		},
 		"rust/libc": {
@@ -78,7 +78,7 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "e54b7b23716ba404e6da27e9ec071e395b193161",
+			"commit": "5527f4d1f063b2c9b1c19135c70e20320cad884e",
 			"path": "TREE"
 		},
 		"tree-gcc": {
@@ -98,7 +98,7 @@
 		},
 		"tree-upstream": {
 			"branch": "upstream",
-			"commit": "bf6add080ce123d0a4157af46bd2b2302ed2450e",
+			"commit": "5d16a8e1fe77804db4db187b2eb909cc4076d0ae",
 			"path": "TREE_UPSTREAM"
 		}
 	}
