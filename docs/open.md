@@ -230,11 +230,19 @@ Plan: attic `dist-docs/plans/x1-daily.md`.
   error comes by design, by VFIO too: Linux's drm_writeback.c is GPL, ours
   (replace/) offers no writeback connector (-ENODEV) and amdgpu_dm logs that
   and goes on without one (2026-12-18). The REG_WAIT timeout: not looked at.
-- Linux DRM 7.3.11 (imported 2026-12-25) has not run on hardware yet: neither
-  amdgpu on the RX 7600 (natively or by VFIO) nor i915 on the X1. What it
-  changes there: gfx11 uses one gfx pipe only, the VM's TLB fences are chained,
-  a forced performance level survives a reset (RX 7600); i915's shmem pages are
-  counted per folio.
+- Linux DRM 7.3.11 (imported 2026-12-25): on the RX 7600 by VFIO all 19 suites
+  passed (2026-12-25, tree 4f3cef770, logs `dist/logs/rx7600-7311`): the amd*.rc
+  suites, 120 amdctxtest and 30 radvtest runs side by side (the VM's chained TLB
+  fences), a forced performance level kept over a mode1 reset. Left: natively on
+  the B550, and i915 on the X1 (its shmem pages are counted per folio).
+- amdgpu, seen by those runs, the same with 7.3.9 (not from the import):
+  - ctl `waves` (diagnosis) on an idle card: 2-3 "IH ring buffer overflow" in the
+    log, up to 235 KB of the ring unread; none when it follows a job at once.
+    Perhaps the registers read while GFXOFF has the engine off (`cg` checks for
+    that, `waves` does not); not verified.
+  - four processors, contexts and RADV in parallel: the longest run of the
+    interrupt handler is ~101 ms (else 1-5 ms); no fence fallback, no
+    overflow. Cause not looked at.
 - The B550 stick (`9space-full-b550`) has no `/tests/amdctxtest`.
 
 - Write-combining for system RAM pages (2026-11-26, the user: later, on the
