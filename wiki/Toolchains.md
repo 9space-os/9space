@@ -59,10 +59,14 @@ Things to know:
 - gcc's APE adds C99 and POSIX.1-2008 to 9front's: `<math.h>` with float and
   long double, `<fenv.h>`, `<complex.h>`, C99 printf/scanf, `<wchar.h>` (32-bit
   `wchar_t`, UTF-8), `clock_gettime`, `nanosleep`, `<pthread.h>` (a thread is a
-  proc), `poll`, `mmap`.
+  proc), `poll`, `mmap`, signal masks with pending signals (`sigwait`, `pthread_sigmask`),
+  sockets passed between processes (`SCM_RIGHTS`), `openpty`, `strptime`, `nl_langinfo`.
 - A program starts as on other POSIX systems: floating point exceptions masked,
   x87 at 64-bit precision.
 - APE's stdio is not thread-safe: threads that share a `FILE` must lock it themselves.
+
+- Unix sockets of programs linked before 2026-12-26 and after do not work with each
+  other (another protocol between them): link both sides again.
 
 More detail: `toolchain/gcc/README.md`.
 
@@ -223,7 +227,7 @@ ocamlobjinfo, all built by `build.sh native`). Verified in a guest:
 `dune build` on a hello project, then its executable runs. dune's plan9 port
 lives on the branch `plan9` of its source repository, exported as the
 patches in `toolchain/ocaml/patches/dune/` (platform detection, process
-completion without `sigwait`, which APE stubs to ENOSYS). Its `(system ...)`
+completion without `sigwait`, which APE did not have when it was ported). Its `(system ...)`
 actions run in APE's POSIX shell, `/bin/ape/sh`.
 
 The REPL (`ocaml`) has the C stubs of unix and str: `ocaml -I +unix unix.cma

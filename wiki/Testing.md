@@ -152,6 +152,21 @@ when one is missing. The `kencc`, `gccmk` and `clangmk` stages build all of
 count every failed mk target. Run them after changes to libc, APE or the
 kernel, and before a release.
 
+## Python's tests, for APE
+
+`toolchain/python` is CPython 3.15 with OpenSSL, for amd64 and only as a test program:
+its own tests ask much of APE and the kernel (processes, signals, sockets,
+threads, files). It is not on the CDs. After larger changes to APE:
+
+```sh
+cd toolchain/python
+tests/relink.sh                          # python with the tree's present APE
+tests/run.sh $(cat tests/suite1.txt)     # 116 test files in a guest, about four minutes
+```
+
+`tests/ignore.txt` lists the tests that cannot pass, each with the reason. The
+part is not on GitHub and `dist/bin/check` does not run it; building it: its `README.md`.
+
 ## With the build: `-check`
 
 The build scripts run `check` when asked, before they make a CD, and stop

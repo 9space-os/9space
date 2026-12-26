@@ -553,10 +553,15 @@ drops since that day (MEMORY).
 
 ## Kernel, APE, the gcc port
 
-- APE has no real signal masks and keeps no pending signals: `sigwait`
-  says ENOSYS, `sigpending` and `sigsuspend` are stubs (9front's too);
-  OCaml's `Unix.sigwait` raises. Pending signals would need the notes held
-  per proc while masked (2026-12-20).
+- Done 2026-12-26 for gcc's and clang's programs: signal masks, pending signals, `sigwait`
+  (`ap/gnu/sigmask.c`; kencc's have 9front's stubs). Open: OCaml linked with it and
+  `Unix.sigwait` tried (its test and the wiki's Toolchains page say that it raises).
+- ext4srv resolves each path from the root: a hundred directories deep it is very
+  slow (Python's test_tarfile, 2026-12-26). A cache of names would help.
+- A server ended by SIGKILL leaves clients of its Unix socket that it had not accepted
+  waiting (2026-12-26).
+- For 9front (patch-upstream): ramfs frees an ORCLOSE file twice, lib9p's rremove reads a
+  freed name, poolrealloc keeps the old address when the pool was compacted.
 - Out of memory with only the host owner's noswap processes left, the
   machine stays stuck (a noswap server holds the pages; the process
   killbig killed waits in a mount flush to it): no longer a spinning
