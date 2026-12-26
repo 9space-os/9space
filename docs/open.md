@@ -554,8 +554,7 @@ drops since that day (MEMORY).
 ## Kernel, APE, the gcc port
 
 - Done 2026-12-26 for gcc's and clang's programs: signal masks, pending signals, `sigwait`
-  (`ap/gnu/sigmask.c`; kencc's have 9front's stubs). Open: OCaml linked with it and
-  `Unix.sigwait` tried (its test and the wiki's Toolchains page say that it raises).
+  (`ap/gnu/sigmask.c`; kencc's have 9front's stubs); OCaml's `Unix.sigwait` works.
 - ext4srv resolves each path from the root: a hundred directories deep it is very
   slow (Python's test_tarfile, 2026-12-26). A cache of names would help.
 - A server ended by SIGKILL leaves clients of its Unix socket that it had not accepted
@@ -637,8 +636,7 @@ drops since that day (MEMORY).
   ocamlfind, dune, lwt, yojson, ppx_deriving, menhir, cmdliner, ocamlbuild, a program
   with them; GNU make from toolchain/gcc). Open: the overlay served somewhere public instead of made by hand. Upstream candidate:
   riscv64's jump tables with compressed instructions (asmcomp/riscv/emit.mlp).
-  `Unix.sigwait` raises: APE keeps no pending signals (real signal masks:
-  Kernel, APE above). Upstream candidate: APE's `_getpty` started ptyfs without
+  Upstream candidate: APE's `_getpty` started ptyfs without
   RFNOWAIT (tree af8ef8064).
 - riscv64: no ISO yet. Done 2026-11-30: the tree builds itself (QEMU
   virt, build-self.sh: all programs and the four kernels, 838 files; 6229

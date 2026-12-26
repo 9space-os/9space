@@ -281,7 +281,7 @@ Bytecode without C libraries runs with the target's `ocamlrun`
 (`build/amd64/cross/bin/ocamlrun`, a 9space program); with them (unix, str,
 threads) `-output-complete-exe` puts the runtime and their stubs into one program,
 since 9space has no shared libraries. Domains, effects, threads and signals
-work; `Unix.sigwait` raises (APE keeps no pending signals). `objtype=amd64
+(`Unix.sigwait` too) work. `objtype=amd64
 tests/run.sh` runs the test programs in a guest.
 
 ## Rebuilding the system with gcc
