@@ -78,7 +78,7 @@
 		},
 		"rust": {
 			"branch": "main",
-			"commit": "2611152a4638f04cd814f74994f7a1c514e184e7",
+			"commit": "b15bc714fac71ea19c007ccd1a5d72fe343740f0",
 			"path": "RUST_DIR"
 		},
 		"rust/libc": {
@@ -93,7 +93,7 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "c5a996a54a999052f8a6d8235c69a60ba3080131",
+			"commit": "a68a153f7987086ec1a96e75c509df1b043784e2",
 			"path": "TREE"
 		},
 		"tree-gcc": {
