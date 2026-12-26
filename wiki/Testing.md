@@ -164,8 +164,8 @@ tests/relink.sh                          # python with the tree's present APE
 tests/run.sh $(cat tests/suite1.txt)     # 116 test files in a guest, about four minutes
 ```
 
-`tests/ignore.txt` lists the tests that cannot pass, each with the reason. The
-part is not on GitHub and `dist/bin/check` does not run it; building it: its `README.md`.
+`tests/ignore.txt` lists the tests that cannot pass, each with the reason.
+`dist/bin/check` does not run them; building it: its `README.md`.
 
 ## With the build: `-check`
 

@@ -61,6 +61,21 @@
 			"commit": "1f1396913fb5372408f442ed26933f5ae4b399cd",
 			"path": "PLAN9PORT"
 		},
+		"python": {
+			"branch": "main",
+			"commit": "dcb5f36347429b9171fb9a2e8cab19e2e8496229",
+			"path": "PYTHON_DIR"
+		},
+		"python/openssl": {
+			"branch": "plan9",
+			"commit": "1fd3138c1275a1c411ea95b4bba6901bffdbc9c6",
+			"path": "PYTHON_DIR/openssl"
+		},
+		"python/python": {
+			"branch": "plan9",
+			"commit": "54a217353e6c5ff9ea2c2599c4f584a8b8482826",
+			"path": "PYTHON_DIR/python"
+		},
 		"rust": {
 			"branch": "main",
 			"commit": "2611152a4638f04cd814f74994f7a1c514e184e7",

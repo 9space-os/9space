@@ -45,7 +45,7 @@ there only.
 `dist/bin/repos` clones every part where `paths.env` puts it: the tree with its
 branches (`main` checked out; `gcc`, `nix`, `riscv`, `upstream` as refs: a worktree
 for one of them only with `--worktrees=riscv` etc.), gcc, Rust,
-Go, clang, mcp, keen and plan9port, by HTTPS (no key needed). How you push is up to you; to push
+Go, clang, OCaml, Python, mcp, keen, the browser and plan9port, by HTTPS (no key needed). How you push is up to you; to push
 by SSH, `NINESPACE_PUSH=git@github.com:9space-os dist/bin/repos` gives the remotes
 of 9space-os (`dist`'s too) that push URL and leaves fetching as it is (a push URL
 already set stays). `--sources` then runs each toolchain's `./fetch.sh`
@@ -63,6 +63,8 @@ and `dist/bin/fetch`:
   branch `plan9`.
 - `toolchain/ocaml/fetch.sh`: OCaml's release archive as `ocaml/` and dune's as
   `dune/`, our patches on their branch `plan9`.
+- `toolchain/python/fetch.sh`: CPython's and OpenSSL's release archives as `python/` and
+  `openssl/`, our patches on their branch `plan9` (only for APE's tests: [[Testing]]).
 - `dist/bin/fetch`: the archives of `distfiles.list` (Mesa, Wayland, SDL3, …)
   into `distfiles/`, checked by sha256.
 
