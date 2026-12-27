@@ -28,12 +28,12 @@
 		},
 		"go": {
 			"branch": "main",
-			"commit": "90e4f4537951547f680a4b72b5132fb2693c2a39",
+			"commit": "6465d75350d5b6ea1b7cd553a58ac02049ee5c72",
 			"path": "GO_DIR"
 		},
 		"go/go": {
 			"branch": "plan9",
-			"commit": "bd22fd4e3719b342e3177db8cfdaaeda882f9703",
+			"commit": "e80e4a559417d2a67ba754f11dc81b86cf3a4d7f",
 			"path": "GO_DIR/go"
 		},
 		"keen": {
@@ -43,7 +43,7 @@
 		},
 		"mcp": {
 			"branch": "main",
-			"commit": "af835555271bc924ede11d399d1833745cbb9aab",
+			"commit": "150af27b0d62b0ff2cff02ef897becffbfddd205",
 			"path": "MCP_DIR"
 		},
 		"ocaml": {
@@ -93,27 +93,27 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "cb5a183cf73ebfabe19d0f032acc837c235f411e",
+			"commit": "8131d27c533563a7b0293e6def473ea6f1a7092c",
 			"path": "TREE"
 		},
 		"tree-gcc": {
 			"branch": "gcc",
-			"commit": "37818bfdcaaff3dee303f69ce695042c77bc1696",
+			"commit": "81c14de50b3ad0dd3ccf5aae341cbfd280ed2bf0",
 			"path": "TREE_GCC"
 		},
 		"tree-nix": {
 			"branch": "nix",
-			"commit": "e39e91ea5c88827cbbe28983c1bb128fabee16d8",
+			"commit": "c57c9ea0ca538a762fb854b48a8b6c8a597e1949",
 			"path": "TREE_NIX"
 		},
 		"tree-riscv": {
 			"branch": "riscv",
-			"commit": "9906705c5635af5ab7a4a3f17a89948797a5e2d6",
+			"commit": "d0ba2a33f74d0394e7f2f91e0ee5cd6ff5b99b9e",
 			"path": "TREE_RISCV"
 		},
 		"tree-upstream": {
 			"branch": "upstream",
-			"commit": "47aeb246930ac47b7fab1d9ae5792f85792ba67d",
+			"commit": "0867c601e23027a99fe8f3c615442d5892a2292f",
 			"path": "TREE_UPSTREAM"
 		}
 	}
