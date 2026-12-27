@@ -440,7 +440,10 @@ the HTTP server afterwards.
 `apply.rc` copies the archive's `root/` over the system (the file server's
 permission checks off meanwhile: hjfs's and cwfs's `allow`; on gefs through its
 permissive attach to `%main`, which the user must be in `adm` for) and puts the new kernel into 9fat, the old
-one as `9pc64.orig`. The machine's own files are left alone (`/adm`,
+one as `9pc64.orig`. A program
+that runs is not written over, as it reads its text from its file while it runs: the old
+one is put aside as `NAME.running` beside the new one, and the next update removes
+it. The machine's own files are left alone (`/adm`,
 `/cfg`, `/usr`, `/mail`, `/lib/ndb/local`, `plan9.ini`). What the last
 update put on and this one no longer has (old sources, programs,
 libraries) is removed: each update leaves the list of its paths in

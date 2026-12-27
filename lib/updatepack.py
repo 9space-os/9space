@@ -117,6 +117,17 @@ for(t in %(a)s/rust %(a)s/go %(a)s/clang %(a)s/ocaml %(a)s/gnu)
 		echo apply: replacing /$t
 		rm -rf $root/$t
 	}
+# a program that runs reads its text from its file as it needs it: written over, it
+# goes on with the new file's pages and crashes (the MCP server, before the
+# reboot).  The programs with a running one's name are put aside first, as
+# NAME.running, which keeps the file for it, and the new ones in their place at
+# once (rc is among them); the next update removes the old
+for(f in `{walk -f $root/%(a)s/bin | grep '[.]running$'})
+	rm -f $f
+ps | awk '{print $NF}' | sort -u >/env/running
+for(f in `{builtin cd $here/root && walk -f %(a)s/bin | awk -F/ 'BEGIN{while((getline n <"/env/running") > 0) run[n] = 1} $NF in run'})
+	if(test -e $root/$f && mv $root/$f $root/$f.running)
+		cp -x $here/root/$f $root/$f || mv $root/$f.running $root/$f
 echo apply: copying root/ over /
 # onto the file server's /tmp, not the user's $home/tmp bound over it (this
 # namespace is ours: rfork n above); root/ reached by a name outside /tmp first
