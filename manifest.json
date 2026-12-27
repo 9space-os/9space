@@ -63,7 +63,7 @@
 		},
 		"python": {
 			"branch": "main",
-			"commit": "dcb5f36347429b9171fb9a2e8cab19e2e8496229",
+			"commit": "710ec99774a7ce4ed77a014c21f4a750f9f04467",
 			"path": "PYTHON_DIR"
 		},
 		"python/openssl": {
@@ -93,22 +93,22 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "8131d27c533563a7b0293e6def473ea6f1a7092c",
+			"commit": "b8b78e2a0b93f5d268918726b1d678e6e37ffaa2",
 			"path": "TREE"
 		},
 		"tree-gcc": {
 			"branch": "gcc",
-			"commit": "81c14de50b3ad0dd3ccf5aae341cbfd280ed2bf0",
+			"commit": "079b7f40cd7a69bf305e75119cab6cc294e17d7c",
 			"path": "TREE_GCC"
 		},
 		"tree-nix": {
 			"branch": "nix",
-			"commit": "c57c9ea0ca538a762fb854b48a8b6c8a597e1949",
+			"commit": "69cf8f379e082b29be8ca5fe7a1b9e0e3401f123",
 			"path": "TREE_NIX"
 		},
 		"tree-riscv": {
 			"branch": "riscv",
-			"commit": "d0ba2a33f74d0394e7f2f91e0ee5cd6ff5b99b9e",
+			"commit": "9e08c1774a3a72d67dc634b343c306aaed85e907",
 			"path": "TREE_RISCV"
 		},
 		"tree-upstream": {
