@@ -130,8 +130,10 @@ gopls and acme-lsp build for 9space unchanged:
 
 ```sh
 export GOCACHE=~/Devel/9space/toolchain/go/build/gocache    # emptied when Go is built anew
-GOPATH=$HOME/go-plan9 GOOS=plan9 GOARCH=amd64 ~/Devel/9space/toolchain/go/go/bin/go install \
-	golang.org/x/tools/gopls@v0.24.0 9fans.net/acme-lsp/cmd/acme-lsp@v0.14.0 9fans.net/acme-lsp/cmd/L@v0.14.0
+export GOPATH=$HOME/go-plan9 GOOS=plan9 GOARCH=amd64
+GO=~/Devel/9space/toolchain/go/go/bin/go
+$GO install golang.org/x/tools/gopls@v0.24.0
+$GO install 9fans.net/acme-lsp/cmd/acme-lsp@v0.14.0 9fans.net/acme-lsp/cmd/L@v0.14.0
 ls $HOME/go-plan9/bin/plan9_amd64       # gopls acme-lsp L: copy them to 9space
 ```
 
