@@ -818,11 +818,11 @@ drops since that day (MEMORY).
   taken over). Green on amd64 (guest and installed system), 386, arm64, riscv64;
   the tree builds with kencc. Open: `weston-simple-egl` (tests/wayland, venus)
   hung once at its start without a line of output, not again in a full run and
-  165 more starts; `toolchain/python/tests/run.sh` reports a failure though the
-  suite passed (its grep for "Result: SUCCESS" misses Python's colour codes);
-  gccmk and clangmk not run over the new tests; the patches for 9front (AES-GCM,
-  brk, sin and awk's minus, gefs, hjfs, dossrv, drawtest, contiguous segments) to
-  be prepared on `upstream`.
+  165 more starts;
+  gccmk and clangmk not run over the new tests; nine patches for 9front (gefs,
+  hjfs, dossrv, brk, drawtest, contiguous segments; 0132-0140) are written, to be
+  built with kencc, then committed on `upstream` and in `patch-upstream`. AES-GCM,
+  the -0 of sin and awk and gefs's wstat mtime are gcc's alone, not 9front's.
 - The kencc and gccmk builds (2026-11-22/23, `tree/sys/src/build/host/guest/build-kencc.sh`,
   `dist/bin/check -native`): kencc builds the whole tree again (run 7: 681
   programs, the kernel pc64; pstate.c fixed after it, compiled with 6c alone).
