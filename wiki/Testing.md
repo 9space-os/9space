@@ -26,7 +26,7 @@ and the exit status is 1 when one failed. The output of each stage is in
 |---|---|---|
 | `static` | source checks: manifests, licences, layouts (seconds) | `bash sys/src/build/host/tests/static/run.sh` |
 | `build` | what the build tool made: libraries, programs, kernel; no global with two sizes (`-fcommon`) | `bash sys/src/build/host/tests/run.sh build` |
-| `guest` | the unit tests in a 9front guest | `bash sys/src/build/host/tests/run.sh guest` |
+| `guest` | the system's own tests, `tree/sys/src/tests`, by `atfrun(1)` in a 9front guest | `bash sys/src/build/host/tests/run.sh guest` |
 | `boot` | the built kernel boots to rc | `bash sys/src/build/host/tests/run.sh boot` |
 | `kencc` (`-native`) | 9front's own compilers (6c, 6a, 6l, mk) build the tree, kernel included | `bash sys/src/build/host/guest/build-kencc.sh` |
 | `ccmk` (`-native`) | `ccmk(1)` with gcc and clang over a few mkfiles (libbio, libc's assembly, hoc, expr) in a guest; gcc's objects must be the build's (minutes) | `bash sys/src/build/host/tests/run.sh ccmk` |
@@ -47,6 +47,36 @@ same stages with `objtype` set, after their build:
 `objtype=arm64` (first `objtype=arm64 sys/src/build/host/guest/build-boot.sh`,
 which makes the u-boot image), and `objtype=riscv64 ... boot guest` (QEMU
 virt).
+
+## The system's tests
+
+`tree/sys/src/tests` holds the tests of the system itself: `kernel`, `fs` (the
+same cases for ramfs, exportfs, gefs, hjfs, ext4srv and dossrv), `lib`, `cmd`,
+`ape`, `9front` (9front's own test directories, the ones `mk test` runs) and
+`atf` (the framework's). They are installed in `/$objtype/tests`, on the CD
+only in the profile `full`. On a running system:
+
+    atfrun                          # all of them
+    atfrun kernel fs/t_gefs         # a directory, a program
+    atfrun fs/t_gefs:rename         # one case
+    atfrun -l kernel                # what there is
+
+From the host, in a guest: `bash sys/src/build/host/tests/run.sh guest`, some of
+them with `ONLY="kernel fs/t_gefs:rename"`.
+
+On a system with a desktop `lib/t_libc:kbdin` is skipped (the window system has
+`/dev/kbd`); two socket cases are skipped until the loopback interface has its address
+(`ip/ipconfig loopback /dev/null 127.1`; the host's run does it).
+
+Each case runs in a process, a name space and an empty directory (`/tmp`) of its
+own, with a time limit; a process it leaves behind is a failure. What fails for
+a known reason is listed in `sys/src/tests/known`; a case listed there that
+passes is a failure, so that the list stays true.
+
+A new test is a file `t_NAME.c` or `t_NAME.rc` in one of these directories, its
+name in the directory's `mkfile`, then `sys/src/build/gen/gencmds.py` for the
+manifests. The interface is in atf(2), the runner in atfrun(1); a program of
+APE uses `atf-c.h`, the macros of NetBSD's.
 
 ## Your own instance
 
@@ -161,8 +191,11 @@ threads, files). It is not on the CDs. After larger changes to APE:
 ```sh
 cd toolchain/python
 tests/relink.sh                          # python with the tree's present APE
-tests/run.sh $(cat tests/suite1.txt)     # 116 test files in a guest, about four minutes
+SMP=8 JOBS=8 MEM=12288 TIMEOUT=300 tests/run.sh $(cat tests/suite1.txt)   # 116 test files in a guest, about four minutes
 ```
+
+With less memory or time some files fail (`test_ctypes`, `test_mmap`, `test_tarfile`,
+`test_threading`: "Insufficient physical memory", timeouts).
 
 `tests/ignore.txt` lists the tests that cannot pass, each with the reason.
 `dist/bin/check` does not run them; building it: its `README.md`.
