@@ -136,8 +136,14 @@ From Linux (cross):
 
 ```sh
 cd ~/Devel/9space/toolchain/go
-GOOS=plan9 GOARCH=amd64 go/bin/go build -o hello hello.go     # 386, arm64 likewise
+export GOCACHE=$PWD/build/gocache
+GOOS=plan9 GOARCH=amd64 go/bin/go build -o hello hello.go     # 386, arm64, riscv64 likewise
 ```
+
+`GOCACHE` names the build cache that `scripts/build.sh` empties. Go tells a release's
+compiler by its version only, so after a rebuild of `toolchain/go` your usual cache
+(`~/.cache/go-build`) can still hold objects of the old compiler. The linker then stops
+with `relocation target ... not defined`; `go clean -cache` empties that cache.
 
 ## clang
 
