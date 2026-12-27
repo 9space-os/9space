@@ -129,8 +129,8 @@ go build -o hello hello.go
 - `go` finds its tree at `/$objtype/go`; you don't need `$GOROOT`.
 - On the live CD `$home` is read-only: set `GOCACHE=/tmp/go-build`.
 - The first build compiles std (about two minutes on amd64 under KVM).
-- cgo works on amd64, 386 and arm64: gcc links the program against APE into an ELF
-  program (without cgo, Go writes a.out as usual).
+- Standard Go only: there is no cgo (`CGO_ENABLED=0`). Programs are pure Go, static
+  a.out files, and reach the system through its files and 9P instead of C libraries.
 
 From Linux (cross):
 
