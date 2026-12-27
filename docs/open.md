@@ -813,16 +813,16 @@ drops since that day (MEMORY).
   GitHub (9space-os/clang), in `push` and `repos`. Pushed and pinned (dist
   3045b7c). Open: the branch nix's stage-dist without clang (`mkcd nix` leaves
   it out).
-- Later (the user's plan, 2026-11-25): a test framework after NetBSD's ATF
-  (atf(7); `NETBSD_SRC`: `external/bsd/atf`, its test cases in `tests/`), in
-  Plan 9's manner rather than a port of ATF and Kyua (C++, Lua, SQLite):
-  test programs and rc scripts beside what they test, each listing its cases
-  and printing one `ok|fail|skip name` line per case (the form tests/run.sh
-  and tests/vm.py use now), a runner in rc that runs them on the system
-  itself (an installed machine, the instance, the X1) without the host;
-  NetBSD's cases (libc, the kernel's interfaces, the programs; BSD licence)
-  as the source of what to test, rewritten for Plan 9 where its interfaces
-  differ. To be planned; nothing started.
+- Test framework after NetBSD's ATF: done 2026-12-27 (tree `sys/src/tests`,
+  atf(2), atfrun(1); the user: 9front and 9space are tested, NetBSD's cases not
+  taken over). Green on amd64 (guest and installed system), 386, arm64, riscv64;
+  the tree builds with kencc. Open: `weston-simple-egl` (tests/wayland, venus)
+  hung once at its start without a line of output, not again in a full run and
+  165 more starts; `toolchain/python/tests/run.sh` reports a failure though the
+  suite passed (its grep for "Result: SUCCESS" misses Python's colour codes);
+  gccmk and clangmk not run over the new tests; the patches for 9front (AES-GCM,
+  brk, sin and awk's minus, gefs, hjfs, dossrv, drawtest, contiguous segments) to
+  be prepared on `upstream`.
 - The kencc and gccmk builds (2026-11-22/23, `tree/sys/src/build/host/guest/build-kencc.sh`,
   `dist/bin/check -native`): kencc builds the whole tree again (run 7: 681
   programs, the kernel pc64; pstate.c fixed after it, compiled with 6c alone).
