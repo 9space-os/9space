@@ -818,8 +818,9 @@ drops since that day (MEMORY).
   taken over). Green on amd64 (guest and installed system), 386, arm64, riscv64;
   the tree builds with kencc. Open: `weston-simple-egl` (tests/wayland, venus)
   hung once at its start without a line of output, not again in a full run and
-  165 more starts;
-  gccmk and clangmk not run over the new tests. Since 2026-12-28 each library of
+  165 more starts.
+  gccmk and clangmk build all of `sys/src/tests` (2026-12-28, tree fe45d029c; built,
+  not run). Since 2026-12-28 each library of
   `sys/src/lib*` has its test but libffi (only used by the wayland tests). 32
   patches for 9front (0132-0163, built with kencc) are on `upstream` and in
   `patch-upstream`, to be sent on the user's word; 0145 first (a TLS server could
