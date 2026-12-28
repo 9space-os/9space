@@ -38,7 +38,7 @@
 		},
 		"keen": {
 			"branch": "plan9",
-			"commit": "b6b5ddf1aef052dd14b1a4215e1bb15963ce1f52",
+			"commit": "2aa5cfdb97b64ef5a26cf50ff6ca448cd8804375",
 			"path": "KEEN_DIR"
 		},
 		"mcp": {
@@ -93,27 +93,27 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "b8b78e2a0b93f5d268918726b1d678e6e37ffaa2",
+			"commit": "20eda5e2b4a27a8cd1bb4d4cbe4654bfb617acbc",
 			"path": "TREE"
 		},
 		"tree-gcc": {
 			"branch": "gcc",
-			"commit": "079b7f40cd7a69bf305e75119cab6cc294e17d7c",
+			"commit": "02998e896cd5e72a25ab026692f3fb23627f327a",
 			"path": "TREE_GCC"
 		},
 		"tree-nix": {
 			"branch": "nix",
-			"commit": "69cf8f379e082b29be8ca5fe7a1b9e0e3401f123",
+			"commit": "67cbff1c2120aa138580227e14916a1deb7af292",
 			"path": "TREE_NIX"
 		},
 		"tree-riscv": {
 			"branch": "riscv",
-			"commit": "9e08c1774a3a72d67dc634b343c306aaed85e907",
+			"commit": "ce93a634a80e251444acb7ca0f463647666a9617",
 			"path": "TREE_RISCV"
 		},
 		"tree-upstream": {
 			"branch": "upstream",
-			"commit": "0867c601e23027a99fe8f3c615442d5892a2292f",
+			"commit": "c4a8cf3e0e94f458ec15fb133039af1ec423b2ad",
 			"path": "TREE_UPSTREAM"
 		}
 	}
