@@ -821,9 +821,9 @@ drops since that day (MEMORY).
   165 more starts;
   gccmk and clangmk not run over the new tests. Since 2026-12-28 each library of
   `sys/src/lib*` has its test but libffi (only used by the wayland tests). 32
-  patches for 9front (0132-0163, built with kencc) are written, to be committed on
-  `upstream` and in `patch-upstream` and sent on the user's word; 0145 first (a TLS
-  server could end every client). AES-GCM, the -0 of sin and awk and gefs's wstat
+  patches for 9front (0132-0163, built with kencc) are on `upstream` and in
+  `patch-upstream`, to be sent on the user's word; 0145 first (a TLS server could
+  end every client). AES-GCM, the -0 of sin and awk and gefs's wstat
   mtime are gcc's alone, not 9front's.
 - The kencc and gccmk builds (2026-11-22/23, `tree/sys/src/build/host/guest/build-kencc.sh`,
   `dist/bin/check -native`): kencc builds the whole tree again (run 7: 681
