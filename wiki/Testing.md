@@ -51,7 +51,8 @@ virt).
 ## The system's tests
 
 `tree/sys/src/tests` holds the tests of the system itself: `kernel`, `fs` (the
-same cases for ramfs, exportfs, gefs, hjfs, ext4srv and dossrv), `lib`, `cmd`,
+same cases for ramfs, exportfs, gefs, hjfs, ext4srv and dossrv), `lib` (a program for
+each library of `sys/src/lib*`; libffi has none), `cmd`,
 `ape`, `9front` (9front's own test directories, the ones `mk test` runs) and
 `atf` (the framework's). They are installed in `/$objtype/tests`, on the CD
 only in the profile `full`. On a running system:
@@ -65,8 +66,9 @@ From the host, in a guest: `bash sys/src/build/host/tests/run.sh guest`, some of
 them with `ONLY="kernel fs/t_gefs:rename"`.
 
 On a system with a desktop `lib/t_libc:kbdin` is skipped (the window system has
-`/dev/kbd`); two socket cases are skipped until the loopback interface has its address
-(`ip/ipconfig loopback /dev/null 127.1`; the host's run does it).
+`/dev/kbd`); the cases over TCP, UDP and TLS are skipped until the loopback interface
+has its address (`ip/ipconfig loopback /dev/null 127.1`; the host's run does it).
+Three cases of `lib/t_mach` need Plan 9 symbols, which gcc does not write.
 
 Each case runs in a process, a name space and an empty directory (`/tmp`) of its
 own, with a time limit; a process it leaves behind is a failure. What fails for
@@ -76,7 +78,9 @@ passes is a failure, so that the list stays true.
 A new test is a file `t_NAME.c` or `t_NAME.rc` in one of these directories, its
 name in the directory's `mkfile`, then `sys/src/build/gen/gencmds.py` for the
 manifests. The interface is in atf(2), the runner in atfrun(1); a program of
-APE uses `atf-c.h`, the macros of NetBSD's.
+APE uses `atf-c.h`, the macros of NetBSD's. A case that needs a screen gets one from
+drawfs (`drawdev.h` in `lib`). Values to compare with come from another
+implementation: `flatevec.py` and `secvec.py` write them with Python's zlib and OpenSSL.
 
 ## Your own instance
 
