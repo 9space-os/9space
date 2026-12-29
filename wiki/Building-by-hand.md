@@ -187,6 +187,21 @@ guest): `tests/run.sh`, `tests/native.sh`, `tests/bake.sh`, `tests/gens.sh`,
 `tests/opam.sh`, `tests/menhir.sh` (a dune build on 9space)
 (`toolchain/ocaml/NOTES.md`).
 
+## 4d. Nim
+
+From Nim's release archive (`toolchain/nim/fetch.sh` made `nim/`), against gcc's cross
+compilers and the tree's APE:
+
+```sh
+cd toolchain/nim
+scripts/build.sh host                   # Nim for Linux: C files -> nim -> nim/'s compiler, twice -> build/host/inst
+objtype=amd64 scripts/build.sh native   # nim, nimsuggest, nimgrep, nimpretty, testament for 9space -> build/amd64/native
+objtype=amd64 scripts/install.sh        # out/amd64: /amd64/nim on 9space
+```
+
+`objtype` is amd64, 386, arm64 or riscv64. Its tests (in a guest): `tests/run.sh`,
+`tests/native.sh` (`toolchain/nim/NOTES.md`).
+
 ## 5. The tree of a profile
 
 `dist/bin/build-profile PROFILE` is these steps. Every profile:
@@ -249,7 +264,7 @@ PROFILE=minimal DEV= MCP= BROWSER= PLAN9INI= objtype=amd64 sys/src/build/host/gu
 cd ..
 ```
 
-`DEV` takes the languages (`gcc,rust,go,clang,ocaml`); `MCP=1`; `BROWSER=1` (profile `full`,
+`DEV` takes the languages (`gcc,rust,go,clang,ocaml,nim`); `MCP=1`; `BROWSER=1` (profile `full`,
 amd64); `PLAN9INI` lines `name=value`. `mkiso.sh` runs `sys/src/build/host/guest/stage-dist.sh`
 (the distribution's tree for the profile, checked with `check-install.py -d -x`)
 and makes the ISO in a guest. With pull(1), `mkcd` also sets `REPLICA_KEY`,

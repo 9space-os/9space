@@ -3,7 +3,7 @@
 Everything is built on a Linux host (x86-64) from the repositories of
 [9space-os](https://github.com/9space-os) and the release archives they name.
 The result is 9space for amd64, 386 and arm64 (the 9front tree built with gcc),
-with gcc, Rust, Go, clang and OCaml for 9space, and an install CD.
+with gcc, Rust, Go, clang, OCaml and Nim for 9space, and an install CD.
 
 From scratch it is a handful of commands (sections 2–5) and five to six hours,
 mostly gcc, Rust and clang. Later builds are incremental and take minutes.
@@ -17,6 +17,7 @@ mostly gcc, Rust and clang. Later builds are incremental and take minutes.
 | Go | `toolchain/go` | Go for 9space (from Go's release archive) |
 | clang | `toolchain/clang` | clang and lld for 9space, cross and native, with libc++ (from Rust's llvm-project: `toolchain/rust` has its sources) |
 | OCaml | `toolchain/ocaml` | OCaml 5.5: the cross compiler for 9space, ocamlopt/ocamlc and dune on 9space (from OCaml's and dune's release archives); `build-toolchains -only ocaml`, on the CD with `all` or `-dev ocaml`: [[Toolchains]] |
+| Nim | `toolchain/nim` | Nim 2.4: the compiler and its tools on 9space and the cross compiler (from Nim's release archive): [[Toolchains]] |
 
 All paths come from `dist/paths.env`. Every command below starts in
 `~/Devel/9space` unless it says otherwise.
@@ -45,7 +46,7 @@ there only.
 `dist/bin/repos` clones every part where `paths.env` puts it: the tree with its
 branches (`main` checked out; `gcc`, `nix`, `riscv`, `upstream` as refs: a worktree
 for one of them only with `--worktrees=riscv` etc.), gcc, Rust,
-Go, clang, OCaml, Python, mcp, keen, the browser and plan9port, by HTTPS (no key needed). How you push is up to you; to push
+Go, clang, OCaml, Nim, Python, mcp, keen, the browser and plan9port, by HTTPS (no key needed). How you push is up to you; to push
 by SSH, `NINESPACE_PUSH=git@github.com:9space-os dist/bin/repos` gives the remotes
 of 9space-os (`dist`'s too) that push URL and leaves fetching as it is (a push URL
 already set stays). `--sources` then runs each toolchain's `./fetch.sh`
@@ -63,6 +64,8 @@ and `dist/bin/fetch`:
   branch `plan9`.
 - `toolchain/ocaml/fetch.sh`: OCaml's release archive as `ocaml/` and dune's as
   `dune/`, our patches on their branch `plan9`.
+- `toolchain/nim/fetch.sh`: Nim's release archive as `nim/`, our patches on its branch
+  `plan9`.
 - `toolchain/python/fetch.sh`: CPython's and OpenSSL's release archives as `python/` and
   `openssl/`, our patches on their branch `plan9` (only for APE's tests: [[Testing]]).
 - `dist/bin/fetch`: the archives of `distfiles.list` (Mesa, Wayland, SDL3, …)
@@ -104,6 +107,8 @@ the first failure, showing the end of its log:
 | `clang-A` | `objtype=A ./build.sh sysroot runtimes native`: the tree of A as the sysroot (tree-base's APE, libz for lld), libc++ and compiler-rt, then clang and lld for 9space in `out/A` (`/A/clang` there) | 45–65 min per arch (with a warm ccache 15–20) |
 | `ocaml-host` | `toolchain/ocaml`: `./build.sh host`: the host OCaml (ocamlopt, ocamlc for Linux, to bootstrap the cross and native compilers) | 2–4 min |
 | `ocaml-A` | `objtype=A scripts/build.sh cross native dune opam && scripts/install.sh`: the cross compiler for A, ocamlopt/ocamlc, dune (its bootstrap compiles all of dune with the cross compiler under the host toplevel) and opam (cross-compiled with a dune for Linux) on 9space, then `out/A` (`/A/ocaml` there); needs gcc's cross compiler for A | 3–7 min per arch |
+| `nim-host` | `toolchain/nim`: `scripts/build.sh host`: Nim for Linux, from the release's C files, which knows the target `plan9` | 3 min |
+| `nim-A` | `objtype=A scripts/build.sh native && scripts/install.sh`: nim, nimsuggest, nimgrep, nimpretty and testament for 9space, then `out/A` (`/A/nim` there); needs gcc's cross compiler for A | 1–2 min per arch |
 
 The times are those of the development machine; a smaller one (a laptop) takes
 several times as long. A is amd64, 386, arm64, riscv64; T is the Rust target (`x86_64-unknown-plan9`,
@@ -123,10 +128,10 @@ dist/bin/build-toolchains -from rustc-386
 (`-from tree-first`, the step's old name, still works: it means `tree-base`.)
 
 Only some of the toolchains: `-only` with a comma-separated list of `gcc`,
-`rust`, `go`, `clang`, `ocaml` (the others' steps are left out; `tree-base` runs
-when gcc, Rust or clang is among them). Rust is built with gcc's cross
+`rust`, `go`, `clang`, `ocaml`, `nim`, or `all` (the others' steps are left out; `tree-base` runs
+when gcc, Rust or clang is among them); without `-only` it is all but OCaml. Rust is built with gcc's cross
 compilers: `-only rust` without `gcc` refuses to start unless gcc was built
-before for each arch. OCaml likewise needs gcc: `-only ocaml` without `gcc`
+before for each arch. OCaml and Nim likewise need gcc: `-only ocaml` or `nim` without `gcc`
 refuses unless gcc was built before for each arch.
 
 ```sh
@@ -196,7 +201,7 @@ the CD, and so onto the system installed from it.
 | `minimal` | the base system: rio, VESA | 330 MB |
 | `gpu` | + the GPU stack: gpu(4)'s drivers (i915, amdgpu, virtiogpu), Mesa's Vulkan, the Vulkan programs | 1.3 GB |
 | `ui` | + the desktop: wsys, the ui framework, term, foot, Wayland, the TrueType fonts and themes; wsys composes on the processor and is the desktop (`desktop=rio` in plan9.ini: rio) | 670 MB |
-| `full` | `gpu` and `ui`, with gcc, Rust, Go, clang and OCaml | past 2 GB |
+| `full` | `gpu` and `ui`, with gcc, Rust, Go, clang, OCaml and Nim | past 2 GB |
 | `nix` | the branch `nix`: the base system with NIX's kernel; no GPU stack, no desktop | 340 MB |
 
 `nix` is the one profile not made from `main`: its CD comes from the tree's
@@ -217,9 +222,9 @@ dist/bin/mkcd -dev all nix                    # with gcc, Rust and Go (1.5 GB; n
 ```
 
 The languages are an option of every profile: `-dev` takes `gcc`, `rust`,
-`go`, `clang`, `ocaml` (comma-separated), `all` or `none`. The default is `all` for
+`go`, `clang`, `ocaml`, `nim` (comma-separated), `all` or `none`. The default is `all` for
 `full` and `none` for the others. Rust, clang and OCaml link with gcc's files
-(APE's libraries in `/$objtype/lib.gcc`), so they bring gcc along. `all` includes
+(APE's libraries in `/$objtype/lib.gcc`) and Nim compiles with gcc, so they bring gcc along. `all` includes
 OCaml, which `build-toolchains` builds only with `-only ocaml` (not in its
 default): build it before `mkcd full`. With
 clang the CD also carries what `objtype=386` and `objtype=arm64` builds need
@@ -267,7 +272,7 @@ the Rust toolchain's) must be public: the MPL's source offer points at them.
 
 ```sh
 dist/bin/mkcd minimal                         # 9space-minimal.amd64.iso
-dist/bin/mkcd -dev all minimal                # minimal with gcc, Rust, Go, clang and OCaml
+dist/bin/mkcd -dev all minimal                # minimal with gcc, Rust, Go, clang, OCaml and Nim
 dist/bin/mkcd -dev rust gpu                   # 9space-gpu-dev-rust.amd64.iso
 dist/bin/mkcd -ini 'desktop=rio' ui           # rio instead of wsys, the ui CD's default
 dist/bin/mkcd -mcp minimal                    # with the MCP server: 9space-minimal-mcp.amd64.iso
@@ -434,7 +439,7 @@ Through 9front-mcp (an agent's way, `tree/sys/src/build/host/guest/mcp.py` with
 `MCPURL` and `MCPTOKEN` of the machine) the same line runs detached, as the
 copy takes longer than an MCP call may: `{rfork sF; ... >/tmp/up.log >[2=1]}
 </dev/null >/dev/null >[2=1] &`, then read `/tmp/up.log` until it ends with
-`apply: done`. The update replaces `/amd64/{rust,go,clang,ocaml,gnu}` under the running
+`apply: done`. The update replaces `/amd64/{rust,go,clang,ocaml,nim,gnu}` under the running
 MCP server: gcc and rustc are back in its namespace after the reboot. Stop
 the HTTP server afterwards.
 

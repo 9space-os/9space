@@ -20,6 +20,7 @@ PARTS = [
 	('go', 'GO_DIR'), ('go/go', 'GO_DIR/go'),
 	('clang', 'CLANG_DIR'),
 	('ocaml', 'OCAML_DIR'), ('ocaml/ocaml', 'OCAML_DIR/ocaml'),
+	('nim', 'NIM_DIR'), ('nim/nim', 'NIM_DIR/nim'),
 	('python', 'PYTHON_DIR'), ('python/python', 'PYTHON_DIR/python'), ('python/openssl', 'PYTHON_DIR/openssl'),
 	('mcp', 'MCP_DIR'), ('keen', 'KEEN_DIR'),
 	('browser', 'BROWSER_DIR'), ('browser/servo', 'BROWSER_DIR/servo'), ('browser/mozjs', 'BROWSER_DIR/mozjs'),

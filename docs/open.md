@@ -634,10 +634,14 @@ drops since that day (MEMORY).
   HTTP repository to an installed package). Real packages from opam.ocaml.org work on
   amd64, arm64 and riscv64 with 9space's overlay (scripts/opam-overlay.sh; 2026-12-24, tests/opam-real.sh:
   ocamlfind, dune, lwt, yojson, ppx_deriving, menhir, cmdliner, ocamlbuild, a program
-  with them; GNU make from toolchain/gcc). Open: the overlay served somewhere public instead of made by hand. Upstream candidate:
+  with them; GNU make from toolchain/gcc). The overlay is installed with
+  opam and used by opam init (2026-12-29). Upstream candidate:
   riscv64's jump tables with compressed instructions (asmcomp/riscv/emit.mlp).
   Upstream candidate: APE's `_getpty` started ptyfs without
   RFNOWAIT (tree af8ef8064).
+- Nim (toolchain/nim, 2026-12-29; amd64, 386, arm64, riscv64): cross and native, on
+  the CDs and in the update archives with -dev nim or all. Open: nimble (needs git's own
+  commands and chronos on plan9), OpenSSL linked for `-d:ssl`, Nim's own test suite.
 - riscv64: no ISO yet. Done 2026-11-30: the tree builds itself (QEMU
   virt, build-self.sh: all programs and the four kernels, 838 files; 6229
   objects as on Linux, 103 differ in the known classes); long double math

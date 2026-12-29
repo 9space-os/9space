@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# build-toolchains [-n] [-only LIST] [-from STEP] [ARCH...]: gcc, Rust, Go, clang and OCaml for
+# build-toolchains [-n] [-only LIST] [-from STEP] [ARCH...]: gcc, Rust, Go, clang, Nim and OCaml for
 # 9front, from scratch, in the one order that works (wiki: Building). ARCH: amd64 386
 # arm64 riscv64 (default all four; riscv64 needs riscv64-linux-gnu-gcc;
-# OCaml has no port for 386, its steps are left out with a note). -only: some of them, comma-separated (gcc,rust,go,clang,ocaml);
-# tree-base runs when gcc, Rust or clang is among them; Rust and OCaml need gcc's cross
-# compilers, so -only rust or ocaml without gcc wants a gcc already built for each ARCH. Needs the sources: dist/bin/repos --sources. Only the
+# OCaml has no port for 386, its steps are left out with a note). -only: some of them, comma-separated (gcc,rust,go,clang,ocaml,nim),
+# or all; the default is all but ocaml.
+# tree-base runs when gcc, Rust or clang is among them; Rust, OCaml and Nim need gcc's cross
+# compilers, so -only rust, ocaml or nim without gcc wants a gcc already built for each ARCH. Needs the sources: dist/bin/repos --sources. Only the
 # toolchains: the tree of an installation profile is dist/bin/build-profile's.
 #
 #   tree-base      of the tree only what the toolchains are built against (gcc's
@@ -34,6 +35,10 @@
 #                  compiler Linux -> A (linked by gcc's cross gcc against the tree's APE), then
 #                  ocamlopt, ocamlc, ocamllex, dune and opam as 9space programs, ocamlyacc from the
 #                  cross stage, and out/A (/A/ocaml there)
+#   nim-host       toolchain/nim: scripts/build.sh host (Nim for the build machine, from the
+#                  release's C files; it knows the target plan9: the cross compiler)
+#   nim-A          scripts/build.sh native, scripts/install.sh (objtype=A): nim and its tools as
+#                  9space programs, and out/A (/A/nim there)
 #
 # Then: dist/bin/build-profile PROFILE (the tree for one profile), dist/bin/mkcd.
 #
@@ -43,24 +48,25 @@
 # only. One run at a time.
 set -e
 HERE=$(cd -P "$(dirname "$0")/.." && pwd -P)
-dry=0 from= only=gcc,rust,go,clang
+dry=0 from= only=gcc,rust,go,clang,nim
 while [ $# -gt 0 ]; do
 	case $1 in
 	-n)	dry=1; shift ;;
 	-from)	from=$2; shift 2 ;;
 	-only)	only=$2; shift 2 ;;
-	-*)	echo "usage: build-toolchains [-n] [-only gcc,rust,go,clang,ocaml] [-from STEP] [ARCH...]" >&2; exit 2 ;;
+	-*)	echo "usage: build-toolchains [-n] [-only gcc,rust,go,clang,ocaml,nim|all] [-from STEP] [ARCH...]" >&2; exit 2 ;;
 	*)	break ;;
 	esac
 done
 arches=("$@")
 [ ${#arches[@]} -gt 0 ] || arches=(amd64 386 arm64 riscv64)
 # -only: the toolchains of this run
+[ "$only" != all ] || only=gcc,rust,go,clang,ocaml,nim
 for t in ${only//,/ }; do
-	case $t in gcc|rust|go|clang|ocaml) ;; *) echo "build-toolchains: -only: no toolchain $t (gcc rust go clang ocaml)" >&2; exit 2 ;; esac
+	case $t in gcc|rust|go|clang|ocaml|nim) ;; *) echo "build-toolchains: -only: no toolchain $t (gcc rust go clang ocaml nim)" >&2; exit 2 ;; esac
 done
 want(){ case ,$only, in *,$1,*) return 0 ;; esac; return 1; }
-want gcc || want rust || want go || want clang || want ocaml || { echo "build-toolchains: -only names none" >&2; exit 2; }
+want gcc || want rust || want go || want clang || want ocaml || want nim || { echo "build-toolchains: -only names none" >&2; exit 2; }
 . "$HERE/lib/tree-build.sh"	# TREE, GCC_DIR, RUST_DIR, GO_DIR, CLANG_DIR; tb_groups, tb_projects
 LOGS=$HERE/logs
 mkdir -p "$LOGS"
@@ -106,6 +112,8 @@ if [ -n "$from" ]; then
 	want clang && for a in "${arches[@]}"; do steps="$steps clang-$a"; done
 	want ocaml && steps="$steps ocaml-host"
 	want ocaml && for a in "${ocamlarches[@]}"; do steps="$steps ocaml-$a"; done
+	want nim && steps="$steps nim-host"
+	want nim && for a in "${arches[@]}"; do steps="$steps nim-$a"; done
 	case " $steps " in *" $from "*) ;; *)
 		echo "build-toolchains: no step $from in this run; the steps: $steps" >&2; exit 2 ;; esac
 fi
@@ -128,7 +136,7 @@ step(){
 		# steps that keep logs of their own (build-llvm.sh, build-cargo.sh, gcc's
 		# build.sh): those written during the step, the newest one's end
 		mapfile -t own < <(find "$GCC_DIR" -maxdepth 1 -name '*.log' -newer "$LOGS/.start"; \
-			find "$RUST_DIR/logs" "$GO_DIR" "$CLANG_DIR/logs" "$OCAML_DIR/logs" -maxdepth 1 -name '*.log' -newer "$LOGS/.start" 2>/dev/null)
+			find "$RUST_DIR/logs" "$GO_DIR" "$CLANG_DIR/logs" "$OCAML_DIR/logs" "$NIM_DIR/logs" -maxdepth 1 -name '*.log' -newer "$LOGS/.start" 2>/dev/null)
 		if [ ${#own[@]} -gt 0 ]; then
 			echo "logs written by the step: ${own[*]}"
 			newest=$(ls -t "${own[@]}" | head -1)
@@ -176,6 +184,13 @@ if want ocaml && ! want gcc; then
 			{ echo "build-toolchains: -only ocaml needs gcc for $a ($GCC_DIR/build/$a/cross): add gcc" >&2; exit 2; }
 	done
 fi
+# Nim likewise
+if want nim && ! want gcc; then
+	for a in "${arches[@]}"; do
+		[ -x "$GCC_DIR/build/$a/cross/bin/$(otriple "$a")-gcc" ] ||
+			{ echo "build-toolchains: -only nim needs gcc for $a ($GCC_DIR/build/$a/cross): add gcc" >&2; exit 2; }
+	done
+fi
 { want gcc || want clang || want rust; } && step tree-base treebase
 want gcc && for a in "${arches[@]}"; do
 	step gcc-$a env objtype=$a bash -c "cd '$GCC_DIR' && ./build.sh cross hostlibs native"
@@ -207,6 +222,10 @@ done
 want ocaml && step ocaml-host bash -c "cd '$OCAML_DIR' && scripts/build.sh host"
 want ocaml && for a in "${ocamlarches[@]}"; do
 	step ocaml-$a env objtype=$a bash -c "cd '$OCAML_DIR' && scripts/build.sh cross native dune opam && scripts/install.sh"
+done
+want nim && step nim-host bash -c "cd '$NIM_DIR' && scripts/build.sh host"
+want nim && for a in "${arches[@]}"; do
+	step nim-$a env objtype=$a bash -c "cd '$NIM_DIR' && scripts/build.sh native && scripts/install.sh"
 done
 if [ $dry = 0 ]; then
 	echo "$(date +%H:%M) build-toolchains: done (${only//,/ }; ${arches[*]})"

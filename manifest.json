@@ -46,9 +46,19 @@
 			"commit": "150af27b0d62b0ff2cff02ef897becffbfddd205",
 			"path": "MCP_DIR"
 		},
+		"nim": {
+			"branch": "main",
+			"commit": "235dde1a909161150768f0e19104a941f82b9130",
+			"path": "NIM_DIR"
+		},
+		"nim/nim": {
+			"branch": "plan9",
+			"commit": "fafe22a47b6d3e09a35e7b825daed6bd07b739f0",
+			"path": "NIM_DIR/nim"
+		},
 		"ocaml": {
 			"branch": "main",
-			"commit": "d3aa5eb2735b11e3c5c1aef998e29cda2e1db413",
+			"commit": "c56c9e7713d5fd0e52e00212a4daadc7750ebb62",
 			"path": "OCAML_DIR"
 		},
 		"ocaml/ocaml": {
@@ -93,7 +103,7 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "4f428dbfc26c3166626ff24aeeed12cdf49510bb",
+			"commit": "18389f6b9da7ee6500fb81b4e22ecac8727fae5f",
 			"path": "TREE"
 		},
 		"tree-gcc": {

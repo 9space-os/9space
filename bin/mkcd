@@ -13,10 +13,10 @@
 #              NIX's kernel (application and kernel cores, plan9.ini(8) *nixac); no
 #              GPU stack, no desktop, no pull(1); amd64 only. Its languages with -dev
 #              (default none); -mcp, -keen and -ini only for the main branch's profiles
-#   -dev LIST  the languages on the CD, any profile: gcc, rust, go, clang, ocaml,
+#   -dev LIST  the languages on the CD, any profile: gcc, rust, go, clang, ocaml, nim,
 #              comma-separated, or all, or none. Default: all for full, none for
-#              the others. Rust, clang and OCaml link with gcc's files: they take gcc
-#              along; all includes OCaml, which build-toolchains builds only with
+#              the others. Rust, clang, OCaml and Nim use gcc's files: they take gcc
+#              along; all (386: without OCaml, no port) includes OCaml, which build-toolchains builds only with
 #              -only ocaml (not in its default): build it before mkcd full
 #   -mcp       the MCP server too (tools/mcp: /$objtype/bin/9front-mcp, its deny list
 #              /sys/lib/mcp/deny), any profile
@@ -48,7 +48,7 @@
 # and build-all's lock (the CD is made from the tree's build).
 set -e
 HERE=$(cd -P "$(dirname "$0")/.." && pwd -P)
-usage(){ echo "usage: mkcd [-dev gcc,rust,go,clang,ocaml|all|none] [-mcp] [-keen] [-browser] [-ini 'name=value'] [-o iso] [-noreplica] minimal|gpu|ui|full|nix [amd64|386]" >&2; exit 2; }
+usage(){ echo "usage: mkcd [-dev gcc,rust,go,clang,ocaml,nim|all|none] [-mcp] [-keen] [-browser] [-ini 'name=value'] [-o iso] [-noreplica] minimal|gpu|ui|full|nix [amd64|386]" >&2; exit 2; }
 dev=- ini= out= mcp= keen= browser= replica=1
 while [ $# -gt 0 ]; do
 	case $1 in
@@ -82,12 +82,9 @@ if [ "$dev" = - ]; then
 	[ $profile = full ] && dev=all || dev=none
 fi
 [ "$dev" = none ] && dev=
-# nix's tree (the branch nix, on gcc) stages gcc, Rust and Go, not clang yet
-[ "$dev" = all ] && { [ $profile = nix ] && dev=gcc,rust,go || dev=gcc,rust,go,clang,ocaml; }
-for l in ${dev//,/ }; do
-	case $l in gcc|rust|go|clang|ocaml) ;; *) echo "mkcd: -dev: no language $l (gcc, rust, go, clang, ocaml)" >&2; exit 2 ;; esac
-	case $l in clang|ocaml) [ $profile != nix ] || { echo "mkcd: -dev $l: not for nix (its branch's stage-dist.sh has no $l yet)" >&2; exit 2; } ;; esac
-done
+. "$HERE/lib/devlangs.sh"
+[ "$dev" = all ] && dev=$(dev_all $arch $profile)
+dev_check mkcd "$dev" $arch $profile
 
 TREE=$(cd -P "$HERE/.." && pwd -P)/$(sed -n 's/^TREE=//p' "$HERE/paths.env")
 ROOT=$TREE
@@ -100,7 +97,7 @@ if [ $profile = nix ]; then
 fi
 . "$TREE/sys/src/build/lib/paths.sh"	# CLI_DIR (paths.env)
 name=9space-$profile
-[ -n "$dev" ] && [ $profile != full -o "$dev" != gcc,rust,go,clang,ocaml ] && name=$name-dev-${dev//,/-}
+[ -n "$dev" ] && [ $profile != full -o "$dev" != "$(dev_all $arch)" ] && name=$name-dev-${dev//,/-}
 [ -n "$mcp" ] && name=$name-mcp
 [ -n "$keen" ] && name=$name-keen
 [ -n "$browser" ] && name=$name-browser

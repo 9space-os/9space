@@ -15,6 +15,7 @@ them (see [[Branches]]):
 │   ├── rust/          Rust for 9space (+ rust/, libc/)
 │   ├── go/            Go for 9space (+ go/)
 │   ├── ocaml/         OCaml for 9space (+ ocaml/, dune/, opam/)
+│   ├── nim/           Nim for 9space (+ nim/)
 │   ├── python/        CPython for 9space, a test program (+ python/, openssl/)
 │   └── clang/         clang and lld for 9space (sources: rust/'s llvm-project)
 ├── tools/mcp/         MCP server for 9space
@@ -37,6 +38,8 @@ them (see [[Branches]]):
 | `toolchain/go/go` | Go's release archive (`fetch.sh`) as a repository; the port on branch `plan9` | go1.27.5 |
 | `toolchain/ocaml` | `patches/ocaml`, `scripts/build.sh` (host, cross, native), `scripts/install.sh`, `tests/`, `NOTES.md` | OCaml 5.5.2 |
 | `toolchain/ocaml/ocaml` | OCaml's release archive (`fetch.sh`) as a repository; the port on branch `plan9` | OCaml 5.5.2 |
+| `toolchain/nim` | `patches/nim`, `scripts/build.sh` (host, native), `scripts/install.sh`, `tests/`, `NOTES.md` | Nim 2.4.4 |
+| `toolchain/nim/nim` | Nim's release archive (`fetch.sh`) as a repository; the port on branch `plan9` | Nim 2.4.4 |
 | `toolchain/python` | `patches/` (python, openssl), `scripts/`, `tests/`, `NOTES.md`; amd64 only, a test program of APE and the kernel ([[Testing]]), not on the CDs | CPython 3.15.3, OpenSSL 3.5.10 |
 | `toolchain/python/python`, `openssl` | the release archives (`fetch.sh`) as repositories; the port on branch `plan9` | CPython, OpenSSL |
 | `toolchain/clang` | `build.sh` (host, sysroot, runtimes, native), `fetch.sh` (checks the sources), `scripts/`, `tests/`, `NOTES.md`; the port itself is in `toolchain/rust`'s `patches/llvm-project` | LLVM 23 (Rust's llvm-project) |

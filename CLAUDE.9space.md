@@ -17,6 +17,7 @@ it is not a git repository itself, each part is one.
 | `toolchain/go/` | Go for 9front; `go/` is a repository of its own | yes |
 | `toolchain/clang/` | clang and lld for 9front, cross and native, with libc++ (sources: `toolchain/rust`'s llvm-project) | yes |
 | `toolchain/ocaml/` | OCaml 5.5, dune and opam for 9front, cross and native (amd64, arm64, riscv64; no 386); `ocaml/`, `dune/`, `opam/` are repositories of their own (the releases, the port on branch `plan9`) | yes |
+| `toolchain/nim/` | Nim 2.4 for 9front, cross and native (amd64, 386, arm64, riscv64); `nim/` is a repository of its own (the release, the port on branch `plan9`) | yes |
 | `toolchain/python/` | CPython 3.15 with OpenSSL, amd64 only, a test program of APE and the kernel (not on the CDs nor in the update archives); `python/`, `openssl/` are repositories of their own (the releases, the port on branch `plan9`) | yes |
 | `tools/mcp/` | MCP server: an agent on Linux works on a 9front guest | yes |
 | `tools/keen/` | keen, the coding agent on 9space: keen-code (MIT) ported on branch `plan9`; keenfs (the agent as files, /mnt/keen) and Keen (acme client); `PLAN9.md` | yes |
@@ -57,8 +58,8 @@ the attic into git: a copy of 9space must carry no GPL material.
 - `fetch [-n]`: the archives of `distfiles.list` into `distfiles/`, checked by sha256.
 - `cacert [-n]`: the CA roots to curl's newest `cacert-DATE.pem` (DISTFILES and
   `distfiles.list`), before each release.
-- `build-toolchains [-n] [-only gcc,rust,go,clang] [-from STEP] [ARCH...]`: the toolchains from scratch
-  (the tree's base for them, gcc, Rust, Go, clang; `-only` some of them), one log per step in `dist/logs/`; the
+- `build-toolchains [-n] [-only gcc,rust,go,clang,ocaml,nim|all] [-from STEP] [ARCH...]`: the toolchains from scratch
+  (the tree's base for them, gcc, Rust, Go, clang, Nim; OCaml with `-only`), one log per step in `dist/logs/`; the
   build the wiki's Building page describes. Keep the two in step, and
   wiki/Building-by-hand.md (the single steps) too.
 - `build-profile [-n] [-check] [-cd [mkcd options]] PROFILE [ARCH...]`: the tree for one

@@ -112,7 +112,7 @@ if(~ $#fs 0 && test -e /srv/gefs){
 # the toolchains' trees are the distribution's alone: replaced, not copied
 # over (their libraries carry hashes in their names: rustc refuses two
 # libstd it finds side by side, the old one and the new)
-for(t in %(a)s/rust %(a)s/go %(a)s/clang %(a)s/ocaml %(a)s/gnu)
+for(t in %(a)s/rust %(a)s/go %(a)s/clang %(a)s/ocaml %(a)s/nim %(a)s/gnu)
 	if(test -d $here/root/$t && test -d $root/$t){
 		echo apply: replacing /$t
 		rm -rf $root/$t

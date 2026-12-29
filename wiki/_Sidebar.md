@@ -8,7 +8,7 @@
 - [[Building by hand|Building-by-hand]]
 - [[Testing]]
 - [[Releasing]]
-- [[Using gcc, Rust, Go, clang and OCaml|Toolchains]]
+- [[Using gcc, Rust, Go, clang, OCaml and Nim|Toolchains]]
 - [[Developing on 9space|Developing]]
 - [[Features]]
 - [[The desktop and its theme|Desktop]]

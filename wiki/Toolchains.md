@@ -1,4 +1,4 @@
-# Using gcc, Rust, Go, clang and OCaml
+# Using gcc, Rust, Go, clang, OCaml and Nim
 
 9space's toolchains run on 9space itself (native) and on Linux (cross). This
 page shows how to use them and how to rebuild the system with gcc.
@@ -6,7 +6,7 @@ page shows how to use them and how to rebuild the system with gcc.
 
 ## Getting them onto 9space
 
-The CD of the profile `full` (`dist/bin/mkcd full`, see [[Building]]) carries all five, as does any profile with `-dev all`:
+The CD of the profile `full` (`dist/bin/mkcd full`, see [[Building]]) carries all six, as does any profile with `-dev all`:
 
 | Toolchain | On 9space | Built in |
 |---|---|---|
@@ -14,7 +14,8 @@ The CD of the profile `full` (`dist/bin/mkcd full`, see [[Building]]) carries al
 | Rust (rustc, cargo, rustdoc, rustfmt, clippy, rust-analyzer) | `/amd64/rust` | `toolchain/rust/out/amd64` |
 | Go | `/amd64/go` | `toolchain/go/out/amd64` |
 | clang 23, lld (C, C++ with libc++) | `/amd64/clang`; for `objtype=386` and `arm64`: `/386/clang`, `/arm64/clang` with their `lib.gcc` and `plan9.ld` | `toolchain/clang/out/amd64` (`out/386`, `out/arm64`: their runtimes) |
-| OCaml 5.5 (ocamlopt, ocamlc, ocamlrun) | `/amd64/ocaml` | `toolchain/ocaml/out/amd64` |
+| OCaml 5.5 (ocamlopt, ocamlc, ocamlrun, dune, opam) | `/amd64/ocaml` | `toolchain/ocaml/out/amd64` |
+| Nim 2.4 (nim, nimsuggest, nimgrep, nimpretty, testament) | `/amd64/nim` | `toolchain/nim/out/amd64` |
 
 On a system installed some other way, copy them over as archives, with paths
 from `/` (on 386 or arm64 replace amd64 and the Rust target):
@@ -258,24 +259,33 @@ bind -b /$objtype/ocaml/bin /bin
 PATH=/bin HOME=$home opam init --bare
 ```
 
-Repositories over HTTP work; local ones need rsync, git ones git, which 9space does
-not have as opam wants them. Two opams at once are fine: the second
+Repositories over HTTP and local directories work; git ones need git's own commands,
+which 9space does not have as opam wants them. Two opams at once are fine: the second
 waits for the first one's lock.
 `objtype=amd64 tests/opam.sh` tests it from init to an installed package.
 
-Packages whose release needs 9space's patches (dune's, ppx_deriving) come from a
-repository of ours that goes before opam.ocaml.org's. On the build machine
-`toolchain/ocaml/scripts/opam-overlay.sh DIR` makes it; serve DIR over HTTP
-(`python3 -m http.server -d DIR 8000`), then on 9space, with the installed compiler as
-the switch's:
+Packages whose release needs 9space's patches (dune and its libraries, lwt, ppx_deriving)
+come from a repository of ours, the overlay. It is installed with opam as
+`/$objtype/ocaml/opam-repo`, and `opam init` puts it before opam.ocaml.org's, so nothing
+has to be set up. With the installed compiler as the switch's:
 
 ```sh
 PATH=/bin
 HOME=$home
-opam repo add 9space http://HOST:8000 --all-switches --set-default --rank 1
 opam switch create main ocaml-system
 opam install ocamlfind lwt
 ```
+
+An `~/.opam` from before (`opam repo list` shows no `9space`) gets it by
+
+```sh
+opam repo add 9space /$objtype/ocaml/opam-repo --all-switches --set-default --rank 1
+```
+
+After an update of the system `opam update` reads the new overlay. On the build machine
+`toolchain/ocaml/scripts/opam-overlay.sh DIR` makes it (`scripts/install.sh` calls it), with
+an index for serving DIR over HTTP too; a package gets into it by a directory
+`patches/packages/NAME.VERSION/` with its opam file and the patches.
 
 opam runs the packages' commands in APE's name space (`ape.rc` in `~/.opam/opam-init/hooks`,
 as ape/psh makes it), so that they find `/bin/sh` and POSIX's sed. `make` is GNU make
@@ -289,6 +299,44 @@ threads) `-output-complete-exe` puts the runtime and their stubs into one progra
 since 9space has no shared libraries. Domains, effects, threads and signals
 (`Unix.sigwait` too) work. `objtype=amd64
 tests/run.sh` runs the test programs in a guest.
+
+## Nim
+
+Nim 2.4.4 (`toolchain/nim`) compiles to C or C++ and has gcc make the program: an APE
+program, static, for amd64, 386, arm64 and riscv64. On 9space:
+
+```rc
+bind -b /$objtype/gnu/bin /bin
+bind -b /$objtype/nim/bin /bin
+echo 'echo "hello"' > hello.nim
+nim c -r hello.nim                  # -d:release for an optimized program; nim cpp: through C++
+```
+
+The C files and objects lie in `$home/.cache/nim`: the first compilation takes
+longest, later ones only make what has changed. nim finds its library beside its
+`bin/`, or as `/$objtype/nim`. The target is the OS `plan9` (`when defined(plan9)`), a
+POSIX one as Nim sees it: `defined(posix)` holds too.
+
+From Linux, with the host's nim that `build-toolchains` makes and gcc's cross compiler:
+
+```sh
+cd ~/Devel/9space/toolchain/nim
+export PATH=$PWD/../gcc/build/amd64/cross/bin:$PATH
+build/host/inst/bin/nim c --os:plan9 --cpu:amd64 -o:hello hello.nim    # --cpu: amd64, i386, arm64, riscv64
+```
+
+Threads, processes, files, sockets, `selectors` and `asyncdispatch` work
+(`tests/run.sh`). What does not:
+
+- modules that load a shared library, which 9space does not have: `re` and `nre` (PCRE),
+  `-d:ssl` (OpenSSL), the `db_*` packages. They compile, and the program stops at its start
+  ("could not load"). `std/pegs`, `std/strscans` and `std/parseutils` need no library;
+  for https read webfs(4)'s files (`/mnt/web`).
+- `nimble`: it fetches packages with git's own commands, which 9front's git does not
+  have. Get a package with `git/clone` and name its directory: `nim c --path:PKG/src x.nim`.
+
+`objtype=amd64 tests/run.sh` runs the test programs in a guest, cross-compiled;
+`tests/native.sh` the installed nim, compiling there.
 
 ## Rebuilding the system with gcc
 
