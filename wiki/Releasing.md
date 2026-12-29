@@ -31,7 +31,7 @@ everything from scratch with `dist/bin/build-toolchains`, then the tree with
 
 ## 3. The CA roots
 
-The CDs with Rust or Go carry Mozilla's CA roots as `/sys/lib/tls/ca.pem`, a
+The CDs carry Mozilla's CA roots as `/sys/lib/tls/ca.pem`, a
 fixed file: installed systems get no other until they pull a newer one. Before
 each release, raise it to curl's newest:
 

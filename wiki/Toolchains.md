@@ -97,7 +97,7 @@ cargo new hello && cd hello && cargo run
 ```
 
 - cargo and go reach crates.io and Go's module proxy over https with the CA roots in
-  `/sys/lib/tls/ca.pem`. A CD with Rust or Go has them: Mozilla's list as curl
+  `/sys/lib/tls/ca.pem`. Every CD has them (webfs(4) checks servers by them too): Mozilla's list as curl
   extracts it (`cacert-DATE.pem` in `distfiles.list`; MPL-2.0, so kept out of the
   tree like firmware). 9front itself ships none.
 - Crates with C code build through gcc (APE). Crates that Plan 9 needs

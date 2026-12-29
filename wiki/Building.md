@@ -225,9 +225,10 @@ default): build it before `mkcd full`. With
 clang the CD also carries what `objtype=386` and `objtype=arm64` builds need
 (their clang runtimes, `lib.gcc` without the GPU stack's archives, `plan9.ld`:
 about 50 MB each), for the machines whose runtimes `toolchain/clang` has built.
-`nix`'s branch stages no clang yet: there `all` means gcc, Rust and Go. With Rust
-or Go the CD also gets the CA roots (`/sys/lib/tls/ca.pem`), so cargo and go
-can fetch crates and modules over https.
+`nix`'s branch stages no clang yet: there `all` means gcc, Rust and Go. Every CD
+has the CA roots (`/sys/lib/tls/ca.pem`), by which webfs(4), cargo and go check
+https servers. A server without a CA (self-signed) goes into `/sys/lib/tls/webfs`:
+`x509 sha256=...`, as webfs' error names it.
 
 `-mcp` puts the MCP server on the CD, with any profile of `main`: `/$objtype/bin/9front-mcp`
 (built with 9space's Go from `tools/mcp`) and its example deny list as
