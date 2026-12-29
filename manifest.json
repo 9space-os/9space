@@ -3,7 +3,7 @@
 	"parts": {
 		"browser": {
 			"branch": "main",
-			"commit": "bc50a7c3673a5cf9e9306eb4799847b3ecc18f15",
+			"commit": "b8800aa14b692b7ed65e1b60b28dd3dc0deee0d9",
 			"path": "BROWSER_DIR"
 		},
 		"browser/mozjs": {
@@ -13,7 +13,7 @@
 		},
 		"browser/servo": {
 			"branch": "plan9",
-			"commit": "bd33f484f3c94bd3135a14388cd9b1be10af27bd",
+			"commit": "f918cacc2ff0023caa04215f24ea85e5391de6b4",
 			"path": "BROWSER_DIR/servo"
 		},
 		"clang": {
@@ -78,7 +78,7 @@
 		},
 		"rust": {
 			"branch": "main",
-			"commit": "b15bc714fac71ea19c007ccd1a5d72fe343740f0",
+			"commit": "d060852d0b80b9c61b15155dd21192538f6e90a2",
 			"path": "RUST_DIR"
 		},
 		"rust/libc": {
@@ -93,27 +93,27 @@
 		},
 		"tree": {
 			"branch": "main",
-			"commit": "fe45d029ca75a7d8053ddca26e80f7254fe1d931",
+			"commit": "4f428dbfc26c3166626ff24aeeed12cdf49510bb",
 			"path": "TREE"
 		},
 		"tree-gcc": {
 			"branch": "gcc",
-			"commit": "02998e896cd5e72a25ab026692f3fb23627f327a",
+			"commit": "54b0c9dbe6c86207d895cb6ce52801c3c9a1d8bb",
 			"path": "TREE_GCC"
 		},
 		"tree-nix": {
 			"branch": "nix",
-			"commit": "67cbff1c2120aa138580227e14916a1deb7af292",
+			"commit": "7ad56515383533cb1f7b423657c9e7dd7ecb555c",
 			"path": "TREE_NIX"
 		},
 		"tree-riscv": {
 			"branch": "riscv",
-			"commit": "ce93a634a80e251444acb7ca0f463647666a9617",
+			"commit": "346009d0317397528f71ec578e5e79bec293e5fa",
 			"path": "TREE_RISCV"
 		},
 		"tree-upstream": {
 			"branch": "upstream",
-			"commit": "c4a8cf3e0e94f458ec15fb133039af1ec423b2ad",
+			"commit": "782afa63c7f197226cc7e27c5202b5dfabc673e8",
 			"path": "TREE_UPSTREAM"
 		}
 	}
