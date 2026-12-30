@@ -195,7 +195,7 @@ compilers and the tree's APE:
 ```sh
 cd toolchain/nim
 scripts/build.sh host                   # Nim for Linux: C files -> nim -> nim/'s compiler, twice -> build/host/inst
-objtype=amd64 scripts/build.sh native   # nim, nimsuggest, nimgrep, nimpretty, testament for 9space -> build/amd64/native
+objtype=amd64 scripts/build.sh native   # nim, nimsuggest, nimgrep, nimpretty, testament, nimble for 9space -> build/amd64/native
 objtype=amd64 scripts/install.sh        # out/amd64: /amd64/nim on 9space
 ```
 

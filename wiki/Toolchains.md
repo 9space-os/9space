@@ -328,15 +328,26 @@ build/host/inst/bin/nim c --os:plan9 --cpu:amd64 -o:hello hello.nim    # --cpu: 
 Threads, processes, files, sockets, `selectors` and `asyncdispatch` work
 (`tests/run.sh`). What does not:
 
-- modules that load a shared library, which 9space does not have: `re` and `nre` (PCRE),
-  `-d:ssl` (OpenSSL), the `db_*` packages. They compile, and the program stops at its start
-  ("could not load"). `std/pegs`, `std/strscans` and `std/parseutils` need no library;
-  for https read webfs(4)'s files (`/mnt/web`).
-- `nimble`: it fetches packages with git's own commands, which 9front's git does not
-  have. Get a package with `git/clone` and name its directory: `nim c --path:PKG/src x.nim`.
+- modules that load a shared library, which 9space does not have: `-d:ssl` (OpenSSL), the
+  `db_*` packages. They compile, and the program stops at its start ("could not load").
+  For https read webfs(4)'s files (`/mnt/web`). `re` and `nre` work: PCRE is linked in.
+
+`nimble` gets packages. It needs a running webfs, and gcc bound as above for packages with
+programs:
+
+```rc
+nimble refresh
+nimble install c2nim
+bind -a $home/.nimble/bin /bin      # the packages' programs
+```
+
+In a directory with a `.nimble` file `nimble build`, `nimble run` and `nimble test` work as
+elsewhere. Its git is 9front's, by `git/compat` (git(1)): a clone always has the whole
+history, and there are no submodules.
 
 `objtype=amd64 tests/run.sh` runs the test programs in a guest, cross-compiled;
-`tests/native.sh` the installed nim, compiling there.
+`tests/native.sh` the installed nim, compiling there; `tests/nimble.sh` nimble with real packages,
+over the network.
 
 ## Rebuilding the system with gcc
 

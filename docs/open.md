@@ -640,8 +640,8 @@ drops since that day (MEMORY).
   Upstream candidate: APE's `_getpty` started ptyfs without
   RFNOWAIT (tree af8ef8064).
 - Nim (toolchain/nim, 2026-12-29; amd64, 386, arm64, riscv64): cross and native, on
-  the CDs and in the update archives with -dev nim or all. Open: nimble (needs git's own
-  commands and chronos on plan9), OpenSSL linked for `-d:ssl`, Nim's own test suite.
+  the CDs and in the update archives with -dev nim or all. nimble works (2026-12-30, git/compat;
+  tests/nimble.sh). Open: submodules in git/compat, OpenSSL linked for `-d:ssl`, Nim's own test suite.
 - riscv64: no ISO yet. Done 2026-11-30: the tree builds itself (QEMU
   virt, build-self.sh: all programs and the four kernels, 838 files; 6229
   objects as on Linux, 103 differ in the known classes); long double math

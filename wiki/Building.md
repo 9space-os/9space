@@ -108,7 +108,7 @@ the first failure, showing the end of its log:
 | `ocaml-host` | `toolchain/ocaml`: `./build.sh host`: the host OCaml (ocamlopt, ocamlc for Linux, to bootstrap the cross and native compilers) | 2–4 min |
 | `ocaml-A` | `objtype=A scripts/build.sh cross native dune opam && scripts/install.sh`: the cross compiler for A, ocamlopt/ocamlc, dune (its bootstrap compiles all of dune with the cross compiler under the host toplevel) and opam (cross-compiled with a dune for Linux) on 9space, then `out/A` (`/A/ocaml` there); needs gcc's cross compiler for A | 3–7 min per arch |
 | `nim-host` | `toolchain/nim`: `scripts/build.sh host`: Nim for Linux, from the release's C files, which knows the target `plan9` | 3 min |
-| `nim-A` | `objtype=A scripts/build.sh native && scripts/install.sh`: nim, nimsuggest, nimgrep, nimpretty and testament for 9space, then `out/A` (`/A/nim` there); needs gcc's cross compiler for A | 1–2 min per arch |
+| `nim-A` | `objtype=A scripts/build.sh native && scripts/install.sh`: nim, nimsuggest, nimgrep, nimpretty, testament and nimble for 9space, then `out/A` (`/A/nim` there); needs gcc's cross compiler for A | 1–2 min per arch |
 
 The times are those of the development machine; a smaller one (a laptop) takes
 several times as long. A is amd64, 386, arm64, riscv64; T is the Rust target (`x86_64-unknown-plan9`,
