@@ -51,7 +51,7 @@ virt).
 ## The system's tests
 
 `tree/sys/src/tests` holds the tests of the system itself: `kernel`, `fs` (the
-same cases for ramfs, exportfs, gefs, hjfs, ext4srv and dossrv), `lib` (a program for
+same cases for ramfs, exportfs, gefs, hjfs, cwfs, ext4srv and dossrv), `lib` (a program for
 each library of `sys/src/lib*`; libffi has none), `cmd`,
 `ape`, `9front` (9front's own test directories, the ones `mk test` runs) and
 `atf` (the framework's). They are installed in `/$objtype/tests`, on the CD
