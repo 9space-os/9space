@@ -44,7 +44,7 @@ State of `main`, November 2026. "QEMU" means tested in `sys/src/build/host/tests
 | **wsys**: window system in Rust; composes on the GPU (or the processor); the desktop of the profiles `ui` and `full` (`desktop=rio` chooses rio) | QEMU, hardware |
 | draw(3) programs and rio in wsys (rio(4) files) | QEMU |
 | HiDPI (scale from `/dev/dpi`), themes (9space's, light and dark: [[Desktop]]), `wbar` | QEMU |
-| **ui**: widgets described through files (`ui(4)`), drawn by vello on wgpu or vello_cpu | QEMU |
+| **ui**: widgets described through files, and canvases a program draws itself (`ui(4)`), drawn by vello on wgpu or vello_cpu | QEMU |
 | Wayland clients via `wlsys` (foot terminal, weston examples) | QEMU |
 | SDL3, GLFW, winit, egui/eframe, iced | QEMU |
 | **Browser**: Servo (nightly 2026-12-28, SpiderMonkey 153.9) with SpiderMonkey's JIT, WebRender on zink; `webfs-rs` for its requests; `browser [url]` (browser(1)); on the CD with `dist/bin/mkcd -browser` (ui, full) | QEMU: six real sites (Wikipedia, tagesschau, heise, GitHub, MDN) load, input (this nightly loads them about 4x slower than the one of 2026-11-29: open, browser/NOTES.md); hardware: X1 (an earlier build) |
