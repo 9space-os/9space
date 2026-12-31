@@ -173,6 +173,9 @@ and for the desktop tests; `dist/bin/instance put [-m] DIR [TO]` puts a
 directory of the host's into the running system (`-m`: merged into what is
 there). The instance is a guest too: one at a time.
 
+`bash sys/src/build/host/tests/uiserver/run.sh canvas` runs only the checks of ui(4)'s
+canvas nodes, drawn by the processor and then by the GPU (about two minutes).
+
 ## Why kencc, gccmk and clangmk
 
 9space builds with gcc on Linux (`build.exe`), but the tree stays
